@@ -39,7 +39,7 @@ button:disabled{opacity:.45;cursor:default}
 .qnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
 .qnav button{font-size:18px;padding:9px 20px;margin:0}
 .qnav .qnum{padding:9px 16px}
-@media (max-width:760px){.slotwrap{grid-template-columns:1fr;gap:12px}.slotimgcol{position:static}.slotimg{max-height:40vh}.qa{padding:14px 16px}.qnav button{font-size:17px;padding:8px 16px}}
+@media (max-width:760px){.slotwrap{grid-template-columns:1fr;gap:12px}.slotimgcol{position:static}.imgtools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.imgbtn{display:inline-block;cursor:pointer;padding:7px 16px;border:2px solid var(--ac);border-radius:999px;background:var(--c2);color:var(--dark);font-weight:700}.imgbtn:hover{filter:brightness(1.05)}.slotimg{max-height:40vh}.qa{padding:14px 16px}.qnav button{font-size:17px;padding:8px 16px}}
 .patbtns{margin:4px 0 6px}.patbtns button{font-size:20px;padding:10px 28px}
 .pathead{font-size:clamp(26px,4.5vw,38px);line-height:1.45;color:var(--dark);margin:16px 0 12px}
 .patex{background:var(--c1);border-radius:18px;padding:18px 22px;margin:12px 0}
@@ -277,13 +277,27 @@ function closePop(){$("#pop").style.display="none";}
 function exampleOf(w){if(U.examples[w])return U.examples[w];
  const s=U.lesson.find(s=>s[0].split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||U.lesson.find(s=>s[0].includes(w));
  return s||["我 "+w+"。","我"+w+"。"];}
+let popWord="";
+function popTools(w){popWord=w;return '<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadVocabImg(this)"></label><span class="small" id="popImgMsg"></span></div>';}
+async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!popWord)return;
+ const w=popWord,msg=$("#popImgMsg");if(msg)msg.textContent="上傳中…";
+ try{const data=await compressImg(f,1000);const idx=await imgIndex();
+  let id=idx[w]||idx[ALIAS[w]||""];
+  if(!id){id="im"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+   await fbPut("/imagesIndex/"+id+".json",{id:id,names:[w],src:w+".jpg",legacy:false});
+   if(_idx)_idx[w]=id;}
+  await fbPut("/images/"+id+".json",{data:data});
+  $("#popbody").innerHTML='<img src="'+data+'" alt="'+w+'">'+popTools(w);
+  const m2=$("#popImgMsg");if(m2)m2.textContent="已存到雲端 ✓";
+  renderVocab();
+ }catch(e){const m2=$("#popImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
 async function showVocab(w,src){$("#popbadge").textContent="第9冊第"+U.n+"單元";
  $("#popword").textContent=w;const ex=exampleOf(w);
  $("#popExG").textContent=ex[0];$("#popExZ").textContent=ex[1];
- $("#popbody").innerHTML=src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>';
+ $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>')+popTools(w);
  $("#pop").style.display="grid";
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
-  $("#popbody").innerHTML=src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>';}}
+  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
 /* patterns toggle （句型一/句型二， default 句型一； big fonts for classroom projection) + slots */
 let curPat=0;const patNames=["句型一","句型二","句型三","句型四"];
 $("#patternBtns").innerHTML=U.patterns.map((p,i)=>'<button onclick="renderPattern('+i+')">'+(patNames[i]||("句型"+(i+1)))+'</button>').join("");
@@ -304,7 +318,8 @@ function renderSlot(i,keepQ){curSlot=i;if(!keepQ)curQ=0;$$("#slotBtns button").f
  $("#slotBox").innerHTML='<h3 class="slothead">'+s[0]+'</h3><p class="slotdesc">'+s[1]+'</p>'
   +'<div class="slotwrap"><div class="slotimgcol">'
   +(img?'<img class="slotimg" src="'+img+'" alt="'+s[0]+'" onclick="lightbox(this.src,\''+s[0]+'\')">'
-      :'<div class="empty">尚未上傳'+s[0]+'圖片（圖片存在雲端，在 Muse 版上傳後這裡會顯示）<br><label>或在本機選圖預覽：<input type="file" accept="image/*" onchange="localImg(this)"></label></div>')
+      :'<div class="empty">尚未上傳'+s[0]+'圖片<br>點下方「更換圖片」選圖，會自動存到雲端</div>')
+  +'<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadSlotImg(this)"></label><span class="small" id="slotImgMsg"></span></div>'
   +'</div><div class="slotqcol"><div class="qcount">第 '+(curQ+1)+' / '+s[2].length+' 題</div>'
   +'<div class="qa"><div class="q">'+q[0]+'</div><button onclick="toggleSlotAns(this)">看答案</button><div class="a">'+q[1]+'</div></div>'
   +'<div class="qnav"><button onclick="slotQ(-1)"'+(curQ===0?' disabled':'')+'>← 上一題</button>'
@@ -314,8 +329,20 @@ function renderSlot(i,keepQ){curSlot=i;if(!keepQ)curQ=0;$$("#slotBtns button").f
 function slotQ(d){slotQTo(curQ+d);}
 function slotQTo(j){const n=U.slots[curSlot][2].length;curQ=Math.max(0,Math.min(n-1,j));renderSlot(curSlot,true);}
 function toggleSlotAns(b){const a=b.nextElementSibling,on=a.style.display==='block';a.style.display=on?'none':'block';b.textContent=on?'看答案':'隱藏答案';}
-function localImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{slotImgs[slotKeys[curSlot]]=r.result;renderSlot(curSlot,true);};r.readAsDataURL(f);}
+function compressImg(f,maxPx){return new Promise((res,rej)=>{const url=URL.createObjectURL(f);const im=new Image();
+ im.onload=()=>{URL.revokeObjectURL(url);const sc=Math.min(1,maxPx/Math.max(im.width,im.height));
+  const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.82));};
+ im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("讀不到這張圖片"));};im.src=url;});}
+async function fbPut(path,val){const r=await fetch(FB+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});
+ if(!r.ok)throw new Error("雲端儲存失敗（"+r.status+"）");return r.json();}
+async function uploadSlotImg(inp){const f=inp.files[0];inp.value="";if(!f)return;
+ const key=slotKeys[curSlot],msg=$("#slotImgMsg");if(msg)msg.textContent="上傳中…";
+ try{const data=await compressImg(f,1200);
+  await fbPut("/book9unit"+U.n+"Images/"+key+".json",data);
+  slotImgs[key]=data;renderSlot(curSlot,true);
+  const m2=$("#slotImgMsg");if(m2)m2.textContent="已存到雲端 ✓ 其他裝置重新整理就會看到";
+ }catch(e){const m2=$("#slotImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
 renderSlot(0);loadSlotImgs();
 /* word order: 20 questions from lesson + extra; teacher-editable answers (localStorage) */
 const DEFAULT_QUESTIONS=[...U.lesson.map(s=>[s[0].replace(/[，。：「」]/g,""),s[1]]),...U.extra].slice(0,20)

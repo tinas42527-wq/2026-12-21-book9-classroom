@@ -31,6 +31,14 @@ button:disabled{opacity:.45;cursor:default}
 .empty{border:2px dashed var(--ac);border-radius:16px;padding:26px;text-align:center;color:var(--muted);margin:10px 0;background:#fff}
 .tok{font-size:19px;padding:9px 18px}.tok.used{opacity:.3}.tok.right{background:#f4c7c3;color:var(--dark);border-color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac);font-weight:800}.tok.wrong{background:#fff;color:var(--muted);border-style:dashed;opacity:.6;text-decoration:line-through}
 .ansbox{min-height:58px;border:2px dashed var(--ac);border-radius:14px;padding:8px;margin:10px 0;background:#fff}
+.ordedit{background:var(--c1);border:2px solid var(--c2);border-radius:16px;padding:14px;margin:10px 0}
+.ordedit label{display:block;font-weight:800;color:var(--dark);margin:8px 0 4px}
+.ordedit input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--c2);background:#fff;color:var(--dark)}
+.ordtoks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ordtok{display:flex;align-items:center;gap:2px;background:#fff;border:1.5px solid var(--ac);border-radius:999px;padding:3px 6px}
+.ordtok input{width:76px;border:0;background:transparent;font:inherit;font-weight:700;color:var(--dark);text-align:center;padding:3px 0}
+.ordtok button{padding:3px 8px;font-size:14px}
+.ordadd{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ordadd input{flex:1;min-width:140px}
 .line{display:flex;gap:10px;padding:9px 12px;background:var(--c1);border-radius:14px;margin:6px 0;align-items:flex-start}
 .role{flex:0 0 auto;background:var(--c2);color:var(--dark);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
 .line .g{font-weight:700;color:var(--dark);font-size:18px}.line .z{color:var(--sub)}
@@ -81,10 +89,13 @@ footer{text-align:center;padding:20px}footer a{color:var(--dark);font-weight:800
 <div class="grid" id="vocabGrid"></div></section>
 <section id="act"><h2>綜合活動</h2><div id="patterns"></div>
 <div class="chips" id="slotBtns"></div><div id="slotBox"></div></section>
-<section id="order"><h2>手語語序練習</h2>
-<p>看中文句子，點選詞彙卡排成手語語序。</p>
+<section id="order"><div class="task-head"><h2>手語語序練習</h2>
+<div class="task-btns"><button id="orderEditBtn" onclick="toggleOrderEdit()">編輯本題答案</button>
+<button onclick="resetOrderQ()">還原預設</button></div></div>
+<p>看中文句子，點選詞彙卡排成手語語序。已排進去的卡點一下可以拿掉重排。老師可編輯本題中文與正確語序，保存在這台裝置的瀏覽器。</p>
 <div class="score" id="score"></div><h3 id="qTitle"></h3><div id="qZh" style="font-size:20px;font-weight:700"></div>
 <div class="ansbox" id="ansBox"></div><div id="tokBox"></div>
+<div id="orderEdit" style="display:none"></div>
 <div><button class="primary" onclick="checkOrder()">檢查答案</button>
 <button onclick="resetOrder()">重來</button><button onclick="showAns()">看答案</button>
 <button onclick="moveQ(-1)">上一題</button><button onclick="moveQ(1)">下一題</button></div>
@@ -153,7 +164,7 @@ function playSentence(i){document.getElementById("video").scrollIntoView({behavi
 function glossHtml(g){return g.split(/\s+/).map(t=>{const w=t.replace(/[，。！？、：；「」『』…]/g,"");
   return '<span class="tok" data-w="'+w+'" title="點看圖片和例句">'+t+'</span>';}).join(" ");}
 $("#lessonBox").innerHTML='<p class="small">點課文詞彙看圖片和例句</p>'+U.lesson.map((s,i)=>'<div class="sent"><div style="flex:1"><div class="g">'+glossHtml(s[0])+'</div><div class="z">'+s[1]+'</div></div><button onclick="playSentence('+i+')">▶ 影片</button></div>').join("");
-document.addEventListener("click",e=>{const t=e.target.closest(".tok");if(t)showVocab(t.dataset.w);});
+document.addEventListener("click",e=>{const t=e.target.closest(".tok");if(t&&t.dataset.w)showVocab(t.dataset.w);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();});
 let zhHidden=false;
 function toggleZh(){zhHidden=!zhHidden;$("#lessonBox").classList.toggle("hidezh",zhHidden);
@@ -195,20 +206,28 @@ function renderSlot(i){curSlot=i;$$("#slotBtns button").forEach((b,j)=>b.classLi
 function localImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{slotImgs[slotKeys[curSlot]]=r.result;renderSlot(curSlot);};r.readAsDataURL(f);}
 renderSlot(0);loadSlotImgs();
-/* word order: 20 questions from lesson + extra */
-const QUESTIONS=[...U.lesson.map(s=>[s[0].replace(/[，。：「」]/g,""),s[1]]),...U.extra].slice(0,20)
+/* word order: 20 questions from lesson + extra; teacher-editable answers (localStorage) */
+const DEFAULT_QUESTIONS=[...U.lesson.map(s=>[s[0].replace(/[，。：「」]/g,""),s[1]]),...U.extra].slice(0,20)
  .map(q=>({toks:q[0].split(/\s+/).filter(Boolean),zh:q[1]}));
-let qi=0,placed=[],done={};
+const OLS="book9u"+U.n+"-order";
+let orderEdited={};
+try{orderEdited=JSON.parse(localStorage.getItem(OLS)||"{}")||{};}catch(_ ){orderEdited={};}
+function validQ(q){return q&&typeof q.zh==="string"&&q.zh.trim()&&Array.isArray(q.toks)&&q.toks.length&&q.toks.every(t=>typeof t==="string"&&t.trim());}
+let QUESTIONS=DEFAULT_QUESTIONS.map((q,i)=>validQ(orderEdited[i])?{toks:orderEdited[i].toks.map(t=>t.trim()),zh:orderEdited[i].zh.trim()}:{toks:[...q.toks],zh:q.zh});
+let qi=0,placed=[],done={},orderEditing=false,editToks=[];
 function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let pool=[];
+function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function saveOrderEdited(){try{localStorage.setItem(OLS,JSON.stringify(orderEdited));}catch(_ ){}}
 function renderQ(){const q=QUESTIONS[qi];placed=[];pool=shuffled(q.toks.map((t,i)=>({t,i})));
- $("#qTitle").textContent="第 "+(qi+1)+" / "+QUESTIONS.length+" 題";
+ $("#qTitle").textContent="第 "+(qi+1)+" / "+QUESTIONS.length+" 題"+(orderEdited[qi]?"（已修改）":"");
  $("#qZh").textContent=q.zh;$("#orderMsg").textContent="";
  $("#score").textContent="得分 "+Object.values(done).filter(Boolean).length+" / "+QUESTIONS.length;
+ if(orderEditing)renderOrderEdit();
  drawToks();}
 function drawToks(){const q=QUESTIONS[qi];
- $("#ansBox").innerHTML=placed.map((p,k)=>'<button class="tok" onclick="unplace('+k+')">'+p.t+'</button>').join("")||'<span class="small">點下方詞彙卡排進來</span>';
- $("#tokBox").innerHTML=pool.map((p,k)=>placed.includes(p)?"":'<button class="tok" onclick="place('+k+')">'+p.t+'</button>').join("");}
+ $("#ansBox").innerHTML=placed.map((p,k)=>'<button class="tok" title="點一下拿掉重排" onclick="unplace('+k+')">'+escHtml(p.t)+'</button>').join("")||'<span class="small">點下方詞彙卡排進來（排錯點卡片可拿掉）</span>';
+ $("#tokBox").innerHTML=pool.map((p,k)=>placed.includes(p)?"":'<button class="tok" onclick="place('+k+')">'+escHtml(p.t)+'</button>').join("");}
 function place(k){placed.push(pool[k]);drawToks();}
 function unplace(k){placed.splice(k,1);drawToks();}
 function checkOrder(){const q=QUESTIONS[qi];
@@ -221,6 +240,42 @@ function checkOrder(){const q=QUESTIONS[qi];
 function resetOrder(){placed=[];drawToks();$("#orderMsg").textContent="";}
 function showAns(){$("#orderMsg").textContent="答案："+QUESTIONS[qi].toks.join(" ");}
 function moveQ(d){qi=(qi+d+QUESTIONS.length)%QUESTIONS.length;renderQ();}
+function toggleOrderEdit(){orderEditing=!orderEditing;
+ $("#orderEditBtn").textContent=orderEditing?"完成編輯":"編輯本題答案";
+ $("#orderEdit").style.display=orderEditing?"block":"none";
+ if(orderEditing){editToks=[...QUESTIONS[qi].toks];renderOrderEdit();}}
+function renderOrderEdit(){const q=QUESTIONS[qi];
+ $("#orderEdit").innerHTML='<div class="ordedit"><b style="color:var(--dark)">編輯第 '+(qi+1)+' 題答案</b>'
+ +'<label>中文句子</label><input type="text" id="ordZh" value="'+escHtml(q.zh)+'">'
+ +'<label>正確手語語序（詞彙卡可改字、← → 移動、✕ 刪除）</label><div class="ordtoks">'
+ +editToks.map((t,k)=>'<span class="ordtok"><button onclick="moveEditTok('+k+',-1)" title="往前移">←</button>'
+   +'<input type="text" value="'+escHtml(t)+'" onchange="editTokText('+k+',this.value)">'
+   +'<button onclick="moveEditTok('+k+',1)" title="往後移">→</button>'
+   +'<button onclick="delEditTok('+k+')" title="刪除這個詞">✕</button></span>').join("")
+ +'</div><div class="ordadd"><input type="text" id="ordNewTok" placeholder="新增詞彙（可一次輸入多個，用空白分開）">'
+ +'<button onclick="addEditTok()">＋新增詞彙</button></div>'
+ +'<div><button class="primary" onclick="saveOrderQ()">儲存本題答案</button>'
+ +'<button onclick="resetOrderQ()">還原預設</button></div>'
+ +'<p class="small">儲存後檢查答案會用修改後的語序；只存在這台裝置的瀏覽器。</p></div>';}
+function syncEditToks(){$$("#orderEdit .ordtok input").forEach((inp,k)=>{editToks[k]=inp.value.trim();});}
+function editTokText(k,v){editToks[k]=v.trim();}
+function moveEditTok(k,d){syncEditToks();const j=k+d;if(j<0||j>=editToks.length)return;
+ [editToks[k],editToks[j]]=[editToks[j],editToks[k]];renderOrderEdit();}
+function delEditTok(k){syncEditToks();editToks.splice(k,1);renderOrderEdit();}
+function addEditTok(){syncEditToks();const v=$("#ordNewTok").value.trim();if(!v)return;
+ editToks.push(...v.split(/\s+/).filter(Boolean));renderOrderEdit();}
+function saveOrderQ(){syncEditToks();
+ const zh=$("#ordZh").value.trim(),toks=editToks.map(t=>t.trim()).filter(Boolean);
+ if(!zh||!toks.length){$("#orderMsg").textContent="中文句子和語序詞彙都不能空白喔";return;}
+ const d=DEFAULT_QUESTIONS[qi];
+ if(zh===d.zh&&toks.join(" ")===d.toks.join(" "))delete orderEdited[qi];
+ else orderEdited[qi]={zh:zh,toks:toks};
+ QUESTIONS[qi]={zh:zh,toks:[...toks]};saveOrderEdited();delete done[qi];renderQ();
+ $("#orderMsg").textContent="已儲存本題答案（本機保存）";}
+function resetOrderQ(){delete orderEdited[qi];
+ QUESTIONS[qi]={zh:DEFAULT_QUESTIONS[qi].zh,toks:[...DEFAULT_QUESTIONS[qi].toks]};
+ saveOrderEdited();delete done[qi];editToks=[...QUESTIONS[qi].toks];renderQ();
+ $("#orderMsg").textContent="已還原預設答案";}
 renderQ();
 /* task card */
 const LS="book9u"+U.n+"-task";

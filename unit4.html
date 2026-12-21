@@ -60,12 +60,13 @@ footer{text-align:center;padding:20px}footer a{color:var(--dark);font-weight:800
 .small{color:var(--muted);font-size:14px}
 .tok{cursor:pointer;border-radius:7px;padding:1px 3px}.tok:hover,.tok:active{background:#fff;box-shadow:inset 0 -2px 0 var(--ac)}
 #pop{position:fixed;inset:0;background:rgba(70,104,143,.62);display:none;place-items:center;z-index:100;padding:20px}
-#pop .box{background:#fff;border-radius:24px;padding:24px;max-width:760px;width:100%;max-height:94vh;max-height:94dvh;overflow-y:auto;text-align:center;position:relative;box-shadow:0 10px 34px rgba(70,104,143,.30)}
+#pop .box{background:#fff;border-radius:24px;padding:24px;max-width:760px;width:100%;max-height:96vh;max-height:96dvh;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;box-sizing:border-box;text-align:center;position:relative;box-shadow:0 10px 34px rgba(70,104,143,.30)}
+#pop .box::-webkit-scrollbar{display:none;width:0;height:0}
 #pop .badge2{display:inline-block;background:var(--c1);color:var(--dark);border-radius:999px;padding:5px 16px;font-size:15px;font-weight:700}
 #pop .word{font-size:40px;font-weight:800;margin:10px 0 14px;color:var(--dark);line-height:1.2}
-#pop img{width:100%;max-height:62vh;object-fit:contain;background:var(--c1);border-radius:16px}
+#pop img{width:100%;max-height:52vh;max-height:52dvh;object-fit:contain;background:var(--c1);border-radius:16px}
 #pop .noimg{padding:72px 0;color:var(--muted);font-size:22px;background:var(--c1);border-radius:16px}
-#pop .ex{margin-top:16px;background:var(--c1);border-radius:16px;padding:14px 18px;text-align:left}
+#pop .ex{margin-top:12px;background:var(--c1);border-radius:16px;padding:14px 18px;text-align:left}
 #pop .ex .lab{font-size:15px;font-weight:800;color:var(--ac)}
 #pop .ex .g{font-size:24px;font-weight:700;color:var(--dark);margin-top:4px;line-height:1.45}
 #pop .ex .z{font-size:19px;color:#555;margin-top:4px;line-height:1.5}
@@ -85,7 +86,7 @@ button.tok{font-size:17px;padding:7px 14px}
 #pop .box{padding:18px 14px;border-radius:20px}
 #pop .badge2{font-size:14px;padding:4px 14px}
 #pop .word{font-size:34px;margin:8px 0 12px}
-#pop img{max-height:58vh}
+#pop img{max-height:46vh;max-height:46dvh}
 #pop .noimg{padding:56px 0;font-size:20px}
 #pop .ex{padding:12px 14px}
 #pop .ex .g{font-size:21px}

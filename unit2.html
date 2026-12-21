@@ -235,8 +235,33 @@ function tplRe(t){return new RegExp("^"+t.split(/(\{\d+\})/).map(p=>{const m=p.m
 function isTplLine(l,i){const t=U.script[i];return !!l&&tplRe(t[1]).test(l.g)&&tplRe(t[2]).test(l.z);}
 function cleanEdited(){Object.keys(edited).forEach(i=>{if(isTplLine(edited[i],+i))delete edited[i];});}
 cleanEdited();
+function substEdited(t,i){
+ const refs=new Set([...(U.script[i][1]+U.script[i][2]).matchAll(/\{(\d+)\}/g)].map(m=>+m[1]));
+ let cand=[];
+ U.cats.forEach((c,ci)=>{c[1].forEach(o=>{
+   if(!refs.has(ci)&&o.length<2)return;
+   cand.push({ci:ci,o:o,ref:refs.has(ci)?0:1});});});
+ cand.sort((a,b)=>b.o.length-a.o.length||a.ref-b.ref||a.ci-b.ci);
+ const seenOpt=new Set();
+ cand=cand.filter(cd=>{if(seenOpt.has(cd.o))return false;seenOpt.add(cd.o);return true;});
+ let out="",p=0;
+ while(p<t.length){
+  const ph=t.slice(p).match(/^\{\d+\}/);
+  if(ph){out+=ph[0];p+=ph[0].length;continue;}
+  let hit=null,hitLen=0;
+  for(const cd of cand){
+   let q=p,ok=true;
+   for(let k=0;k<cd.o.length;k++){
+    if(k>0&&cd.o[k]!==" "){while(q<t.length&&t[q]===" ")q++;}
+    if(t[q]!==cd.o[k]){ok=false;break;}
+    q++;}
+   if(ok){hit=cd;hitLen=q-p;break;}}
+  if(hit){const target=U.cats[hit.ci][1][sel[hit.ci]];
+   out+=(hit.o===target?t.slice(p,p+hitLen):target);p+=hitLen;}
+  else{out+=t[p];p++;}}
+ return out;}
 function scriptLines(){return U.script.map((l,i)=>edited[i]
- ?{role:edited[i].role||l[0],g:fill(edited[i].g),z:fill(edited[i].z)}
+ ?{role:edited[i].role||l[0],g:fill(substEdited(edited[i].g,i)),z:fill(substEdited(edited[i].z,i))}
  :{role:l[0],g:fill(l[1]),z:fill(l[2])});}
 function save(){localStorage.setItem(LS,JSON.stringify({sel,edited}));
  $("#saveMsg").textContent="已保存（本機）";}

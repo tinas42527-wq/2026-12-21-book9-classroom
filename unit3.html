@@ -27,6 +27,11 @@ button:disabled{opacity:.45;cursor:default}
 .card .w{font-weight:800;color:var(--dark);font-size:18px;margin-top:6px}.card .noimg{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--c1);border-radius:10px}
 .chips button.sel{background:var(--c2);color:var(--dark);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
 .qa{background:var(--c1);border-radius:14px;padding:12px;margin:8px 0}.qa .a{display:none;margin-top:6px;color:var(--dark);font-weight:700}
+.patbtns{margin:4px 0 6px}.patbtns button{font-size:20px;padding:10px 28px}
+.pathead{font-size:clamp(26px,4.5vw,38px);line-height:1.45;color:var(--dark);margin:16px 0 12px}
+.patex{background:var(--c1);border-radius:18px;padding:18px 22px;margin:12px 0}
+.patex .g{font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--dark);line-height:1.5}
+.patex .z{font-size:clamp(20px,3vw,26px);color:var(--sub);margin-top:6px;line-height:1.5}
 .slotimg{width:100%;border-radius:16px;margin:10px 0;cursor:zoom-in}
 .empty{border:2px dashed var(--ac);border-radius:16px;padding:26px;text-align:center;color:var(--muted);margin:10px 0;background:#fff}
 .tok{font-size:19px;padding:9px 18px}.tok.used{opacity:.3}.tok.right{background:#f9e7ec;color:var(--dark);border-color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac);font-weight:800}.tok.wrong{background:#fff;color:var(--muted);border-style:dashed;opacity:.6;text-decoration:line-through}
@@ -81,6 +86,7 @@ section{padding:16px 14px;margin:14px 0}
 h2{font-size:22px}
 nav{gap:6px;padding:8px 10px}nav a{padding:5px 11px;font-size:14px}
 button{padding:6px 12px;font-size:15px}
+.patbtns button{font-size:18px;padding:8px 22px}.patex{padding:14px 16px}
 .sent{gap:8px;padding:9px 10px}
 .sent .g{font-size:18px;line-height:1.45}.sent .g .tok{font-size:18px}.sent .z{font-size:15px;line-height:1.45}
 .sent button{padding:4px 10px;font-size:13px;line-height:1.3;margin:0;white-space:nowrap}
@@ -119,7 +125,7 @@ button.tok{font-size:17px;padding:7px 14px}
 <p class="small">圖片來自學習網站共用雲端，捲到才載入；點圖放大投影。老師可編輯詞彙（改名、新增、刪除、排序），保存在這台裝置的瀏覽器。</p>
 <div id="vocabEdit" style="display:none"></div>
 <div class="grid" id="vocabGrid"></div></section>
-<section id="act"><h2>綜合活動</h2><div id="patterns"></div>
+<section id="act"><h2>綜合活動</h2><div class="chips patbtns" id="patternBtns"></div><div id="patterns"></div>
 <div class="chips" id="slotBtns"></div><div id="slotBox"></div></section>
 <section id="order"><div class="task-head"><h2>手語語序練習</h2>
 <div class="task-btns"><button id="orderEditBtn" onclick="toggleOrderEdit()">編輯本題答案</button>
@@ -264,8 +270,14 @@ async function showVocab(w,src){$("#popbadge").textContent="第9冊第"+U.n+"單
  $("#pop").style.display="grid";
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
   $("#popbody").innerHTML=src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>';}}
-/* patterns + slots */
-$("#patterns").innerHTML=U.patterns.map(p=>"<h3>句型："+p[0]+"</h3>"+p[1].map(e=>'<div class="qa"><div style="font-weight:700;color:var(--dark)">'+e[0]+'</div><div>'+e[1]+'</div></div>').join("")).join("");
+/* patterns toggle （句型一/句型二， default 句型一； big fonts for classroom projection) + slots */
+let curPat=0;const patNames=["句型一","句型二","句型三","句型四"];
+$("#patternBtns").innerHTML=U.patterns.map((p,i)=>'<button onclick="renderPattern('+i+')">'+(patNames[i]||("句型"+(i+1)))+'</button>').join("");
+function renderPattern(i){curPat=i;$$("#patternBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
+ const p=U.patterns[i];
+ $("#patterns").innerHTML='<h3 class="pathead">'+(patNames[i]||("句型"+(i+1)))+'：'+p[0]+'</h3>'
+  +p[1].map(e=>'<div class="patex"><div class="g">'+e[0]+'</div><div class="z">'+e[1]+'</div></div>').join("");}
+renderPattern(0);
 let slotImgs={};
 async function loadSlotImgs(){try{const r=await fetch(FB+"/book9unit"+U.n+"Images.json");slotImgs=(await r.json())||{};
  if(slotImgs["dialogue-practice"]&&!slotImgs["dialogue-1"])slotImgs["dialogue-1"]=slotImgs["dialogue-practice"];

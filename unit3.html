@@ -39,6 +39,10 @@ button:disabled{opacity:.45;cursor:default}
 .ordtok input{width:76px;border:0;background:transparent;font:inherit;font-weight:700;color:var(--dark);text-align:center;padding:3px 0}
 .ordtok button{padding:3px 8px;font-size:14px}
 .ordadd{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ordadd input{flex:1;min-width:140px}
+.vocrows{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.vocrow{display:flex;align-items:center;gap:2px;background:#fff;border:1.5px solid var(--ac);border-radius:999px;padding:3px 6px}
+.vocrow input{width:112px;border:0;background:transparent;font:inherit;font-weight:700;color:var(--dark);text-align:center;padding:3px 0}
+.vocrow button{padding:3px 8px;font-size:14px}
 .line{display:flex;gap:10px;padding:9px 12px;background:var(--c1);border-radius:14px;margin:6px 0;align-items:flex-start}
 .role{flex:0 0 auto;background:var(--c2);color:var(--dark);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
 .line .g{font-weight:700;color:var(--dark);font-size:18px}.line .z{color:#6f6875}
@@ -82,6 +86,7 @@ button{padding:6px 12px;font-size:15px}
 .sent button{padding:4px 10px;font-size:13px;line-height:1.3;margin:0;white-space:nowrap}
 .line{gap:8px;padding:8px 10px}.line .g{font-size:17px}.role{padding:2px 9px;font-size:13px}
 button.tok{font-size:17px;padding:7px 14px}
+.vocrow input{width:88px}
 #pop{padding:10px}
 #pop .box{padding:18px 14px;border-radius:20px}
 #pop .badge2{font-size:14px;padding:4px 14px}
@@ -108,7 +113,11 @@ button.tok{font-size:17px;padding:7px 14px}
 <section id="lesson"><h2>課文</h2>
 <button class="primary" id="hideBtn" onclick="toggleZh()">隱藏中文翻譯</button>
 <div id="lessonBox"></div></section>
-<section id="vocab"><h2>手語詞彙</h2><p class="small">圖片來自學習網站共用雲端，捲到才載入；點圖放大投影。</p>
+<section id="vocab"><div class="task-head"><h2>手語詞彙</h2><span class="small" id="vocabMark"></span>
+<div class="task-btns"><button id="vocabEditBtn" onclick="toggleVocabEdit()">編輯詞彙</button>
+<button onclick="resetVocab()">還原預設</button></div></div>
+<p class="small">圖片來自學習網站共用雲端，捲到才載入；點圖放大投影。老師可編輯詞彙（改名、新增、刪除、排序），保存在這台裝置的瀏覽器。</p>
+<div id="vocabEdit" style="display:none"></div>
 <div class="grid" id="vocabGrid"></div></section>
 <section id="act"><h2>綜合活動</h2><div id="patterns"></div>
 <div class="chips" id="slotBtns"></div><div id="slotBox"></div></section>
@@ -192,15 +201,58 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();});
 let zhHidden=false;
 function toggleZh(){zhHidden=!zhHidden;$("#lessonBox").classList.toggle("hidezh",zhHidden);
  $("#hideBtn").textContent=zhHidden?"顯示中文翻譯":"隱藏中文翻譯";}
-/* vocab lazy */
-$("#vocabGrid").innerHTML=U.vocab.map(w=>'<div class="card" data-w="'+w+'"><div class="noimg">載入中…</div><div class="w">'+w+'</div></div>').join("");
+/* vocab lazy + teacher-editable list (localStorage); images still cloud by name/alias */
+const VLS="book9u"+U.n+"-vocab";
+let vocabList=[...U.vocab];
+try{const sv=JSON.parse(localStorage.getItem(VLS)||"null");
+ if(Array.isArray(sv)){const cl=sv.filter(w=>typeof w==="string"&&w.trim()).map(w=>w.trim());
+  if(cl.length)vocabList=cl;}}catch(_ ){}
+let vocabEditing=false,editVocab=[];
+function vEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function vocabIsEdited(){return vocabList.join("")!==U.vocab.join("");}
 const io=new IntersectionObserver(es=>{es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
  const w=e.target.dataset.w;try{const src=await vocabImg(w);
-  if(src){e.target.querySelector(".noimg").outerHTML='<img alt="'+w+'" src="'+src+'">';e.target.dataset.src=src;}
+  if(src){e.target.querySelector(".noimg").outerHTML='<img alt="'+vEsc(w)+'" src="'+src+'">';e.target.dataset.src=src;}
   else e.target.querySelector(".noimg").textContent="尚無圖片";
-  e.target.onclick=()=>showVocab(w,e.target.dataset.src);
- }catch(_ ){e.target.querySelector(".noimg").textContent="載入失敗";e.target.onclick=()=>showVocab(w);}});},{rootMargin:"200px"});
-$$("#vocabGrid .card").forEach(c=>io.observe(c));
+ }catch(_ ){const n=e.target.querySelector(".noimg");if(n)n.textContent="載入失敗";}});},{rootMargin:"200px"});
+function renderVocab(){io.disconnect();
+ $("#vocabGrid").innerHTML=vocabList.map(w=>'<div class="card" data-w="'+vEsc(w)+'"><div class="noimg">載入中…</div><div class="w">'+vEsc(w)+'</div></div>').join("");
+ $$("#vocabGrid .card").forEach(c=>{c.onclick=()=>showVocab(c.dataset.w,c.dataset.src);io.observe(c);});
+ $("#vocabMark").textContent=vocabIsEdited()?"（已修改）":"";}
+function toggleVocabEdit(){vocabEditing=!vocabEditing;
+ $("#vocabEditBtn").textContent=vocabEditing?"完成編輯":"編輯詞彙";
+ $("#vocabEdit").style.display=vocabEditing?"block":"none";
+ if(vocabEditing){editVocab=[...vocabList];renderVocabEdit();}}
+function renderVocabEdit(msg){$("#vocabEdit").innerHTML='<div class="ordedit"><b style="color:var(--dark)">編輯本單元詞彙</b>'
+ +'<label>詞彙（可改名、← → 移動順序、✕ 刪除）</label><div class="vocrows">'
+ +editVocab.map((w,k)=>'<span class="vocrow"><button onclick="moveVocab('+k+',-1)" title="往前移">←</button>'
+   +'<input type="text" value="'+vEsc(w)+'" onchange="vocabText('+k+',this.value)">'
+   +'<button onclick="moveVocab('+k+',1)" title="往後移">→</button>'
+   +'<button onclick="delVocab('+k+')" title="刪除這個詞">✕</button></span>').join("")
+ +'</div><div class="ordadd"><input type="text" id="vocabNew" placeholder="新增詞彙（可一次輸入多個，用空白分開）">'
+ +'<button onclick="addVocab()">＋新增詞彙</button></div>'
+ +'<div><button class="primary" onclick="saveVocab()">儲存詞彙</button>'
+ +'<button onclick="resetVocab()">還原預設</button></div>'
+ +'<p class="small" id="vocabEditMsg">'+(msg||"儲存後詞彙卡會用修改後的清單；圖片依詞彙名稱（或別名）從雲端對應，找不到會顯示尚無圖片。只存在這台裝置的瀏覽器。")+'</p></div>';}
+function syncEditVocab(){$$("#vocabEdit .vocrow input").forEach((inp,k)=>{editVocab[k]=inp.value.trim();});}
+function vocabText(k,v){editVocab[k]=v.trim();}
+function moveVocab(k,d){syncEditVocab();const j=k+d;if(j<0||j>=editVocab.length)return;
+ [editVocab[k],editVocab[j]]=[editVocab[j],editVocab[k]];renderVocabEdit();}
+function delVocab(k){syncEditVocab();editVocab.splice(k,1);renderVocabEdit();}
+function addVocab(){syncEditVocab();const v=$("#vocabNew").value.trim();if(!v)return;
+ editVocab.push(...v.split(/\s+/).filter(Boolean));renderVocabEdit();}
+function saveVocab(){syncEditVocab();
+ const seen=new Set(),cl=[];
+ editVocab.map(w=>w.trim()).filter(Boolean).forEach(w=>{if(!seen.has(w)){seen.add(w);cl.push(w);}});
+ if(!cl.length){renderVocabEdit("詞彙不能全部刪掉，至少留一個喔");return;}
+ vocabList=cl;editVocab=[...cl];
+ try{if(vocabIsEdited())localStorage.setItem(VLS,JSON.stringify(cl));
+  else localStorage.removeItem(VLS);}catch(_ ){}
+ renderVocab();renderVocabEdit("已儲存詞彙（本機保存）");}
+function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];
+ try{localStorage.removeItem(VLS);}catch(_ ){}
+ renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙");}
+renderVocab();
 function closePop(){$("#pop").style.display="none";}
 function exampleOf(w){if(U.examples[w])return U.examples[w];
  const s=U.lesson.find(s=>s[0].split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||U.lesson.find(s=>s[0].includes(w));

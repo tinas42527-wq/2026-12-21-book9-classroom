@@ -33,6 +33,12 @@ button:disabled{opacity:.45;cursor:default}
 .line{display:flex;gap:10px;padding:9px 12px;background:var(--c1);border-radius:14px;margin:6px 0;align-items:flex-start}
 .role{flex:0 0 auto;background:var(--ac);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
 .line .g{font-weight:700;color:var(--dark);font-size:18px}.line .z{color:#555}
+.line.r0{background:#f3e8fd;border-left:6px solid #8b5cf6}.line.r0 .role{background:#8b5cf6}.line.r0 .g{color:#5b3a8e}
+.line.r1{background:#e3f0fd;border-left:6px solid #3d7fc4}.line.r1 .role{background:#3d7fc4}.line.r1 .g{color:#2e4a66}
+.line.r2{background:#dcf5ec;border-left:6px solid #1f8a7a}.line.r2 .role{background:#1f8a7a}.line.r2 .g{color:#14524a}
+.line.r3{background:#ffe4ec;border-left:6px solid #d94f7e}.line.r3 .role{background:#d94f7e}.line.r3 .g{color:#8a2d4a}
+.line.r4{background:#fff3d6;border-left:6px solid #d97706}.line.r4 .role{background:#d97706}.line.r4 .g{color:#7c4a12}
+.rolelegend{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.rolelegend .line{margin:0;padding:4px 10px}
 .line input{width:100%;font:inherit;padding:6px;border-radius:8px;border:1px solid #ccc;margin:2px 0}
 .cat{margin:10px 0}.cat b{color:var(--dark)}
 details{background:#fff;border:2px solid var(--c2);border-radius:16px;padding:12px 16px;margin:12px 0}
@@ -107,6 +113,8 @@ async function vocabImg(word){const idx=await imgIndex();
 function lightbox(src,cap){const lb=$("#lb");lb.querySelector("img").src=src;
  lb.querySelector(".cap").textContent=cap||"";lb.style.display="flex";}
 document.addEventListener("click",e=>{if(e.target.id==="lb")e.target.style.display="none";});
+/* 對話角色配色：粉紫/粉藍/粉綠/桃粉/黃粉，常用角色固定色，同頁同角色同色、不同角色不同色 */
+function roleClass(role,seen){if(!(role in seen)){const pref={"醫生":0,"邀請者":0,"老闆":0,"勸說者":0,"病人":1,"朋友":1,"客人":1,"家人":1,"妹妹":1,"被勸者":1,"我":2,"大家":3};const used=Object.values(seen);let i=pref[role];if(i===undefined||used.includes(i)){i=used.length>=5?Object.keys(seen).length%5:0;while(used.length<5&&used.includes(i))i=(i+1)%5;}seen[role]=i;}return "r"+seen[role];}
 
 const LS="book9-mission";let done={};
 try{done=JSON.parse(localStorage.getItem(LS)||"{}");}catch(_ ){}
@@ -149,6 +157,6 @@ function challenge(){const pick=a=>a[Math.floor(Math.random()*a.length)];
   ["醫生","食物 注意 要，服藥 按時 要。"],["我","狗 乖，服藥 快，吃 完 "+treat+" 給(你) 吃，好不好？"],
   ["我","狗 病 痊癒，"+place+" 陪(我)去 玩 可以！"],
   ["我","聾人 看醫生，手語翻譯員 申請 陪同 可以。"]];
- $("#challengeBox").innerHTML=lines.map(l=>'<div class="line"><span class="role">'+l[0]+'</span><div class="g">'+l[1]+'</div></div>').join("");}
+ const seen={};$("#challengeBox").innerHTML=lines.map(l=>'<div class="line '+roleClass(l[0],seen)+'"><span class="role">'+l[0]+'</span><div class="g">'+l[1]+'</div></div>').join("");}
 setStation(0);progress();challenge();
 </script></body></html>

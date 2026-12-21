@@ -124,17 +124,22 @@ function lightbox(src,cap){const lb=$("#lb");lb.querySelector("img").src=src;
 document.addEventListener("click",e=>{if(e.target.id==="lb")e.target.style.display="none";});
 
 /* video */
-let vTimer=null;
-function playVideo(t){clearTimeout(vTimer);$("#vpanel").innerHTML="";
- $("#vwrap").innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen src="https://drive.google.com/file/d/'+U.video+'/preview#t='+Math.floor(t)+'"></iframe>';}
-function stopVideo(){clearTimeout(vTimer);$("#vpanel").innerHTML="";
+let vTimer=null,vLoadCb=null;
+function videoLoaded(){if(vLoadCb){const f=vLoadCb;vLoadCb=null;f();}}
+function playVideo(t,cb){clearTimeout(vTimer);vLoadCb=cb||null;$("#vpanel").innerHTML="";
+ $("#vwrap").innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen onload="videoLoaded()" src="https://drive.google.com/file/d/'+U.video+'/preview?autoplay=1#t='+t+'"></iframe>';}
+function stopVideo(){clearTimeout(vTimer);vLoadCb=null;$("#vpanel").innerHTML="";
  $("#vwrap").innerHTML='<div class="vph">影片已停止<br>點下方按鈕重新載入</div>';}
-function playSentence(i){playVideo(U.times[i]);document.getElementById("video").scrollIntoView({behavior:"smooth"});
+function playSentence(i){document.getElementById("video").scrollIntoView({behavior:"smooth"});
  const end=(i+1<U.times.length?U.times[i+1]:U.times[i]+6)+1.5;
- $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句播放中…載入後請按播放鍵</p>";
- clearTimeout(vTimer);vTimer=setTimeout(()=>{stopVideo();
-  $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句播完了</p><button class='primary' onclick='playSentence("+i+")'>重播這一句</button>"+
-  (i+1<U.times.length?"<button onclick='playSentence("+(i+1)+")'>下一句</button>":"");},(end-U.times[i])*1000);}
+ $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句載入中…載入後請按播放鍵</p>";
+ /* 計時從播放器載入完成才開始（比照原學習網站），不能從點按鈕就計時：
+    Drive 預覽不會自動播放，載入＋按播放常超過一句長度，提早計時會在句子播完前就停掉 */
+ playVideo(U.times[i],()=>{
+  $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句播放中…請按播放鍵</p>";
+  clearTimeout(vTimer);vTimer=setTimeout(()=>{stopVideo();
+   $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句播完了</p><button class='primary' onclick='playSentence("+i+")'>重播這一句</button>"+
+   (i+1<U.times.length?"<button onclick='playSentence("+(i+1)+")'>下一句</button>":"");},(end-U.times[i])*1000);});}
 /* lesson */
 function glossHtml(g){return g.split(/\s+/).map(t=>{const w=t.replace(/[，。！？、：；「」『』…]/g,"");
   return '<span class="tok" data-w="'+w+'" title="點看圖片和例句">'+t+'</span>';}).join(" ");}

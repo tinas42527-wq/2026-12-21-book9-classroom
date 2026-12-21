@@ -42,7 +42,19 @@ summary{cursor:pointer;font-weight:800;color:var(--dark);font-size:18px}
 .confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:98;pointer-events:none;animation:fall 2.2s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
 footer{text-align:center;padding:20px}footer a{color:var(--dark);font-weight:800}
-.small{color:#777;font-size:14px}.score{font-weight:800;color:var(--dark);font-size:18px}
+.small{color:#777;font-size:14px}
+.tok{cursor:pointer;border-radius:7px;padding:1px 3px}.tok:hover,.tok:active{background:#fff;box-shadow:inset 0 -2px 0 var(--ac)}
+#pop{position:fixed;inset:0;background:rgba(40,25,45,.72);display:none;place-items:center;z-index:100;padding:16px}
+#pop .box{background:#fff;border-radius:20px;padding:16px;max-width:420px;width:100%;text-align:center;position:relative;box-shadow:0 10px 34px rgba(60,30,80,.35)}
+#pop .badge2{display:inline-block;background:var(--c1);color:var(--dark);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+#pop .word{font-size:28px;font-weight:800;margin:8px 0;color:var(--dark)}
+#pop img{width:100%;max-height:50vh;object-fit:contain;background:#fdf7fa;border-radius:14px}
+#pop .noimg{padding:40px 0;color:#a08aa8;font-size:18px;background:#fdf7fa;border-radius:14px}
+#pop .ex{margin-top:12px;background:var(--c1);border-radius:14px;padding:10px 12px;text-align:left}
+#pop .ex .lab{font-size:13px;font-weight:800;color:var(--ac)}
+#pop .ex .g{font-size:19px;font-weight:700;color:var(--dark);margin-top:2px}
+#pop .ex .z{color:#555;margin-top:2px}
+#pop .x{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;border-radius:50%;font-size:18px}.score{font-weight:800;color:var(--dark);font-size:18px}
 </style></head><body>
 <header><span class="badge">臺灣手語 第9冊《狗狗生病了》・浪漫桃粉</span>
 <h1>第3單元 醫生的叮嚀</h1><div class="small">教師上課用互動網頁（GitHub 版）</div></header>
@@ -81,8 +93,14 @@ footer{text-align:center;padding:20px}footer a{color:var(--dark);font-weight:800
 </main>
 <footer><a href="index.html">← 回入口網站（選其他單元）</a></footer>
 <div id="lb"><img alt=""><div class="cap"></div></div>
+<div id="pop" onclick="if(event.target===this)closePop()"><div class="box">
+<button class="x" onclick="closePop()" aria-label="關閉">✕</button>
+<div class="badge2" id="popbadge"></div><div class="word" id="popword"></div>
+<div id="popbody"><div class="noimg">載入中…</div></div>
+<div class="ex"><div class="lab">例句</div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div></div>
+</div></div>
 <script>
-const U={"n": 3, "title": "醫生的叮嚀", "video": "1Kw8dtF4p3wby7UI8VwRa3HJ-s0JOTSPj", "start": 173, "times": [182.9, 187.9, 193.5, 195.8, 198.1, 202.7, 206.5, 211.3, 216.4, 219.6], "lesson": [["狗 最近 拉肚子 常常，", "小狗最近常拉肚子，"], ["醫生 檢查 完，我們 藥 拿，", "醫生檢查完，我們拿了藥，"], ["回家 之前，", "回家之前，"], ["醫生 叮嚀(我們)：", "醫生叮嚀我們："], ["「狗 食物 注意 要(確定的表情)。」", "「一定要注意小狗的食物。」"], ["我 記得 以前 拉肚子，", "我記得以前拉肚子，"], ["媽媽 叮嚀(我) 吃 清淡 要，", "媽媽叮嚀我要吃清淡的食物，"], ["再 服藥 按時。", "還要按時吃藥。"], ["我 生病，媽媽 照顧(我)，", "我生病，媽媽照顧我，"], ["感覺 幸福。", "感覺好幸福。"]], "vocab": ["拉肚子", "叮嚀", "要(確定的表情)", "記得", "清淡", "照顧(我)", "爺爺", "戴口罩", "剪頭髮", "喝水", "帶(物品)"], "patterns": [["另一人＋某人＋叮嚀(另一人)＋做某事＋要(確定的表情)", [["妹妹 媽媽 叮嚀(妹妹) 剪頭髮 要(確定的表情)。", "媽媽叮嚀妹妹一定要剪頭髮。"], ["爸爸 媽媽 叮嚀(爸爸) 戴口罩 要(確定的表情)。", "媽媽叮嚀爸爸一定要戴口罩。"]]], ["被照顧者＋照顧者＋照顧(被照顧者)", [["媽媽 爸爸 照顧(媽媽)。", "爸爸照顧媽媽。"], ["爸爸 媽媽 照顧(爸爸)。", "媽媽照顧爸爸。"]]]], "slots": [["對話練習一", "弟弟和妹妹明天要去動物園，媽媽叮嚀妹妹一定要多喝水，告訴弟弟要記得帶雨傘，奶奶叮嚀他們要記得拍照。", [["問：媽媽 叮嚀 妹妹 做 要 什麼？", "答：妹妹 她 叮嚀(妹妹) 喝水 多 要(確定的表情)。"], ["媽媽 叮嚀 弟弟 帶 要 什麼？", "弟弟 她 叮嚀(弟弟) 雨傘 帶 要。"], ["奶奶 叮嚀 他們 做 要 什麼？", "他們 奶奶 叮嚀(他們) 拍照 記得 要。"]]], ["對話練習二", "爺爺生病了，全家輪流照顧他。早上媽媽照顧爺爺，下午哥哥照顧，晚上爸爸照顧。", [["問：早上 爺爺 照顧(爺爺) 誰？", "答：早上 他 媽媽 照顧(他)。"], ["下午 爺爺 照顧(爺爺) 誰？", "下午 他 哥哥 照顧(他)。"], ["晚上 爺爺 照顧(爺爺) 誰？", "晚上 他 爸爸 照顧(他)。"]]], ["看圖說故事", "我最近發燒和拉肚子，爸爸帶我去看醫生。醫生幫我量體溫和做檢查，叮嚀我一定要注意飲食和按時吃藥。爸爸照顧我，我的病很快就好起來。", [["我 怎麼了？", "我 發燒 拉肚子。"], ["醫生 叮嚀 什麼？", "飲食 注意 要，服藥 按時 要。"]]]], "task_title": "去看病", "cats": [["誰生病", ["我", "弟弟", "妹妹", "爺爺", "奶奶", "小狗"]], ["症狀", ["拉肚子", "發燒", "咳嗽", "頭痛", "肚子痛"]], ["生病時間", ["昨天開始", "今天早上開始", "最近常常", "三天了"]], ["陪伴的人物", ["爸爸", "媽媽", "哥哥", "姊姊", "奶奶"]], ["醫生的叮嚀", ["注意食物", "吃清淡", "多喝水", "戴口罩", "多休息"]], ["藥怎麼吃", ["按時服藥", "飯後吃藥", "飯前吃藥", "睡覺前吃藥"]], ["休息多久", ["一天", "兩天", "三天", "一個星期"]], ["照顧的人", ["媽媽", "爸爸", "哥哥", "姊姊", "奶奶"]], ["感覺", ["幸福", "好一點", "安心", "謝謝家人"]]], "script": [["我", "{0} {2}，{1}。", "{0}{2}，{1}。"], ["我", "{3} 帶 我 去 看醫生。", "{3}帶我去看醫生。"], ["醫生", "我 幫(你) 檢查。", "我幫你檢查。"], ["醫生", "你 {4} 要(確定的表情)。", "你一定要{4}。"], ["我", "好，我 記得。", "好，我記得了。"], ["醫生", "藥 {5}。", "藥要{5}。"], ["醫生", "休息 {6} 要。", "要休息{6}。"], ["我", "回家，{7} 照顧(我)。", "回家後，{7}照顧我。"], ["我", "我 感覺 {8}。", "我感覺{8}。"], ["我", "希望 病 痊癒 快。", "希望病趕快好。"]], "extra": [["妹妹 媽媽 叮嚀(妹妹) 剪頭髮 要", "媽媽叮嚀妹妹剪頭髮"], ["爸爸 媽媽 叮嚀(爸爸) 戴口罩 要", "媽媽叮嚀爸爸戴口罩"], ["媽媽 爸爸 照顧(媽媽)", "爸爸照顧媽媽"], ["狗 拉肚子 常常", "小狗常拉肚子"], ["醫生 檢查 完 藥 拿", "檢查完拿藥"], ["媽媽 叮嚀(我) 吃 清淡", "媽媽叮嚀我吃清淡"], ["我 生病 媽媽 照顧(我)", "我生病媽媽照顧我"], ["早上 爺爺 媽媽 照顧(他)", "早上媽媽照顧爺爺"], ["喝水 多 要", "一定要多喝水"], ["雨傘 帶 記得 要", "要記得帶雨傘"]]};
+const U={"n": 3, "title": "醫生的叮嚀", "video": "1Kw8dtF4p3wby7UI8VwRa3HJ-s0JOTSPj", "start": 173, "times": [182.9, 187.9, 193.5, 195.8, 198.1, 202.7, 206.5, 211.3, 216.4, 219.6], "lesson": [["狗 最近 拉肚子 常常，", "小狗最近常拉肚子，"], ["醫生 檢查 完，我們 藥 拿，", "醫生檢查完，我們拿了藥，"], ["回家 之前，", "回家之前，"], ["醫生 叮嚀(我們)：", "醫生叮嚀我們："], ["「狗 食物 注意 要(確定的表情)。」", "「一定要注意小狗的食物。」"], ["我 記得 以前 拉肚子，", "我記得以前拉肚子，"], ["媽媽 叮嚀(我) 吃 清淡 要，", "媽媽叮嚀我要吃清淡的食物，"], ["再 服藥 按時。", "還要按時吃藥。"], ["我 生病，媽媽 照顧(我)，", "我生病，媽媽照顧我，"], ["感覺 幸福。", "感覺好幸福。"]], "vocab": ["拉肚子", "叮嚀", "要(確定的表情)", "記得", "清淡", "照顧(我)", "爺爺", "戴口罩", "剪頭髮", "喝水", "帶(物品)"], "patterns": [["另一人＋某人＋叮嚀(另一人)＋做某事＋要(確定的表情)", [["妹妹 媽媽 叮嚀(妹妹) 剪頭髮 要(確定的表情)。", "媽媽叮嚀妹妹一定要剪頭髮。"], ["爸爸 媽媽 叮嚀(爸爸) 戴口罩 要(確定的表情)。", "媽媽叮嚀爸爸一定要戴口罩。"]]], ["被照顧者＋照顧者＋照顧(被照顧者)", [["媽媽 爸爸 照顧(媽媽)。", "爸爸照顧媽媽。"], ["爸爸 媽媽 照顧(爸爸)。", "媽媽照顧爸爸。"]]]], "slots": [["對話練習一", "弟弟和妹妹明天要去動物園，媽媽叮嚀妹妹一定要多喝水，告訴弟弟要記得帶雨傘，奶奶叮嚀他們要記得拍照。", [["問：媽媽 叮嚀 妹妹 做 要 什麼？", "答：妹妹 她 叮嚀(妹妹) 喝水 多 要(確定的表情)。"], ["媽媽 叮嚀 弟弟 帶 要 什麼？", "弟弟 她 叮嚀(弟弟) 雨傘 帶 要。"], ["奶奶 叮嚀 他們 做 要 什麼？", "他們 奶奶 叮嚀(他們) 拍照 記得 要。"]]], ["對話練習二", "爺爺生病了，全家輪流照顧他。早上媽媽照顧爺爺，下午哥哥照顧，晚上爸爸照顧。", [["問：早上 爺爺 照顧(爺爺) 誰？", "答：早上 他 媽媽 照顧(他)。"], ["下午 爺爺 照顧(爺爺) 誰？", "下午 他 哥哥 照顧(他)。"], ["晚上 爺爺 照顧(爺爺) 誰？", "晚上 他 爸爸 照顧(他)。"]]], ["看圖說故事", "我最近發燒和拉肚子，爸爸帶我去看醫生。醫生幫我量體溫和做檢查，叮嚀我一定要注意飲食和按時吃藥。爸爸照顧我，我的病很快就好起來。", [["我 怎麼了？", "我 發燒 拉肚子。"], ["醫生 叮嚀 什麼？", "飲食 注意 要，服藥 按時 要。"]]]], "task_title": "去看病", "cats": [["誰生病", ["我", "弟弟", "妹妹", "爺爺", "奶奶", "小狗"]], ["症狀", ["拉肚子", "發燒", "咳嗽", "頭痛", "肚子痛"]], ["生病時間", ["昨天開始", "今天早上開始", "最近常常", "三天了"]], ["陪伴的人物", ["爸爸", "媽媽", "哥哥", "姊姊", "奶奶"]], ["醫生的叮嚀", ["注意食物", "吃清淡", "多喝水", "戴口罩", "多休息"]], ["藥怎麼吃", ["按時服藥", "飯後吃藥", "飯前吃藥", "睡覺前吃藥"]], ["休息多久", ["一天", "兩天", "三天", "一個星期"]], ["照顧的人", ["媽媽", "爸爸", "哥哥", "姊姊", "奶奶"]], ["感覺", ["幸福", "好一點", "安心", "謝謝家人"]]], "script": [["我", "{0} {2}，{1}。", "{0}{2}，{1}。"], ["我", "{3} 帶 我 去 看醫生。", "{3}帶我去看醫生。"], ["醫生", "我 幫(你) 檢查。", "我幫你檢查。"], ["醫生", "你 {4} 要(確定的表情)。", "你一定要{4}。"], ["我", "好，我 記得。", "好，我記得了。"], ["醫生", "藥 {5}。", "藥要{5}。"], ["醫生", "休息 {6} 要。", "要休息{6}。"], ["我", "回家，{7} 照顧(我)。", "回家後，{7}照顧我。"], ["我", "我 感覺 {8}。", "我感覺{8}。"], ["我", "希望 病 痊癒 快。", "希望病趕快好。"]], "extra": [["妹妹 媽媽 叮嚀(妹妹) 剪頭髮 要", "媽媽叮嚀妹妹剪頭髮"], ["爸爸 媽媽 叮嚀(爸爸) 戴口罩 要", "媽媽叮嚀爸爸戴口罩"], ["媽媽 爸爸 照顧(媽媽)", "爸爸照顧媽媽"], ["狗 拉肚子 常常", "小狗常拉肚子"], ["醫生 檢查 完 藥 拿", "檢查完拿藥"], ["媽媽 叮嚀(我) 吃 清淡", "媽媽叮嚀我吃清淡"], ["我 生病 媽媽 照顧(我)", "我生病媽媽照顧我"], ["早上 爺爺 媽媽 照顧(他)", "早上媽媽照顧爺爺"], ["喝水 多 要", "一定要多喝水"], ["雨傘 帶 記得 要", "要記得帶雨傘"]], "examples": {"拉肚子": ["狗 最近 拉肚子 常常，", "小狗最近常拉肚子，"], "叮嚀": ["醫生 叮嚀(我們)：", "醫生叮嚀我們："], "要(確定的表情)": ["「狗 食物 注意 要(確定的表情)。」", "「一定要注意小狗的食物。」"], "記得": ["我 記得 以前 拉肚子，", "我記得以前拉肚子，"], "清淡": ["媽媽 叮嚀(我) 吃 清淡 要，", "媽媽叮嚀我要吃清淡的食物，"], "照顧(我)": ["我 生病，媽媽 照顧(我)，", "我生病，媽媽照顧我，"], "爺爺": ["早上 爺爺 媽媽 照顧(他)", "早上媽媽照顧爺爺"], "戴口罩": ["爸爸 媽媽 叮嚀(爸爸) 戴口罩 要(確定的表情)。", "媽媽叮嚀爸爸一定要戴口罩。"], "剪頭髮": ["妹妹 媽媽 叮嚀(妹妹) 剪頭髮 要(確定的表情)。", "媽媽叮嚀妹妹一定要剪頭髮。"], "喝水": ["喝水 多 要", "一定要多喝水"], "帶(物品)": ["雨傘 帶 記得 要", "要記得帶雨傘"]}};
 const START=U.start;
 
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -118,7 +136,11 @@ function playSentence(i){playVideo(U.times[i]);document.getElementById("video").
   $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句播完了</p><button class='primary' onclick='playSentence("+i+")'>重播這一句</button>"+
   (i+1<U.times.length?"<button onclick='playSentence("+(i+1)+")'>下一句</button>":"");},(end-U.times[i])*1000);}
 /* lesson */
-$("#lessonBox").innerHTML=U.lesson.map((s,i)=>'<div class="sent"><div style="flex:1"><div class="g">'+s[0]+'</div><div class="z">'+s[1]+'</div></div><button onclick="playSentence('+i+')">▶ 影片</button></div>').join("");
+function glossHtml(g){return g.split(/\s+/).map(t=>{const w=t.replace(/[，。！？、：；「」『』…]/g,"");
+  return '<span class="tok" data-w="'+w+'" title="點看圖片和例句">'+t+'</span>';}).join(" ");}
+$("#lessonBox").innerHTML='<p class="small">點課文詞彙看圖片和例句</p>'+U.lesson.map((s,i)=>'<div class="sent"><div style="flex:1"><div class="g">'+glossHtml(s[0])+'</div><div class="z">'+s[1]+'</div></div><button onclick="playSentence('+i+')">▶ 影片</button></div>').join("");
+document.addEventListener("click",e=>{const t=e.target.closest(".tok");if(t)showVocab(t.dataset.w);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();});
 let zhHidden=false;
 function toggleZh(){zhHidden=!zhHidden;$("#lessonBox").classList.toggle("hidezh",zhHidden);
  $("#hideBtn").textContent=zhHidden?"顯示中文翻譯":"隱藏中文翻譯";}
@@ -126,11 +148,22 @@ function toggleZh(){zhHidden=!zhHidden;$("#lessonBox").classList.toggle("hidezh"
 $("#vocabGrid").innerHTML=U.vocab.map(w=>'<div class="card" data-w="'+w+'"><div class="noimg">載入中…</div><div class="w">'+w+'</div></div>').join("");
 const io=new IntersectionObserver(es=>{es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
  const w=e.target.dataset.w;try{const src=await vocabImg(w);
-  if(src){e.target.querySelector(".noimg").outerHTML='<img alt="'+w+'" src="'+src+'">';
-   e.target.onclick=()=>lightbox(src,w);}
+  if(src){e.target.querySelector(".noimg").outerHTML='<img alt="'+w+'" src="'+src+'">';e.target.dataset.src=src;}
   else e.target.querySelector(".noimg").textContent="尚無圖片";
- }catch(_ ){e.target.querySelector(".noimg").textContent="載入失敗";}});},{rootMargin:"200px"});
+  e.target.onclick=()=>showVocab(w,e.target.dataset.src);
+ }catch(_ ){e.target.querySelector(".noimg").textContent="載入失敗";e.target.onclick=()=>showVocab(w);}});},{rootMargin:"200px"});
 $$("#vocabGrid .card").forEach(c=>io.observe(c));
+function closePop(){$("#pop").style.display="none";}
+function exampleOf(w){if(U.examples[w])return U.examples[w];
+ const s=U.lesson.find(s=>s[0].split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||U.lesson.find(s=>s[0].includes(w));
+ return s||["我 "+w+"。","我"+w+"。"];}
+async function showVocab(w,src){$("#popbadge").textContent="第9冊第"+U.n+"單元";
+ $("#popword").textContent=w;const ex=exampleOf(w);
+ $("#popExG").textContent=ex[0];$("#popExZ").textContent=ex[1];
+ $("#popbody").innerHTML=src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>';
+ $("#pop").style.display="grid";
+ if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
+  $("#popbody").innerHTML=src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>';}}
 /* patterns + slots */
 $("#patterns").innerHTML=U.patterns.map(p=>"<h3>句型："+p[0]+"</h3>"+p[1].map(e=>'<div class="qa"><div style="font-weight:700;color:var(--dark)">'+e[0]+'</div><div>'+e[1]+'</div></div>').join("")).join("");
 let slotImgs={};

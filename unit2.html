@@ -26,13 +26,27 @@ button:disabled{opacity:.45;cursor:default}
 .card img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:var(--c1)}
 .card .w{font-weight:800;color:var(--dark);font-size:18px;margin-top:6px}.card .noimg{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--c1);border-radius:10px}
 .chips button.sel{background:var(--c2);color:var(--dark);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
-.qa{background:var(--c1);border-radius:14px;padding:12px;margin:8px 0}.qa .a{display:none;margin-top:6px;color:var(--dark);font-weight:700}
+.qa{background:var(--c1);border-radius:18px;padding:18px 20px;margin:0}
+.qa .q{font-size:clamp(24px,3.5vw,34px);font-weight:800;color:var(--dark);line-height:1.55}
+.qa .a{display:none;margin-top:12px;color:var(--dark);font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.55}
+.qa button{font-size:19px;padding:9px 26px;margin:14px 0 0}
+.slothead{font-size:clamp(24px,3.5vw,32px);margin:18px 0 6px}
+.slotdesc{font-size:clamp(18px,2.5vw,21px);line-height:1.6;margin:0 0 12px}
+.slotwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.slotimgcol{position:sticky;top:64px;min-width:0}
+.slotqcol{min-width:0}
+.qcount{font-size:20px;font-weight:800;color:var(--dark);margin:2px 0 10px}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.qnav button{font-size:18px;padding:9px 20px;margin:0}
+.qnav .qnum{padding:9px 16px}
+@media (max-width:760px){.slotwrap{grid-template-columns:1fr;gap:12px}.slotimgcol{position:static}.slotimg{max-height:40vh}.qa{padding:14px 16px}.qnav button{font-size:17px;padding:8px 16px}}
 .patbtns{margin:4px 0 6px}.patbtns button{font-size:20px;padding:10px 28px}
 .pathead{font-size:clamp(26px,4.5vw,38px);line-height:1.45;color:var(--dark);margin:16px 0 12px}
 .patex{background:var(--c1);border-radius:18px;padding:18px 22px;margin:12px 0}
 .patex .g{font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--dark);line-height:1.5}
 .patex .z{font-size:clamp(20px,3vw,26px);color:var(--sub);margin-top:6px;line-height:1.5}
-.slotimg{width:100%;border-radius:16px;margin:10px 0;cursor:zoom-in}
+.slotimg{width:100%;max-height:62vh;object-fit:contain;border-radius:16px;cursor:zoom-in;background:var(--c1);display:block}
+.slotimgcol .empty{margin:0}
 .empty{border:2px dashed var(--ac);border-radius:16px;padding:26px;text-align:center;color:var(--muted);margin:10px 0;background:#fff}
 .tok{font-size:19px;padding:9px 18px}.tok.used{opacity:.3}.tok.right{background:#f7e8d8;color:var(--dark);border-color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac);font-weight:800}.tok.wrong{background:#fff;color:var(--muted);border-style:dashed;opacity:.6;text-decoration:line-through}
 .ansbox{min-height:58px;border:2px dashed var(--ac);border-radius:14px;padding:8px;margin:10px 0;background:#fff}
@@ -281,17 +295,27 @@ renderPattern(0);
 let slotImgs={};
 async function loadSlotImgs(){try{const r=await fetch(FB+"/book9unit"+U.n+"Images.json");slotImgs=(await r.json())||{};
  if(slotImgs["dialogue-practice"]&&!slotImgs["dialogue-1"])slotImgs["dialogue-1"]=slotImgs["dialogue-practice"];
- renderSlot(curSlot);}catch(_ ){}}
-let curSlot=0;const slotKeys=["dialogue-1","dialogue-2","story"];
+ renderSlot(curSlot,true);}catch(_ ){}}
+let curSlot=0,curQ=0;const slotKeys=["dialogue-1","dialogue-2","story"];
 $("#slotBtns").innerHTML=U.slots.map((s,i)=>'<button onclick="renderSlot('+i+')">'+s[0]+'</button>').join("");
-function renderSlot(i){curSlot=i;$$("#slotBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
+function renderSlot(i,keepQ){curSlot=i;if(!keepQ)curQ=0;$$("#slotBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
  const s=U.slots[i],img=slotImgs[slotKeys[i]];
- $("#slotBox").innerHTML="<h3>"+s[0]+"</h3><p>"+s[1]+"</p>"+
-  (img?'<img class="slotimg" src="'+img+'" alt="'+s[0]+'" onclick="lightbox(this.src,\''+s[0]+'\')">'
-      :'<div class="empty">尚未上傳'+s[0]+'圖片（圖片存在雲端，在 Muse 版上傳後這裡會顯示）<br><label>或在本機選圖預覽：<input type="file" accept="image/*" onchange="localImg(this)"></label></div>')+
-  s[2].map((q,j)=>'<div class="qa"><div>'+q[0]+'</div><button onclick="this.nextElementSibling.style.display=\'block\'">看答案</button><div class="a">'+q[1]+'</div></div>').join("");}
+ if(curQ>=s[2].length)curQ=0;const q=s[2][curQ];
+ $("#slotBox").innerHTML='<h3 class="slothead">'+s[0]+'</h3><p class="slotdesc">'+s[1]+'</p>'
+  +'<div class="slotwrap"><div class="slotimgcol">'
+  +(img?'<img class="slotimg" src="'+img+'" alt="'+s[0]+'" onclick="lightbox(this.src,\''+s[0]+'\')">'
+      :'<div class="empty">尚未上傳'+s[0]+'圖片（圖片存在雲端，在 Muse 版上傳後這裡會顯示）<br><label>或在本機選圖預覽：<input type="file" accept="image/*" onchange="localImg(this)"></label></div>')
+  +'</div><div class="slotqcol"><div class="qcount">第 '+(curQ+1)+' / '+s[2].length+' 題</div>'
+  +'<div class="qa"><div class="q">'+q[0]+'</div><button onclick="toggleSlotAns(this)">看答案</button><div class="a">'+q[1]+'</div></div>'
+  +'<div class="qnav"><button onclick="slotQ(-1)"'+(curQ===0?' disabled':'')+'>← 上一題</button>'
+  +s[2].map((_,j)=>'<button class="qnum'+(j===curQ?' sel':'')+'" onclick="slotQTo('+j+')">'+(j+1)+'</button>').join("")
+  +'<button onclick="slotQ(1)"'+(curQ===s[2].length-1?' disabled':'')+'>下一題 →</button></div>'
+  +'</div></div>';}
+function slotQ(d){slotQTo(curQ+d);}
+function slotQTo(j){const n=U.slots[curSlot][2].length;curQ=Math.max(0,Math.min(n-1,j));renderSlot(curSlot,true);}
+function toggleSlotAns(b){const a=b.nextElementSibling,on=a.style.display==='block';a.style.display=on?'none':'block';b.textContent=on?'看答案':'隱藏答案';}
 function localImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{slotImgs[slotKeys[curSlot]]=r.result;renderSlot(curSlot);};r.readAsDataURL(f);}
+ r.onload=()=>{slotImgs[slotKeys[curSlot]]=r.result;renderSlot(curSlot,true);};r.readAsDataURL(f);}
 renderSlot(0);loadSlotImgs();
 /* word order: 20 questions from lesson + extra; teacher-editable answers (localStorage) */
 const DEFAULT_QUESTIONS=[...U.lesson.map(s=>[s[0].replace(/[，。：「」]/g,""),s[1]]),...U.extra].slice(0,20)

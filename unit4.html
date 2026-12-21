@@ -224,25 +224,38 @@ function moveQ(d){qi=(qi+d+QUESTIONS.length)%QUESTIONS.length;renderQ();}
 renderQ();
 /* task card */
 const LS="book9u"+U.n+"-task";
-let sel=U.cats.map(()=>0),edited={},custom=null,editing=false;
+let sel=U.cats.map(()=>0),edited={},editing=false;
 try{const s=JSON.parse(localStorage.getItem(LS)||"null");
- if(s){sel=s.sel||sel;edited=s.edited||{};custom=s.custom||null;}}catch(_ ){}
+ if(s){sel=s.sel||sel;edited=s.edited||{};
+  if(s.custom)s.custom.forEach((l,i)=>{if(!edited[i])edited[i]=l;});}}catch(_ ){}
 function fill(t){return t.replace(/\{(\d+)\}/g,(_,i)=>U.cats[+i][1][sel[+i]]);}
-function scriptLines(){return U.script.map((l,i)=>edited[i]||{role:l[0],g:fill(l[1]),z:fill(l[2])});}
-function save(){localStorage.setItem(LS,JSON.stringify({sel,edited,custom}));
+function escRe(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function tplRe(t){return new RegExp("^"+t.split(/(\{\d+\})/).map(p=>{const m=p.match(/^\{(\d+)\}$/);
+ return m?"(?:"+U.cats[+m[1]][1].map(escRe).join("|")+")":escRe(p);}).join("")+"$");}
+function isTplLine(l,i){const t=U.script[i];return !!l&&tplRe(t[1]).test(l.g)&&tplRe(t[2]).test(l.z);}
+function cleanEdited(){Object.keys(edited).forEach(i=>{if(isTplLine(edited[i],+i))delete edited[i];});}
+cleanEdited();
+function scriptLines(){return U.script.map((l,i)=>edited[i]
+ ?{role:edited[i].role||l[0],g:fill(edited[i].g),z:fill(edited[i].z)}
+ :{role:l[0],g:fill(l[1]),z:fill(l[2])});}
+function save(){localStorage.setItem(LS,JSON.stringify({sel,edited}));
  $("#saveMsg").textContent="已保存（本機）";}
 function renderCats(){$("#cats").innerHTML=U.cats.map((c,i)=>'<div class="cat"><b>'+c[0]+'：</b>'+
  c[1].map((o,j)=>'<button class="'+(sel[i]===j?"sel":"")+'" onclick="pick('+i+','+j+')">'+o+'</button>').join("")+"</div>").join("");}
-function renderScript(){const lines=custom||scriptLines(),seen={};$("#lineCount").textContent=lines.length;
+function renderScript(){const lines=scriptLines(),seen={};$("#lineCount").textContent=lines.length;
  $("#scriptBox").innerHTML=lines.map((l,i)=>'<div class="line '+roleClass(l.role,seen)+'"><span class="role">'+l.role+'</span><div style="flex:1">'+
   (editing?'<input value="'+l.g.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'g\',this.value)"><input value="'+l.z.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'z\',this.value)">'
           :'<div class="g">'+l.g+(edited[i]?' <span class="small">（已修改）</span>':"")+'</div><div class="z">'+l.z+'</div>')+"</div></div>").join("");
  $("#roleLegend").innerHTML=Object.keys(seen).map(r=>'<span class="line r'+seen[r]+'"><span class="role">'+r+'</span></span>').join("");}
-function pick(i,j){sel[i]=j;custom=null;renderCats();renderScript();save();}
-function randomCats(){sel=U.cats.map(c=>Math.floor(Math.random()*c[1].length));custom=null;renderCats();renderScript();save();}
-function resetScript(){edited={};custom=null;renderScript();save();}
+function pick(i,j){cleanEdited();sel[i]=j;renderCats();renderScript();save();}
+function randomCats(){cleanEdited();sel=U.cats.map(c=>Math.floor(Math.random()*c[1].length));renderCats();renderScript();save();}
+function resetScript(){edited={};renderScript();save();}
 function toggleEdit(){editing=!editing;$("#editBtn").textContent=editing?"完成編輯":"編輯劇本";renderScript();}
-function editLine(i,k,v){const lines=custom||scriptLines();lines[i][k]=v;
- if(custom)custom=lines;else edited[i]=lines[i];save();}
+function unfill(t,i){const refs=[...new Set([...(U.script[i][1]+U.script[i][2]).matchAll(/\{(\d+)\}/g)].map(m=>+m[1]))];
+ refs.sort((a,b)=>U.cats[b][1][sel[b]].length-U.cats[a][1][sel[a]].length);
+ refs.forEach(c=>{t=t.split(U.cats[c][1][sel[c]]).join("{"+c+"}");});return t;}
+function editLine(i,k,v){const cur=edited[i]||{role:U.script[i][0],g:U.script[i][1],z:U.script[i][2]};
+ cur[k]=unfill(v,i);edited[i]=cur;
+ if(cur.g===U.script[i][1]&&cur.z===U.script[i][2])delete edited[i];save();}
 renderCats();renderScript();
 </script></body></html>

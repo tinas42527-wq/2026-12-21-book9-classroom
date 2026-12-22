@@ -730,7 +730,7 @@ const DEFAULT_PATTERNS=U.patterns.map((p,i)=>{
  if(/^句型[一二三四]$/.test(t))t="";
  return {title:t,formula:p[0],examples:p[1].map(e=>[e[0],e[1]||""])};});
 let patList=DEFAULT_PATTERNS.map(p=>({title:p.title,formula:p.formula,examples:p.examples.map(e=>[...e])}));
-let patEdited={},curPat=0,patEditing=false,patMsg="",patSaveTimer=null;
+let patEdited={},curPat=0,patEditing=false,patMsg="",patSaveTimer=null,patDirty={},patCloudTs=0,patDraftG="",patDraftZ="";
 try{patEdited=JSON.parse(localStorage.getItem(PAT_LS)||"{}")||{};}catch(_){patEdited={};}
 function patEntryValid(e){return !!(e&&(e.deleted||normPattern(e)));}
 function applyPatEdited(){patList=DEFAULT_PATTERNS.map(p=>({title:p.title,formula:p.formula,examples:p.examples.map(e=>[...e])}));
@@ -744,7 +744,7 @@ function renderPatBtns(){$("#patternBtns").innerHTML=patList.map((p,i)=>
 function renderPattern(i){curPat=i;renderPatBtns();const p=patList[i];
  let h='<div class="task-head"><h3 class="pathead" style="margin:0">'
   +(p.title?lEsc(p.title)+"：":"")+lEsc(p.formula)
-  +(patIsEdited(i)?' <span class="small">（已修改）</span>':"")+'</h3>'
+  +' <span class="small" id="patMark">'+(patIsEdited(i)?"（已修改）":"")+'</span></h3>'
   +'<div class="task-btns"><button id="patEditBtn" onclick="togglePatEdit()">'
   +(patEditing?"完成編輯":"編輯句型")+'</button>'
   +'<button onclick="resetPattern()">還原預設</button>'
@@ -752,38 +752,43 @@ function renderPattern(i){curPat=i;renderPatBtns();const p=patList[i];
  if(patEditing){
   h+='<div class="ordedit"><b style="color:var(--dark)">編輯'+(PAT_CN[i]||"句型")+'</b>'
    +'<label>句型名稱（可留空）</label><input type="text" value="'+lEsc(p.title)
-   +'" placeholder="例：幫某人做某事" onchange="patField(\'title\',this.value)">'
+   +'" placeholder="例：幫某人做某事" oninput="patField(\'title\',this.value,true)" onchange="patField(\'title\',this.value)">'
    +'<label>句型公式</label><input type="text" value="'+lEsc(p.formula)
-   +'" placeholder="例：人＋幫某人＋做某事" onchange="patField(\'formula\',this.value)">'
+   +'" placeholder="例：人＋幫某人＋做某事" oninput="patField(\'formula\',this.value,true)" onchange="patField(\'formula\',this.value)">'
    +p.examples.map((e,j)=>'<label>範例 '+(j+1)+' 手語語序</label>'
-     +'<input type="text" value="'+lEsc(e[0])+'" onchange="patExample('+j+',\'g\',this.value)">'
+     +'<input type="text" value="'+lEsc(e[0])+'" oninput="patExample('+j+',\'g\',this.value,true)" onchange="patExample('+j+',\'g\',this.value)">'
      +'<label>範例 '+(j+1)+' 中文翻譯（可留空）</label>'
-     +'<input type="text" value="'+lEsc(e[1])+'" onchange="patExample('+j+',\'z\',this.value)">'
+     +'<input type="text" value="'+lEsc(e[1])+'" oninput="patExample('+j+',\'z\',this.value,true)" onchange="patExample('+j+',\'z\',this.value)">'
      +'<div style="margin-top:6px"><button onclick="delPatExample('+j+')" title="刪除這個範例">✕ 刪除範例 '+(j+1)+'</button></div>').join("")
-   +'<label>新增範例手語語序</label><input type="text" id="newPatG" placeholder="例：我 幫(你) 打掃。">'
-   +'<label>新增範例中文翻譯（可留空）</label><input type="text" id="newPatZ" placeholder="例：我幫你打掃。">'
+   +'<label>新增範例手語語序</label><input type="text" id="newPatG" value="'+lEsc(patDraftG)+'" oninput="patDraftG=this.value" placeholder="例：我 幫(你) 打掃。">'
+   +'<label>新增範例中文翻譯（可留空）</label><input type="text" id="newPatZ" value="'+lEsc(patDraftZ)+'" oninput="patDraftZ=this.value" placeholder="例：我幫你打掃。">'
    +'<div style="margin-top:10px"><button class="primary" onclick="addPatExample()">＋新增範例</button></div>'
-   +'<p class="small">改好離開輸入框就會自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室句型獨立保存。</p></div>';
+   +'<p class="small">邊打字邊自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室句型獨立保存。</p></div>';
  }else{
   h+=p.examples.map(e=>'<div class="patex"><div class="g">'+lEsc(e[0])+'</div>'
    +(e[1]?'<div class="z">'+lEsc(e[1])+'</div>':"")+'</div>').join("");
  }
  $("#patterns").innerHTML=h;}
-function switchPattern(i){patEditing=false;patMsg="";renderPattern(i);}
+function switchPattern(i){patEditing=false;patMsg="";patDraftG="";patDraftZ="";renderPattern(i);}
 function togglePatEdit(){patEditing=!patEditing;patMsg="";renderPattern(curPat);}
-function savePattern(note){const i=curPat;
- const ts=Math.max(Date.now(),((patEdited[i]||{}).ts||0)+1);
+function savePattern(note){const i=curPat;patDirty[i]=true;
+ const ts=Math.max(Date.now(),((patEdited[i]||{}).ts||0)+1,patCloudTs+1);
  patEdited[i]=patIsEdited(i)
   ?{title:patList[i].title,formula:patList[i].formula,examples:patList[i].examples.map(e=>[...e]),ts:ts}
   :{deleted:true,ts:ts};
  persistPatterns();patMsg=(note?note+"・":"")+"保存到雲端中…";
+ const _el=$("#patMsg");if(_el)_el.textContent=patMsg;
+ const _mk=$("#patMark");if(_mk)_mk.textContent=patIsEdited(i)?"（已修改）":"";
+ renderPatBtns();
  clearTimeout(patSaveTimer);
  patSaveTimer=setTimeout(()=>syncPatterns(note),600);}
 function mergePatterns(cloud){let localNewer=false;const out={};
  DEFAULT_PATTERNS.forEach((_,i)=>{
   const c=cloud?cloud[i]:null,l=patEdited[i];
   const cv=patEntryValid(c)?c:null,lv=patEntryValid(l)?l:null;
-  if(lv&&(!cv||(lv.ts||0)>(cv.ts||0))){out[i]=lv;localNewer=true;}
+  if(cv)patCloudTs=Math.max(patCloudTs,cv.ts||0);
+  /* 本次開啟後老師改過的句型以本機為準，慢回來的雲端舊資料不能蓋掉 */
+  if(lv&&(patDirty[i]||!cv||(lv.ts||0)>(cv.ts||0))){out[i]=lv;localNewer=true;}
   else if(cv)out[i]=cv;});
  return {merged:out,localNewer:localNewer};}
 async function syncPatterns(note){try{const r=await fetch(FB+PAT_CLOUD);if(!r.ok)throw new Error(r.status);
@@ -800,20 +805,28 @@ async function loadPatternsCloud(){try{const r=await fetch(FB+PAT_CLOUD);if(!r.o
   if(m.localNewer){try{await fbPut(PAT_CLOUD,patEdited);}catch(_){}}
   renderPatBtns();if(!patEditing)renderPattern(curPat);
  }catch(_){}}
-function patField(k,v){v=v.trim();
+function patField(k,v,live){
+ if(live){if(k==="formula"&&!v.trim())return;
+  if(patList[curPat][k]===v)return;
+  patList[curPat][k]=v;savePattern();return;}
+ v=v.trim();
  if(k==="formula"&&!v){patMsg="句型公式不能空白，這一項沒有改";renderPattern(curPat);return;}
  if(patList[curPat][k]===v)return;
- patList[curPat][k]=v;savePattern();renderPattern(curPat);}
-function patExample(j,k,v){v=v.trim();const idx=k==="g"?0:1;
+ patList[curPat][k]=v;savePattern();}
+function patExample(j,k,v,live){const idx=k==="g"?0:1;
+ if(live){if(k==="g"&&!v.trim())return;
+  if(patList[curPat].examples[j][idx]===v)return;
+  patList[curPat].examples[j][idx]=v;savePattern();return;}
+ v=v.trim();
  if(k==="g"&&!v){patMsg="範例手語語序不能空白，這一句沒有改";renderPattern(curPat);return;}
  if(patList[curPat].examples[j][idx]===v)return;
- patList[curPat].examples[j][idx]=v;savePattern();renderPattern(curPat);}
+ patList[curPat].examples[j][idx]=v;savePattern();}
 function delPatExample(j){if(patList[curPat].examples.length<=1){
   patMsg="範例至少保留一句喔";renderPattern(curPat);return;}
  patList[curPat].examples.splice(j,1);savePattern("已刪除範例");renderPattern(curPat);}
 function addPatExample(){const g=$("#newPatG").value.trim(),z=$("#newPatZ").value.trim();
  if(!g){patMsg="請先輸入新增範例的手語語序";renderPattern(curPat);return;}
- patList[curPat].examples.push([g,z]);savePattern("已新增範例");renderPattern(curPat);}
+ patList[curPat].examples.push([g,z]);patDraftG="";patDraftZ="";savePattern("已新增範例");renderPattern(curPat);}
 function resetPattern(){const d=DEFAULT_PATTERNS[curPat];
  patList[curPat]={title:d.title,formula:d.formula,examples:d.examples.map(e=>[...e])};
  savePattern("已還原預設句型");renderPattern(curPat);}

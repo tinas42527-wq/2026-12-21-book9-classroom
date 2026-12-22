@@ -189,9 +189,9 @@ span.tok:hover,span.tok:active{background:var(--butter);box-shadow:inset 0 0 0 2
 .ansbox{border:2px dashed var(--lav);border-radius:16px;background:var(--pinksoft);min-height:76px;padding:12px}
 button.tok{border:1px solid var(--lav);background:#fff;color:var(--ink);border-radius:13px;padding:10px 18px;box-shadow:0 2px 8px rgba(91,58,82,.12)}
 button.tok:hover{background:var(--lavsoft);border-color:var(--lav)}
-#ansBox button.tok{background:var(--lavsoft);border-color:var(--accent)}
+#ansBox button.tok{background:var(--lavsoft);border-color:var(--accent)}button.tok{touch-action:none;cursor:grab}button.tok:active{cursor:grabbing}button.tok.dragging{opacity:.35}.ansbox.dragover{border-color:var(--accent);background:var(--lavsoft);box-shadow:inset 0 0 0 2px var(--lav)}.ansbox.dropend{box-shadow:inset -4px 0 0 var(--accent)}#ansBox button.tok.dropbefore{box-shadow:-5px 0 0 var(--accent)}#tokBox.dragover{outline:2px dashed var(--lav);outline-offset:4px;border-radius:14px}.dragghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;transform:scale(1.06);margin:0}
 button.tok.right{background:var(--mint);border-color:var(--mint)}
-.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}#catEdit input{font:inherit;padding:5px 8px;border-radius:999px;border:1.5px solid var(--line);margin:2px;background:#fff}#catEdit button{padding:5px 10px}
 .cat b{color:var(--ink);font-family:var(--serif)}
 .line{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
 .line .g{color:var(--ink)}
@@ -418,7 +418,7 @@ section{margin:30px 0 0}
 <div class="ordmeta"><span id="qTitle"></span><span class="score" id="score"></span></div>
 <div class="task-btns"><button id="orderEditBtn" onclick="toggleOrderEdit()">編輯本題答案</button>
 <button onclick="resetOrderQ()">還原預設</button></div></div>
-<p>看中文句子，點選詞彙卡排成手語語序。已排進去的卡點一下可以拿掉重排。老師可編輯本題中文與正確語序，保存在這台裝置的瀏覽器。</p>
+<p>看中文句子，把詞彙卡拖進答案框（或點一下）排成手語語序。已排進去的卡可以拖曳調整順序，拖回下方或點一下可以拿掉重排。老師可編輯本題中文與正確語序，保存在這台裝置的瀏覽器。</p>
 <div id="qZh" style="font-size:20px;font-weight:700"></div>
 <div class="ansbox" id="ansBox"></div><div id="tokBox"></div>
 <div id="orderEdit" style="display:none"></div>
@@ -430,9 +430,11 @@ section{margin:30px 0 0}
 <div class="task-btns"><button class="primary" onclick="randomCats()">隨機換一組</button>
 <button onclick="resetScript()">還原預設劇本</button>
 <button id="editBtn" onclick="toggleEdit()">編輯劇本</button>
+<button id="catEditBtn" onclick="toggleCatEdit()">編輯詞彙</button>
+<button onclick="resetCats()">還原預設詞彙</button><span class="small" id="catMark"></span>
 <span class="small" id="saveMsg"></span></div></div>
-<p class="small">選每一類的選項，對話劇本會即時跟著換；不合邏輯的組合會自動調整（例如下雨就不會游泳、在動物園不會游泳）。劇本可手動修改，自動保存到雲端，其他裝置重新整理就會看到；沒網路時先存在這台裝置。</p>
-<div id="cats"></div>
+<p class="small">選每一類的選項，對話劇本會即時跟著換；不合邏輯的組合會自動調整（例如下雨就不會游泳、在動物園不會游泳）。任務卡詞彙與劇本可手動修改，自動保存到雲端，其他裝置重新整理就會看到；沒網路時先存在這台裝置。</p>
+<div id="cats"></div><div id="catEdit" style="display:none"></div>
 <h3>對話劇本（<span id="lineCount"></span> 句）</h3><div class="rolelegend" id="roleLegend"></div><div id="scriptBox"></div></section>
 </main>
 <footer><a href="index.html">← 回入口網站（第9冊）</a><p class="small">內容整理自臺灣手語第九冊《狗狗生病了》課本與教師手冊・第三單元「醫生的叮嚀」</p></footer>
@@ -674,10 +676,48 @@ function renderQ(){const q=QUESTIONS[qi];placed=[];pool=shuffled(q.toks.map((t,i
  if(orderEditing)renderOrderEdit();
  drawToks();}
 function drawToks(){const q=QUESTIONS[qi];
- $("#ansBox").innerHTML=placed.map((p,k)=>'<button class="tok" title="點一下拿掉重排" onclick="unplace('+k+')">'+escHtml(p.t)+'</button>').join("")||'<span class="small">點下方詞彙卡排進來（排錯點卡片可拿掉）</span>';
- $("#tokBox").innerHTML=pool.map((p,k)=>placed.includes(p)?"":'<button class="tok" onclick="place('+k+')">'+escHtml(p.t)+'</button>').join("");}
-function place(k){placed.push(pool[k]);drawToks();}
-function unplace(k){placed.splice(k,1);drawToks();}
+ $("#ansBox").innerHTML=placed.map((p,k)=>'<button class="tok" draggable="true" data-pos="'+k+'" title="拖曳調整順序，點一下拿掉" onclick="unplace('+k+')" ondragstart="tokDragStart(event,\'placed\','+k+')" ondragend="tokDragEnd()" onpointerdown="tokPointerDown(event,\'placed\','+k+')">'+escHtml(p.t)+'</button>').join("")||'<span class="small">把下方詞彙卡拖進來，或點一下排進來（排錯點卡片可拿掉）</span>';
+ $("#tokBox").innerHTML=pool.map((p,k)=>placed.includes(p)?"":'<button class="tok" draggable="true" data-pool="'+k+'" title="拖曳到上方答案框，或點一下排進去" onclick="place('+k+')" ondragstart="tokDragStart(event,\'pool\','+k+')" ondragend="tokDragEnd()" onpointerdown="tokPointerDown(event,\'pool\','+k+')">'+escHtml(p.t)+'</button>').join("");}
+let dragSrc=null,suppressClickUntil=0,ptrDrag=null;
+function place(k){if(Date.now()<suppressClickUntil)return;placed.push(pool[k]);drawToks();}
+function unplace(k){if(Date.now()<suppressClickUntil)return;placed.splice(k,1);drawToks();}
+function insertPlaced(k,at){if(!pool[k]||placed.includes(pool[k]))return false;at=Math.max(0,Math.min(at,placed.length));placed.splice(at,0,pool[k]);return true;}
+function movePlaced(from,at){if(from<0||from>=placed.length)return false;at=Math.max(0,Math.min(at,placed.length));if(at===from||at===from+1)return false;const p=placed.splice(from,1)[0];if(at>from)at--;placed.splice(at,0,p);return true;}
+function dropIndexAt(x,y){const cards=$$("#ansBox button.tok");for(let i=0;i<cards.length;i++){const r=cards[i].getBoundingClientRect();if(y<r.top)return i;if(y<=r.bottom&&x<r.left+r.width/2)return i;}return cards.length;}
+function markDrop(at){$$("#ansBox button.tok").forEach((c,i)=>c.classList.toggle("dropbefore",i===at));$("#ansBox").classList.toggle("dropend",at>=placed.length);}
+function clearDrop(){$$("#ansBox button.tok").forEach(c=>c.classList.remove("dropbefore"));$("#ansBox").classList.remove("dragover","dropend");const t=$("#tokBox");if(t)t.classList.remove("dragover");}
+function applyDrop(x,y){if(!dragSrc)return false;const at=dropIndexAt(x,y);const ok=dragSrc.type==="pool"?insertPlaced(dragSrc.idx,at):movePlaced(dragSrc.idx,at);if(ok)drawToks();return ok;}
+function tokDragStart(e,type,idx){dragSrc={type:type,idx:idx};try{e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",type+":"+idx);}catch(_ ){}e.currentTarget.classList.add("dragging");}
+function tokDragEnd(){dragSrc=null;clearDrop();$$("button.tok.dragging").forEach(c=>c.classList.remove("dragging"));}
+function setupTokDnd(){const a=$("#ansBox"),t=$("#tokBox");if(!a||!t||a.dataset.dnd)return;a.dataset.dnd="1";
+ a.addEventListener("dragover",e=>{if(!dragSrc)return;e.preventDefault();try{e.dataTransfer.dropEffect="move";}catch(_ ){}a.classList.add("dragover");markDrop(dropIndexAt(e.clientX,e.clientY));});
+ a.addEventListener("dragleave",e=>{if(!a.contains(e.relatedTarget))clearDrop();});
+ a.addEventListener("drop",e=>{e.preventDefault();applyDrop(e.clientX,e.clientY);tokDragEnd();});
+ t.addEventListener("dragover",e=>{if(!dragSrc||dragSrc.type!=="placed")return;e.preventDefault();t.classList.add("dragover");});
+ t.addEventListener("dragleave",()=>t.classList.remove("dragover"));
+ t.addEventListener("drop",e=>{e.preventDefault();if(dragSrc&&dragSrc.type==="placed"){placed.splice(dragSrc.idx,1);drawToks();}tokDragEnd();});}
+function tokPointerDown(e,type,idx){if(e.pointerType==="mouse")return;
+ ptrDrag={type:type,idx:idx,x0:e.clientX,y0:e.clientY,active:false,ghost:null,el:e.currentTarget,id:e.pointerId};
+ const move=ev=>{if(!ptrDrag||ev.pointerId!==ptrDrag.id)return;
+  if(!ptrDrag.active){if(Math.hypot(ev.clientX-ptrDrag.x0,ev.clientY-ptrDrag.y0)<8)return;
+   ptrDrag.active=true;dragSrc={type:ptrDrag.type,idx:ptrDrag.idx};
+   const g=ptrDrag.el.cloneNode(true);g.className="tok dragghost";g.removeAttribute("onclick");
+   g.style.width=ptrDrag.el.getBoundingClientRect().width+"px";document.body.appendChild(g);
+   ptrDrag.ghost=g;ptrDrag.el.classList.add("dragging");}
+  ev.preventDefault();const g=ptrDrag.ghost;
+  g.style.left=(ev.clientX-g.offsetWidth/2)+"px";g.style.top=(ev.clientY-g.offsetHeight/2)+"px";
+  const a=$("#ansBox"),r=a.getBoundingClientRect();
+  const over=ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom;
+  if(over){a.classList.add("dragover");markDrop(dropIndexAt(ev.clientX,ev.clientY));}else clearDrop();};
+ const up=ev=>{document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+  if(ptrDrag&&ptrDrag.active){suppressClickUntil=Date.now()+350;
+   const a=$("#ansBox"),r=a.getBoundingClientRect(),t=$("#tokBox"),tr=t.getBoundingClientRect();
+   if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)applyDrop(ev.clientX,ev.clientY);
+   else if(dragSrc&&dragSrc.type==="placed"&&ev.clientX>=tr.left&&ev.clientX<=tr.right&&ev.clientY>=tr.top&&ev.clientY<=tr.bottom){placed.splice(dragSrc.idx,1);drawToks();}
+   if(ptrDrag.ghost)ptrDrag.ghost.remove();tokDragEnd();}
+  ptrDrag=null;};
+ document.addEventListener("pointermove",move,{passive:false});
+ document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);}
 function checkOrder(){const q=QUESTIONS[qi];
  if(placed.length<q.toks.length){$("#orderMsg").textContent="還沒排完喔";return;}
  const ok=placed.every((p,i)=>p.t===q.toks[i]);
@@ -724,12 +764,16 @@ function resetOrderQ(){delete orderEdited[qi];
  QUESTIONS[qi]={zh:DEFAULT_QUESTIONS[qi].zh,toks:[...DEFAULT_QUESTIONS[qi].toks]};
  saveOrderEdited();delete done[qi];editToks=[...QUESTIONS[qi].toks];renderQ();
  $("#orderMsg").textContent="已還原預設答案";}
-renderQ();
+renderQ();setupTokDnd();
 /* task card */
 const LS="book9u"+U.n+"-task";
-let sel=U.cats.map(()=>0),edited={},editing=false,localTs=0,scriptDirty=false;
+const DEFAULT_CATS=JSON.parse(JSON.stringify(U.cats)),DEFAULT_RULES=JSON.parse(JSON.stringify(U.rules||[]));
+let sel=U.cats.map(()=>0),edited={},editing=false,catEditing=false,localTs=0,scriptDirty=false;
+function validCats(c){return Array.isArray(c)&&c.length===DEFAULT_CATS.length&&c.every(x=>Array.isArray(x)&&typeof x[0]==="string"&&x[0].trim()&&Array.isArray(x[1])&&x[1].length&&x[1].every(o=>typeof o==="string"&&o.trim()));}
+function applyCats(c,r){if(validCats(c))U.cats=JSON.parse(JSON.stringify(c));if(Array.isArray(r))U.rules=JSON.parse(JSON.stringify(r));}
+function catsEdited(){return JSON.stringify(U.cats)!==JSON.stringify(DEFAULT_CATS);}
 try{const s=JSON.parse(localStorage.getItem(LS)||"null");
- if(s){sel=s.sel||sel;edited=s.edited||{};localTs=s.ts||0;
+ if(s){applyCats(s.cats,s.rules);sel=s.sel||sel;edited=s.edited||{};localTs=s.ts||0;
   if(s.custom)s.custom.forEach((l,i)=>{if(!edited[i])edited[i]=l;});}}catch(_ ){}
 function fill(t){return t.replace(/\{(\d+)\}/g,(_,i)=>U.cats[+i][1][sel[+i]]);}
 function escRe(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
@@ -808,10 +852,10 @@ function scriptLines(){return U.script.map((l,i)=>edited[i]
 const SCRIPT_CLOUD="/book9unit"+U.n+"Script.json";
 let saveTimer=null;
 function save(note){scriptDirty=true;localTs=Date.now();
- try{localStorage.setItem(LS,JSON.stringify({sel,edited,ts:localTs}));}catch(_ ){}
+ try{localStorage.setItem(LS,JSON.stringify({sel,edited,cats:U.cats,rules:U.rules,ts:localTs}));}catch(_ ){}
  $("#saveMsg").textContent=(note?note+"・":"")+"保存到雲端中…";
  clearTimeout(saveTimer);
- saveTimer=setTimeout(async()=>{const payload={sel:[...sel],edited:JSON.parse(JSON.stringify(edited)),ts:localTs};
+ saveTimer=setTimeout(async()=>{const payload={sel:[...sel],edited:JSON.parse(JSON.stringify(edited)),cats:JSON.parse(JSON.stringify(U.cats)),rules:JSON.parse(JSON.stringify(U.rules||[])),ts:localTs};
   try{await fbPut(SCRIPT_CLOUD,payload);
    $("#saveMsg").textContent=(note?note+"・":"")+"已保存（雲端）✓ 其他裝置重新整理就會看到";
   }catch(e){$("#saveMsg").textContent=(note?note+"・":"")+"已保存（本機，雲端失敗，連上網路後再改一次就會同步）";}},600);}
@@ -819,15 +863,16 @@ async function loadScriptCloud(){try{const r=await fetch(FB+SCRIPT_CLOUD);
   if(!r.ok)throw new Error(r.status);const d=await r.json();
   if(scriptDirty)return; /* user already changed something: keep theirs, save() will push */
   if(d&&Array.isArray(d.sel)&&d.edited&&typeof d.edited==="object"){
-   if((d.ts||0)>=localTs){sel=d.sel;edited=d.edited;localTs=d.ts||0;cleanEdited();fixSel(-1,false);
-    try{localStorage.setItem(LS,JSON.stringify({sel,edited,ts:localTs}));}catch(_ ){}
+   if((d.ts||0)>=localTs){applyCats(d.cats,d.rules);sel=d.sel;edited=d.edited;localTs=d.ts||0;cleanEdited();fixSel(-1,false);
+    try{localStorage.setItem(LS,JSON.stringify({sel,edited,cats:U.cats,rules:U.rules,ts:localTs}));}catch(_ ){}
     renderCats();renderScript();
     $("#saveMsg").textContent="已載入雲端劇本 ✓";}
    else save(); /* local is newer (offline edits): push it up */
   }else if(localTs)save(); /* nothing in cloud yet: upload local */
  }catch(e){if(!scriptDirty)$("#saveMsg").textContent="雲端讀取失敗，使用本機保存";}}
-function renderCats(){$("#cats").innerHTML=U.cats.map((c,i)=>'<div class="cat"><b>'+c[0]+'：</b>'+
- c[1].map((o,j)=>'<button class="'+(sel[i]===j?"sel":"")+'" onclick="pick('+i+','+j+')">'+o+'</button>').join("")+"</div>").join("");}
+function renderCats(){$("#cats").innerHTML=U.cats.map((c,i)=>'<div class="cat"><b>'+escHtml(c[0])+'：</b>'+
+ c[1].map((o,j)=>'<button class="'+(sel[i]===j?"sel":"")+'" onclick="pick('+i+','+j+')">'+escHtml(o)+'</button>').join("")+"</div>").join("");
+ const m=$("#catMark");if(m)m.textContent=catsEdited()?"（詞彙已修改）":"";if(catEditing)renderCatEdit();}
 function renderScript(){const lines=scriptLines(),seen={};$("#lineCount").textContent=lines.length;
  $("#scriptBox").innerHTML=lines.map((l,i)=>'<div class="line '+roleClass(l.role,seen)+'"><span class="role">'+l.role+'</span><div style="flex:1">'+
   (editing?'<input value="'+l.g.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'g\',this.value)"><input value="'+l.z.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'z\',this.value)">'
@@ -837,6 +882,28 @@ function pick(i,j){cleanEdited();sel[i]=j;const adj=fixSel(i,false);renderCats()
 function randomCats(){cleanEdited();sel=U.cats.map(c=>Math.floor(Math.random()*c[1].length));fixSel(-1,true);renderCats();renderScript();save();}
 function resetScript(){edited={};renderScript();save();}
 function toggleEdit(){editing=!editing;$("#editBtn").textContent=editing?"完成編輯":"編輯劇本";renderScript();}
+function toggleCatEdit(){catEditing=!catEditing;$("#catEditBtn").textContent=catEditing?"完成編輯詞彙":"編輯詞彙";$("#catEdit").style.display=catEditing?"":"none";if(catEditing)renderCatEdit();}
+function renderCatEdit(){$("#catEdit").innerHTML='<p class="small">改類別名稱或選項，也可新增／刪除選項；修改自動保存到雲端，其他裝置重新整理就會看到。類別數目固定（劇本句子依類別對應）。</p>'+U.cats.map((c,i)=>'<div class="cat"><input value="'+escHtml(c[0])+'" onchange="renameCat('+i+',this.value)" style="font-weight:700;max-width:170px">：'+c[1].map((o,j)=>'<span style="white-space:nowrap"><input value="'+escHtml(o)+'" onchange="renameOpt('+i+','+j+',this.value)" style="max-width:120px"><button onclick="delOpt('+i+','+j+')" title="刪除這個選項">✕</button></span>').join(" ")+' <span style="white-space:nowrap"><input id="newOpt'+i+'" placeholder="新增選項" style="max-width:120px"><button onclick="addOpt('+i+')">＋新增</button></span></div>').join("");}
+function catFail(msg){$("#saveMsg").textContent=msg;renderCats();}
+function afterCatChange(note){cleanEdited();fixSel(-1,false);renderCats();renderScript();save(note||"詞彙已更新");}
+function renameCat(i,v){v=v.trim();if(!v)return catFail("類別名稱不能空白");U.cats[i][0]=v;afterCatChange();}
+function renameOpt(i,j,v){v=v.trim();const old=U.cats[i][1][j];if(!v)return catFail("選項不能空白");
+ if(v!==old&&U.cats[i][1].includes(v))return catFail("這個類別已有相同選項");
+ U.cats[i][1][j]=v;
+ (U.rules||[]).forEach(r=>{["iv","jv"].forEach(k=>{if(Array.isArray(r[k]))r[k]=r[k].map(x=>x===old&&((k==="iv"&&r.i===i)||(k==="jv"&&r.j===i))?v:x);});});
+ afterCatChange();}
+function addOpt(i){const v=$("#newOpt"+i).value.trim();if(!v)return catFail("請先輸入要新增的選項");
+ if(U.cats[i][1].includes(v))return catFail("這個類別已有相同選項");
+ U.cats[i][1].push(v);afterCatChange("已新增選項");}
+function delOpt(i,j){if(U.cats[i][1].length<=1)return catFail("每個類別至少保留一個選項");
+ const old=U.cats[i][1][j],cur=U.cats[i][1][sel[i]];
+ U.cats[i][1].splice(j,1);
+ U.rules=(U.rules||[]).filter(r=>{["iv","jv"].forEach(k=>{if(Array.isArray(r[k])&&((k==="iv"&&r.i===i)||(k==="jv"&&r.j===i)))r[k]=r[k].filter(x=>x!==old);});
+  return !(r.t==="allow"&&((r.i===i&&!r.iv.length)||(r.j===i&&!r.jv.length)));});
+ sel[i]=Math.max(0,U.cats[i][1].indexOf(cur));afterCatChange("已刪除選項");}
+function resetCats(){const cur=U.cats.map((c,i)=>c[1][sel[i]]);
+ U.cats=JSON.parse(JSON.stringify(DEFAULT_CATS));U.rules=JSON.parse(JSON.stringify(DEFAULT_RULES));
+ sel=U.cats.map((c,i)=>Math.max(0,c[1].indexOf(cur[i])));afterCatChange("已還原預設詞彙");}
 function unfill(t,i){const refs=[...new Set([...(U.script[i][1]+U.script[i][2]).matchAll(/\{(\d+)\}/g)].map(m=>+m[1]))];
  refs.sort((a,b)=>U.cats[b][1][sel[b]].length-U.cats[a][1][sel[a]].length);
  const ALIAS_SUB={"熱很":"太熱","熱":"太熱","冷很":"太冷","冷":"太冷"};

@@ -98,6 +98,13 @@ span.tok{cursor:pointer;border-radius:7px;padding:1px 3px}span.tok:hover,span.to
 #pop .ex .lab{font-size:15px;font-weight:800;color:var(--ac)}
 #pop .ex .g{font-size:24px;font-weight:700;color:var(--dark);margin-top:4px;line-height:1.45}
 #pop .ex .z{font-size:19px;color:#555;margin-top:4px;line-height:1.5}
+#pop .exhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#pop .exhead .lab{margin-right:auto}
+#pop .exhead button{height:36px;padding:0 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin:0}
+#pop .exedit{margin-top:10px}
+#pop .exedit label{display:block;font-weight:800;color:var(--dark);margin:8px 0 4px;font-size:14px}
+#pop .exedit input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--c2);background:#fff;color:var(--dark)}
+#pop .exmsg{margin-top:8px}
 #pop .x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;margin:0;border-radius:50%;font-size:22px;line-height:1}.score{font-weight:800;color:var(--dark);font-size:18px}.ordmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.ordmeta .score,#qTitle{background:var(--c1);border:1.5px solid var(--c2);border-radius:999px;padding:5px 16px;font-weight:800;color:var(--dark);font-size:18px;margin:0;line-height:1.4;white-space:nowrap}#order .task-btns{margin-left:0}
 @media (max-width:640px){
 main{padding:10px 10px 48px}
@@ -147,7 +154,7 @@ header{padding:0;text-align:left}
 .hero-meta span:nth-child(4){background:var(--lavsoft);border-color:var(--lav)}
 .badge{background:var(--lavsoft);border:1px solid var(--line);color:var(--accent);font-size:13px;letter-spacing:.1em;padding:4px 14px}
 nav{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:18px;padding:8px max(16px,calc((100% - 880px)/2));gap:6px;flex-wrap:wrap;overflow-x:visible}
-nav a{color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1px solid var(--line);background:var(--surface);min-height:36px;display:inline-flex;align-items:center}
+nav a{color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1px solid var(--line);background:var(--surface);min-height:36px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 nav a:hover{background:var(--lavsoft)}
 nav a.home{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 nav a.home:hover{background:var(--accent);filter:brightness(1.06)}
@@ -257,7 +264,7 @@ footer a{color:var(--accent)}
 .station-progress{font-size:12px;color:#9a8499;font-weight:700}
 .all-stamps{margin-top:14px;text-align:center;font-weight:900;font-size:17px;color:#9678ad;background:linear-gradient(90deg,#fdeef5,#fdf6e0,#edf6fc);border-radius:14px;padding:12px}
 nav.mnav{position:sticky;top:0;z-index:30;margin:22px 0 0;background:rgba(255,249,251,.92);backdrop-filter:blur(8px);border:1px solid #f3dbe6;border-radius:999px;display:flex;gap:4px;padding:5px;overflow-x:auto;flex-wrap:nowrap}
-nav.mnav a{flex:1;text-align:center;justify-content:center;white-space:nowrap;text-decoration:none;color:#5d4a63;font-weight:700;font-size:clamp(12px,3.4vw,14px);padding:9px 4px;border-radius:999px;border:none;background:transparent;min-height:0}
+nav.mnav a{flex:1;display:flex;align-items:center;text-align:center;justify-content:center;white-space:nowrap;text-decoration:none;color:#5d4a63;font-weight:700;font-size:clamp(12px,3.4vw,14px);padding:9px 4px;border-radius:999px;border:none;background:transparent;min-height:0}
 nav.mnav a:hover{background:#fbeef6;color:#9678ad}
 nav.mnav a.home{background:#9678ad;color:#fff}
 nav.mnav a.home:hover{background:#9678ad;color:#fff;filter:brightness(1.06)}
@@ -444,7 +451,7 @@ section{margin:30px 0 0}
 <button class="x" onclick="closePop()" aria-label="關閉">✕</button>
 <div class="badge2" id="popbadge"></div><div class="word" id="popword"></div>
 <div id="popbody"><div class="noimg">載入中…</div></div>
-<div class="ex"><div class="lab">例句</div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div></div>
+<div class="ex"><div class="exhead"><div class="lab">例句<span class="small" id="popExMark"></span></div><button id="popExEditBtn" onclick="toggleExampleEdit()">編輯例句</button><button onclick="resetExample()">還原預設</button></div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div><div class="exedit" id="popExEdit" style="display:none"></div><p class="small exmsg" id="popExMsg"></p></div>
 </div></div>
 <script>
 const U={"n": 4, "title": "狗狗不吃藥，怎麼辦？", "video": "1griXcbZYKkv7P8L6oWwKPn4ZPkg84C8V", "start": 183, "times": [194.6, 199.2, 204.4, 208.7, 214.5, 218.6, 220.9, 226.8, 230.8, 235.9], "lesson": [["狗 生病，我 照顧(狗)。", "小狗生病了，我來照顧牠。"], ["狗 服藥 不，怎麼辦？", "小狗不吃藥，該怎麼辦才好？"], ["我 以前 生病，力 沒有。", "我以前生病的時候，沒有力氣。"], ["藥 苦 我 害怕，服藥 不，", "我害怕藥的苦味，不想吃藥，"], ["我 狗 我們兩個 一樣。", "我和小狗一樣。"], ["媽媽 告訴(我)，", "媽媽跟我說，"], ["服藥 完，糖果 一 吃 可以，", "吃完藥，可以吃一顆糖果，"], ["吃 甜，苦 不會。", "吃到甜的，嘴巴就不會苦了。"], ["狗 乖，服藥 快，", "小狗乖，快吃藥，"], ["吃 完，我 餅乾 給(你) 吃，好不好？", "吃完藥，我拿餅乾給你吃，好不好？"]], "vocab": ["怎麼辦", "力", "餅乾", "好不好", "苦", "甜", "巧克力", "學校", "放風箏", "冰淇淋", "吹泡泡"], "patterns": [["人＋去＋做某事＋好不好？", [["我們 去 盪鞦韆 好不好？", "我們去盪鞦韆好不好？"], ["我們兩個 去 運動 好不好？", "我們兩個去運動好不好？"]]], ["人＋做某事＋可以？", [["我 游泳 可以？", "我可以游泳嗎？"], ["妹妹 放風箏 可以？", "妹妹可以放風箏嗎？"]]]], "slots": [["對話練習一", "我中午問爸爸：「我們吃披薩好不好？」問哥哥：「等我回來，我們去跳繩好不好？」跳繩完後再問哥哥：「吃飽飯後，我們去散步好不好？」", [["問：我們兩個 去 吃披薩 好不好？", "答：好，我們兩個 去 吃披薩。"], ["我們兩個 去 跳繩 好不好？", "好，我們兩個 去 跳繩。"], ["我們兩個 去 散步 好不好？", "好，我們兩個 去 散步。"]]], ["對話練習二", "今天星期天，大家一起幫忙打掃，媽媽說：「打掃完，姊姊可以去盪鞦韆，弟弟可以去放風箏，你們可以一起去買冰淇淋。」", [["問：打掃 完，姊姊 做 什麼 可以？", "答：她 盪鞦韆 可以。"], ["打掃 完，弟弟 做 什麼 可以？", "他 放風箏 可以。"], ["打掃 完，姊姊 弟弟 一起 做 什麼 可以？", "他們 買冰淇淋 可以。"]]], ["看圖說故事", "連下了好幾天雨，大家都沒有去戶外玩。天氣終於放晴了，爸爸決定帶小孩去學校吹泡泡、騎腳踏車和玩捉迷藏。", [["天氣 怎麼？", "雨 下 很多天，今天 晴天。"], ["爸爸 帶 小孩 去 做 什麼？", "吹泡泡、騎腳踏車、玩捉迷藏。"]]]], "task_title": "勸某人做某事", "cats": [["勸說的人", ["媽媽", "爸爸", "哥哥", "姊姊", "老師", "我"]], ["被勸的人", ["弟弟", "妹妹", "小狗", "哥哥", "姊姊"]], ["不想做的事", ["服藥", "打針", "去看醫生", "睡覺", "寫功課"]], ["為什麼不想", ["怕藥苦", "怕痛", "怕打針", "沒有力氣", "想玩", "不累"]], ["勸說的方法", ["慢慢來", "深呼吸", "我陪你", "數一二三", "勇敢一點"]], ["完成後的獎勵", ["糖果", "餅乾", "巧克力", "冰淇淋", "貼紙"]], ["配什麼喝", ["喝水", "喝果汁", "喝牛奶", "喝溫水"]], ["完成後去哪裡", ["公園", "學校", "動物園", "散步"]], ["什麼時候去", ["明天", "星期六", "星期日", "下星期"]]], "script": [["勸說者", "{1}，{2} 要，好不好？", "{1}，要{2}，好不好？"], ["被勸者", "我 不想。我 {3}。", "我不想。我{3}。"], ["勸說者", "我 知道。{4}，好不好？", "我知道。{4}，好不好？"], ["被勸者", "真的 可以？", "真的可以嗎？"], ["勸說者", "可以。{2} 完，{5} 給(你)，好不好？", "可以。{2}完，給你{5}，好不好？"], ["被勸者", "好，我 試試看。", "好，我試試看。"], ["勸說者", "乖，慢慢來。{6}。", "乖，慢慢來。{6}。"], ["被勸者", "我 做 完 了！", "我做完了！"], ["勸說者", "你 很勇敢！{8} 我們 去 {7}，好不好？", "你很勇敢！{8}我們去{7}，好不好？"], ["被勸者", "好！謝謝 {0}。", "好！謝謝{0}。"], ["勸說者", "記得 休息 多。", "記得多休息。"]], "extra": [["我們 去 盪鞦韆 好不好", "我們去盪鞦韆好不好"], ["我 游泳 可以", "我可以游泳嗎"], ["妹妹 放風箏 可以", "妹妹可以放風箏嗎"], ["狗 服藥 不 怎麼辦", "小狗不吃藥怎麼辦"], ["藥 苦 我 害怕", "我怕藥苦"], ["服藥 完 糖果 吃 可以", "吃完藥可以吃糖果"], ["狗 乖 服藥 快", "小狗乖快吃藥"], ["餅乾 給(你) 吃 好不好", "給你餅乾吃好不好"], ["打掃 完 姊姊 盪鞦韆 可以", "打掃完姊姊可以盪鞦韆"], ["我們兩個 去 散步 好不好", "我們去散步好不好"]], "rules": [{"t": "allow", "i": 2, "iv": ["服藥"], "j": 3, "jv": ["怕藥苦", "沒有力氣", "想玩"]}, {"t": "allow", "i": 2, "iv": ["打針"], "j": 3, "jv": ["怕痛", "怕打針", "沒有力氣"]}, {"t": "allow", "i": 2, "iv": ["去看醫生"], "j": 3, "jv": ["怕痛", "怕打針", "沒有力氣", "想玩"]}, {"t": "allow", "i": 2, "iv": ["睡覺"], "j": 3, "jv": ["想玩", "不累"]}, {"t": "allow", "i": 2, "iv": ["寫功課"], "j": 3, "jv": ["沒有力氣", "想玩"]}, {"t": "allow", "i": 1, "iv": ["小狗"], "j": 2, "jv": ["服藥", "打針", "去看醫生"]}, {"t": "allow", "i": 1, "iv": ["小狗"], "j": 5, "jv": ["餅乾"]}, {"t": "allow", "i": 1, "iv": ["小狗"], "j": 6, "jv": ["喝水", "喝溫水"]}, {"t": "neq", "c": [0, 1]}, {"t": "allow", "i": 7, "iv": ["學校"], "j": 8, "jv": ["明天", "下星期"]}], "patShort": ["句型一・詢問意願", "句型二・詢問允許"], "examples": {"怎麼辦": ["狗 服藥 不 怎麼辦", "小狗不吃藥怎麼辦"], "力": ["我 以前 生病，力 沒有。", "我以前生病的時候，沒有力氣。"], "餅乾": ["吃 完，我 餅乾 給(你) 吃，好不好？", "吃完藥，我拿餅乾給你吃，好不好？"], "好不好": ["我們 去 盪鞦韆 好不好？", "我們去盪鞦韆好不好？"], "苦": ["藥 苦 我 害怕，服藥 不，", "我害怕藥的苦味，不想吃藥，"], "甜": ["吃 甜，苦 不會。", "吃到甜的，嘴巴就不會苦了。"], "巧克力": ["我 巧克力 喜歡。", "我喜歡巧克力。"], "學校": ["我 學校 去。", "我去學校。"], "放風箏": ["妹妹 放風箏 可以？", "妹妹可以放風箏嗎？"], "冰淇淋": ["我 冰淇淋 吃 想。", "我想吃冰淇淋。"], "吹泡泡": ["我們 吹泡泡 玩。", "我們玩吹泡泡。"]}};
@@ -559,9 +566,63 @@ function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];
  renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙");}
 renderVocab();
 function closePop(){$("#pop").style.display="none";}
-function exampleOf(w){if(U.examples[w])return U.examples[w];
+function defaultExampleOf(w){if(U.examples[w])return U.examples[w];
  const s=U.lesson.find(s=>s[0].split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||U.lesson.find(s=>s[0].includes(w));
  return s||["我 "+w+"。","我"+w+"。"];}
+/* 例句可編輯：每單元一個雲端物件 book9unitNExamples，逐詞 g/z/ts；
+   還原預設寫 tombstone，避免其他裝置舊本機資料把已還原例句推回來。
+   保存前先讀雲端逐詞合併（ts 較新者勝），兩位老師改不同詞不會互蓋。 */
+const EX_CLOUD="/book9unit"+U.n+"Examples.json";
+const EX_LS="book9u"+U.n+"-examples";
+let exEdited={},exEditing=false,exMsg="";
+try{exEdited=JSON.parse(localStorage.getItem(EX_LS)||"{}")||{};}catch(_ ){exEdited={};}
+function exValid(e){return e&&typeof e.g==="string"&&e.g.trim()&&!e.deleted;}
+function exampleOf(w){const e=exEdited[w];return exValid(e)?[e.g,e.z||""]:defaultExampleOf(w);}
+function exIsEdited(w){const e=exEdited[w];if(!exValid(e))return false;const d=defaultExampleOf(w);return e.g!==d[0]||(e.z||"")!==d[1];}
+function persistExamples(){try{localStorage.setItem(EX_LS,JSON.stringify(exEdited));}catch(_ ){}}
+function mergeExamples(cloud){let localNewer=false;const out={};
+ const keys=new Set([...Object.keys(cloud||{}),...Object.keys(exEdited||{})]);
+ keys.forEach(w=>{const c=(cloud||{})[w],l=(exEdited||{})[w];
+  if(l&&(!c||(l.ts||0)>(c.ts||0))){out[w]=l;localNewer=true;}
+  else if(c)out[w]=c;});
+ return {merged:out,localNewer};}
+async function syncExamples(msg){try{const r=await fetch(FB+EX_CLOUD);if(!r.ok)throw new Error(r.status);
+  const cloud=(await r.json())||{};const m=mergeExamples(cloud);
+  exEdited=m.merged;persistExamples();
+  if(m.localNewer)await fbPut(EX_CLOUD,exEdited);
+  exMsg=msg||"已保存（雲端）✓ 其他裝置重新整理就會看到";
+ }catch(e){exMsg="已保存（本機，雲端失敗，連上網路後再改一次就會同步）";}
+ if(popWord)renderExample(popWord);}
+async function loadExamplesCloud(){try{const r=await fetch(FB+EX_CLOUD);if(!r.ok)return;
+  const cloud=(await r.json())||{};const m=mergeExamples(cloud);
+  exEdited=m.merged;persistExamples();
+  if(m.localNewer){try{await fbPut(EX_CLOUD,exEdited);}catch(_ ){}}
+  if(popWord)renderExample(popWord);
+ }catch(_ ){}}
+function renderExample(w){const ex=exampleOf(w);
+ $("#popExG").textContent=ex[0];$("#popExZ").textContent=ex[1];
+ $("#popExMark").textContent=exIsEdited(w)?"（已修改）":"";
+ $("#popExMsg").textContent=exMsg;
+ const btn=$("#popExEditBtn");if(btn)btn.textContent=exEditing?"完成編輯":"編輯例句";
+ const box=$("#popExEdit");box.style.display=exEditing?"block":"none";
+ if(exEditing)box.innerHTML='<label>手語語序例句</label><input type="text" id="popExGIn" value="'+vEsc(ex[0])+'">'
+  +'<label>中文翻譯（可留空）</label><input type="text" id="popExZIn" value="'+vEsc(ex[1])+'">'
+  +'<div style="margin-top:10px"><button class="primary" onclick="saveExample()">儲存例句</button>'
+  +'<button onclick="resetExample()">還原預設</button></div>';}
+function toggleExampleEdit(){exEditing=!exEditing;exMsg="";if(popWord)renderExample(popWord);}
+async function saveExample(){if(!popWord)return;const w=popWord;
+ const g=$("#popExGIn").value.trim(),z=$("#popExZIn").value.trim();
+ if(!g){exMsg="手語語序例句不能空白喔";renderExample(w);return;}
+ const d=defaultExampleOf(w);
+ const ts=Math.max(Date.now(),((exEdited[w]||{}).ts||0)+1);
+ exEdited[w]=(g===d[0]&&z===d[1])?{deleted:true,ts:ts}:{g:g,z:z,ts:ts};
+ persistExamples();exMsg="保存到雲端中…";renderExample(w);
+ await syncExamples("已保存（雲端）✓ 其他裝置重新整理就會看到");}
+async function resetExample(){if(!popWord)return;const w=popWord;
+ exEdited[w]={deleted:true,ts:Math.max(Date.now(),((exEdited[w]||{}).ts||0)+1)};persistExamples();
+ exMsg="保存到雲端中…";renderExample(w);
+ await syncExamples("已還原預設例句（雲端）✓");}
+loadExamplesCloud();
 let popWord="";
 function popTools(w){popWord=w;return '<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadVocabImg(this)"></label><span class="small" id="popImgMsg"></span></div>';}
 async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!popWord)return;
@@ -577,8 +638,7 @@ async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!pop
   renderVocab();
  }catch(e){const m2=$("#popImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
 async function showVocab(w,src){$("#popbadge").textContent="第9冊第"+U.n+"單元";
- $("#popword").textContent=w;const ex=exampleOf(w);
- $("#popExG").textContent=ex[0];$("#popExZ").textContent=ex[1];
+ $("#popword").textContent=w;popWord=w;exEditing=false;exMsg="";renderExample(w);
  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>')+popTools(w);
  $("#pop").style.display="grid";
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}

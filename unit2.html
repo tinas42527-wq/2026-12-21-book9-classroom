@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第9冊第2單元 帶狗狗看醫生｜臺灣手語互動網頁</title>
-<style>:root{--title:28px;--c1:#fdf6ec;--c2:#f7e3cb;--ac:#dfae87;--dark:#835a42;--muted:#a88c7b;--sub:#94715c;--cf1:#bda6e0;--cf2:#9dbfdd;--cf3:#a3d2ba;--cf4:#e2a9bf;--cf5:#e3c48c}
+<style>:root{--title:28px;--c1:#fdf6ec;--c2:#f7e3cb;--ac:#dfae87;--dark:#835a42;--muted:#a88c7b;--sub:#94715c;--cf1:#dfae87;--cf2:#eacab1;--cf3:#bf916f;--cf4:#f2dfcf;--cf5:#835a42}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,var(--c1),#fff 55%,var(--c2));color:#333;min-height:100vh}
 header{padding:22px 16px 10px;text-align:center}h1{margin:6px 0;color:var(--dark);font-size:clamp(24px,5vw,38px)}
 .badge{display:inline-block;background:#fff;border:2px solid var(--ac);color:var(--dark);border-radius:999px;padding:2px 14px;font-weight:700}
@@ -69,12 +69,12 @@ button.tok{font-size:19px;padding:9px 20px;margin:4px;border-radius:999px;border
 .vocrow button{padding:3px 8px;font-size:14px}
 .line{display:flex;gap:10px;padding:9px 12px;background:var(--c1);border-radius:14px;margin:6px 0;align-items:flex-start}
 .role{flex:0 0 auto;background:var(--c2);color:var(--dark);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
-.line .g{font-weight:700;color:var(--dark);font-size:18px}.line .z{color:#6f6875}
-.line.r0{background:#f3eefb;border-left:6px solid #bda6e0}.line.r0 .role{background:#e3d7f3;color:#6a529e}.line.r0 .g{color:#6a529e}
-.line.r1{background:#ebf2fa;border-left:6px solid #9dbfdd}.line.r1 .role{background:#d4e4f4;color:#42668f}.line.r1 .g{color:#42668f}
-.line.r2{background:#ecf6f0;border-left:6px solid #a3d2ba}.line.r2 .role{background:#d2eadd;color:#386b56}.line.r2 .g{color:#386b56}
-.line.r3{background:#fbeef3;border-left:6px solid #e2a9bf}.line.r3 .role{background:#f6d8e3;color:#914c6a}.line.r3 .g{color:#914c6a}
-.line.r4{background:#fdf5e3;border-left:6px solid #e3c48c}.line.r4 .role{background:#f7e7c3;color:#856231}.line.r4 .g{color:#856231}
+.line .g{font-weight:700;color:var(--dark);font-size:18px}.line .z{color:var(--sub)}
+.line.r0{background:#ecd0b9;border-left:12px solid #835a42}.line.r0 .role{background:#e7c1a4;color:#563b2c}.line.r0 .g{color:#563b2c}.line.r0 .z{color:#5e4537}
+.line.r1{background:#f1dbca;border-left:10px solid #ac8061}.line.r1 .role{background:#ebceb6;color:#664633}.line.r1 .g{color:#664633}.line.r1 .z{color:#6e4f3d}
+.line.r2{background:#f5e7db;border-left:8px solid #dfae87}.line.r2 .role{background:#f0dac8;color:#76513b}.line.r2 .g{color:#76513b}.line.r2 .z{color:#7d5a45}
+.line.r3{background:#faf1eb;border-left:5px solid #e8c5a9}.line.r3 .role{background:#f5e6da;color:#835a42}.line.r3 .g{color:#835a42}.line.r3 .z{color:#89624b}
+.line.r4{background:#fdfaf8;border-left:3px solid #eed5c1}.line.r4 .role{background:#faf1eb;color:#835a42}.line.r4 .g{color:#835a42}.line.r4 .z{color:#89624b}
 .rolelegend{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.rolelegend .line{margin:0;padding:4px 10px}
 .line input{width:100%;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--c2);margin:2px 0}
 .cat{margin:10px 0}.cat b{color:var(--dark)}
@@ -199,7 +199,7 @@ async function vocabImg(word){const idx=await imgIndex();
 function lightbox(src,cap){const lb=$("#lb");lb.querySelector("img").src=src;
  lb.querySelector(".cap").textContent=cap||"";lb.style.display="flex";}
 document.addEventListener("click",e=>{if(e.target.id==="lb")e.target.style.display="none";});
-/* 對話角色配色：五種柔和粉嫩色相（粉紫/粉藍/粉綠/桃粉/蜜桃黃）清楚區分說話者；單元介面維持該單元色系 */
+/* 對話角色配色：由單元主色衍生五階深淺（底色/徽章/左邊框粗細），整頁同一色系、說話者仍分得清 */
 function roleClass(role,seen){if(!(role in seen)){const pref={"醫生":0,"邀請者":0,"老闆":0,"勸說者":0,"病人":1,"朋友":1,"客人":1,"家人":1,"妹妹":1,"被勸者":1,"我":2,"大家":3};const used=Object.values(seen);let i=pref[role];if(i===undefined||used.includes(i)){i=used.length>=5?Object.keys(seen).length%5:0;while(used.length<5&&used.includes(i))i=(i+1)%5;}seen[role]=i;}return "r"+seen[role];}
 
 /* video */

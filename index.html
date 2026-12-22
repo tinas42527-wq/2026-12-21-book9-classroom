@@ -431,9 +431,17 @@ main{max-width:1080px;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) 56px}
 .u4 h2{color:#5d6478}.u4 p{color:#7a8296}.u4 b{color:#6483a6}
 .u5 h2{color:#6d5d7d}.u5 p{color:#8a7d8f}.u5 b{color:#8a6aa8}
 .u6 b{color:#966a9e}
+.room-pick{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.room-pick .rp-label{font-size:15px;font-weight:700;color:#96707f;letter-spacing:.12em}
+.room-pick a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 26px;border-radius:999px;background:rgba(255,255,255,.8);border:1.5px solid #e8c9d8;color:#8a5f76;font-size:16.5px;font-weight:700;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.room-pick a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(190,120,155,.22)}
+.room-pick a.on{background:linear-gradient(120deg,#b79ac9,#d69ab2);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(183,154,201,.45)}
+.room-pick-note{margin:10px 0 0;font-size:13.5px;color:#a98293;line-height:1.7}
 </style></head><body>
 <main><header class="phead"><span class="book-tag">臺灣手語</span><h1>第 9 冊<span class="book-name">《狗狗生病了》</span></h1>
-<p class="subtitle">教師上課入口 — 點選單元卡片開啟互動網頁，或進入綜合任務單元闖關</p></header>
+<p class="subtitle">教師上課入口 — 點選單元卡片開啟互動網頁，或進入綜合任務單元闖關</p>
+<nav class="room-pick" aria-label="選擇教室"><span class="rp-label">選擇教室</span><a data-room-pick="" href="index.html">共用版</a><a data-room-pick="1" href="index.html?room=1">教室 1</a><a data-room-pick="2" href="index.html?room=2">教室 2</a></nav>
+<p class="room-pick-note">兩位老師各選一間教室，課文、劇本等編輯各自保存、互不影響；圖片與詞彙例句兩間共用。</p></header>
 <div class="pgrid"><a class="pcard u1" href="unit1.html">
 <div class="num"><small>單元</small><span class="digit">1</span></div>
 <div><h2>狗狗身體不舒服</h2><p>教育部影片・課文逐句練習・詞彙卡・綜合活動・語序練習・任務卡</p>
@@ -460,8 +468,8 @@ main{max-width:1080px;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) 56px}
 const ROOM=(()=>{try{const r=new URLSearchParams(location.search).get("room")||"";return /^[A-Za-z0-9_-]{1,24}$/.test(r)?r:"";}catch(_){return "";}})();
 const ROOM_SUFFIX=ROOM?"_room"+ROOM:"";
 const ROOM_QS=ROOM?"?room="+encodeURIComponent(ROOM):"";
-function preserveRoomLinks(){if(!ROOM)return;document.querySelectorAll("a[href]").forEach(a=>{const h=a.getAttribute("href");if(/^(index|unit[1-5]|mission)\.html$/.test(h))a.setAttribute("href",h+ROOM_QS);});}
-function showRoomBadge(){if(!ROOM)return;const b=document.createElement("span");b.className="room-badge";b.textContent="教室 "+ROOM+"（本教室獨立保存）";const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
+function preserveRoomLinks(){if(!ROOM)return;document.querySelectorAll("a[href]:not([data-room-pick])").forEach(a=>{const h=a.getAttribute("href");if(/^(index|unit[1-5]|mission)\.html$/.test(h))a.setAttribute("href",h+ROOM_QS);});}
+function showRoomBadge(){if(!ROOM||document.querySelector("[data-room-pick]"))return;const b=document.createElement("span");b.className="room-badge";b.textContent="教室 "+ROOM+"（本教室獨立保存）";const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
 /* 教室版第一次開啟：該教室雲端為空、共用版有編輯時，自動複製共用版當起點並寫入教室鍵；
    之後各教室獨立保存。還原預設寫的是 tombstone/預設 payload（非空），不會被誤判為空而複製回來。
    同一鍵的並發讀取共用同一個 promise，避免複製的 PUT 蓋掉老師剛存的內容。 */
@@ -479,5 +487,6 @@ async function roomCloudData(url){
   return sd;})();
  _roomInFlight[url]=p;
  try{return await p;}finally{if(_roomInFlight[url]===p)delete _roomInFlight[url];}}
-document.addEventListener("DOMContentLoaded",()=>{preserveRoomLinks();showRoomBadge();});
+function markRoomPick(){document.querySelectorAll("[data-room-pick]").forEach(a=>{const on=a.getAttribute("data-room-pick")===ROOM;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});}
+document.addEventListener("DOMContentLoaded",()=>{preserveRoomLinks();showRoomBadge();markRoomPick();});
 </script></body></html>

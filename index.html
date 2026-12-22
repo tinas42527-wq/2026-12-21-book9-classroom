@@ -244,7 +244,7 @@ footer a{color:var(--accent)}
 .journey h2{font-family:var(--serif);font-size:20px;margin:0 0 4px;text-align:center;color:#5d4a63}
 .journey .hint{text-align:center;color:#9a8499;font-size:14px;margin:0 0 14px}
 .journey-track{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative}
-.journey-track::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:6px;border-radius:999px;opacity:.55;background:linear-gradient(90deg,#d69ab2,#7fa8c9,#a98ac0,#d97ba0,#7fb89a)}
+.journey-track::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:6px;border-radius:999px;opacity:.55;background:linear-gradient(90deg,#d69ab2,#7fa8c9,#4e8a6a,#d97ba0,#a98ac0)}
 .station-btn{position:relative;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px;font-family:var(--sans);color:#5d4a63;margin:0;min-height:0}
 .station-btn:hover{background:none}
 .station-dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#fff;border:3px solid var(--sc,#9678ad);box-shadow:0 4px 14px rgba(93,74,99,.14);transition:transform .18s ease;position:relative;z-index:1}
@@ -281,7 +281,7 @@ nav.mnav a.home:hover{background:#9678ad;color:#fff;filter:brightness(1.06)}
 .deck-meta .where{font-weight:900;font-size:17px;color:#5d4a63}
 .deck-meta .count{color:#9a8499;font-size:14px;font-weight:700}
 .task-card{margin:16px auto 0;max-width:640px;background:#fff;border-radius:22px;border:3px solid var(--sc);box-shadow:0 14px 34px rgba(93,74,99,.16);padding:22px 22px 18px;position:relative;overflow:hidden}
-.task-card::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:linear-gradient(90deg,#d69ab2,#7fa8c9,#a98ac0,#d97ba0,#7fb89a)}
+.task-card::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:linear-gradient(90deg,#d69ab2,#7fa8c9,#4e8a6a,#d97ba0,#a98ac0)}
 .task-card.flip{animation:cardIn .45s ease}
 @keyframes cardIn{from{transform:rotateY(72deg) scale(.96);opacity:.2}to{transform:rotateY(0) scale(1);opacity:1}}
 .card-type{display:inline-block;font-size:13px;font-weight:900;letter-spacing:.1em;color:#fff;background:var(--sc);border-radius:999px;padding:3px 12px}
@@ -404,14 +404,14 @@ main{max-width:1080px;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) 56px}
 .pcard:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(190,120,155,.26)}
 .u1{background:linear-gradient(120deg,#ffffff 0%,#fdf0f4 52%,#f6ecd9 100%)}
 .u2{background:linear-gradient(120deg,#ffffff 0%,#fdf0f4 40%,#dcecf7 100%)}
-.u3{background:linear-gradient(120deg,#fffafd 0%,#fdf0f4 45%,#e9dcf3 75%,#fffbe8 100%)}
+.u3{background:linear-gradient(120deg,#ffffff 0%,#fdf0f4 38%,#d8f0e3 78%,#fffbe8 100%)}
 .u4{background:linear-gradient(120deg,#ffffff 0%,#fdeef4 55%,#f6c9da 100%)}
-.u5{background:linear-gradient(120deg,#ffffff 0%,#fdf0f4 40%,#d8f0e3 75%,#fffbe8 100%)}
+.u5{background:linear-gradient(120deg,#fffafd 0%,#fdf0f4 42%,#e9dcf3 78%,#fffbe8 100%)}
 .u6{background:linear-gradient(120deg,#f6ecd9 0%,#dcecf7 30%,#e9dcf3 55%,#f6c9da 78%,#d8f0e3 100%)}
 .num{flex:0 0 auto;width:clamp(84px,16vw,118px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(255,255,255,.38);border-right:1px solid rgba(255,255,255,.75)}
 .num small{font-size:13px;font-weight:700;letter-spacing:.3em;text-indent:.3em;opacity:.75}
 .num .digit{font-family:var(--serif);font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1}
-.u1 .digit{color:#96607e}.u2 .digit{color:#54749c}.u3 .digit{color:#7d5f96}.u4 .digit{color:#a04a6e}.u5 .digit{color:#527f66}
+.u1 .digit{color:#96607e}.u2 .digit{color:#54749c}.u3 .digit{color:#527f66}.u4 .digit{color:#a04a6e}.u5 .digit{color:#7d5f96}
 .u6 .num{width:clamp(98px,20vw,124px)}.u6 .digit{color:#966a9e;font-size:clamp(26px,5vw,36px);white-space:nowrap}
 .pcard>div:last-child{flex:1;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
 .pcard h2{font-family:var(--serif);font-weight:900;font-size:clamp(23px,4.2vw,31px);line-height:1.3;color:#6d5570;margin:0}
@@ -419,7 +419,7 @@ main{max-width:1080px;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) 56px}
 .pcard b{margin-top:4px;font-weight:700;font-size:16px;color:#a85f7d;display:inline-flex;align-items:center;gap:6px}
 .pcard .arrow{transition:transform .18s ease}.pcard:hover .arrow{transform:translateX(4px)}
 .u4 h2{color:#5d6478}.u4 p{color:#7a8296}.u4 b{color:#6483a6}
-.u5 h2{color:#6d5d7d}.u5 p{color:#8a7d8f}.u5 b{color:#97854a}
+.u5 h2{color:#6d5d7d}.u5 p{color:#8a7d8f}.u5 b{color:#8a6aa8}
 .u6 b{color:#966a9e}
 </style></head><body>
 <main><header class="phead"><span class="book-tag">臺灣手語</span><h1>第 9 冊<span class="book-name">《狗狗生病了》</span></h1>

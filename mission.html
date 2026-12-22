@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第9冊綜合任務卡｜狗狗健康守護隊</title><style>:root{--c1:#fdf2f8;--c2:#faf5ff;--ac:#c98bab;--dark:#7d4a68;--muted:#a48095;--sub:#8f637d;--cf1:#c4b5fd;--cf2:#a8cdf0;--cf3:#9fd8c0;--cf4:#f5b8cc;--cf5:#f2d49b}
+<title>第9冊綜合任務卡｜狗狗健康守護隊</title><style>:root{--title:28px;--c1:#fdf2f8;--c2:#faf5ff;--ac:#c98bab;--dark:#7d4a68;--muted:#a48095;--sub:#8f637d;--cf1:#c4b5fd;--cf2:#a8cdf0;--cf3:#9fd8c0;--cf4:#f5b8cc;--cf5:#f2d49b}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,var(--c1),#fff 55%,var(--c2));color:#333;min-height:100vh}
 header{padding:22px 16px 10px;text-align:center}h1{margin:6px 0;color:var(--dark);font-size:clamp(24px,5vw,38px)}
 .badge{display:inline-block;background:#fff;border:2px solid var(--ac);color:var(--dark);border-radius:999px;padding:2px 14px;font-weight:700}
@@ -9,7 +9,7 @@ nav a{flex:0 0 auto;text-decoration:none;color:var(--dark);background:var(--c1);
 nav a.home{background:var(--c2);color:var(--dark);border-color:var(--ac)}
 main{max-width:980px;margin:0 auto;padding:14px 14px 60px}
 section{background:rgba(255,255,255,.88);border-radius:20px;padding:20px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.06)}
-h2{color:var(--dark);margin:0 0 12px;font-size:24px}h3{color:var(--dark)}
+h2{color:var(--dark);margin:0 0 12px;font-size:var(--title);line-height:1.35}h3{color:var(--dark);font-size:var(--title);line-height:1.35}
 .task-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:12px}.task-head h2{margin:0}.task-btns{display:flex;flex-wrap:wrap;align-items:center;margin-left:auto}
 button{font:inherit;cursor:pointer;border:1.5px solid var(--ac);background:#fff;color:var(--dark);border-radius:999px;padding:7px 16px;font-weight:700;margin:3px}
 button.primary{background:var(--c2);color:var(--dark);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}button.sel{background:var(--c2);color:var(--dark);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
@@ -29,7 +29,7 @@ button:disabled{opacity:.45;cursor:default}
 .qa .q{font-size:clamp(24px,3.5vw,34px);font-weight:800;color:var(--dark);line-height:1.55}
 .qa .a{display:none;margin-top:12px;color:var(--dark);font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.55}
 .qa button{font-size:19px;padding:9px 26px;margin:14px 0 0}
-.slothead{font-size:clamp(24px,3.5vw,32px);margin:18px 0 6px}
+.slothead{font-size:var(--title);margin:18px 0 6px}
 .slotdesc{font-size:clamp(18px,2.5vw,21px);line-height:1.6;margin:0 0 12px}
 .slotwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
 .slotimgcol{position:sticky;top:64px;min-width:0}
@@ -38,9 +38,10 @@ button:disabled{opacity:.45;cursor:default}
 .qnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
 .qnav button{font-size:18px;padding:9px 20px;margin:0}
 .qnav .qnum{padding:9px 16px}
-@media (max-width:760px){.slotwrap{grid-template-columns:1fr;gap:12px}.slotimgcol{position:static}.imgtools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.imgbtn{display:inline-block;cursor:pointer;padding:7px 16px;border:2px solid var(--ac);border-radius:999px;background:var(--c2);color:var(--dark);font-weight:700}.imgbtn:hover{filter:brightness(1.05)}.slotimg{max-height:40vh}.qa{padding:14px 16px}.qnav button{font-size:17px;padding:8px 16px}}
+.imgtools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.imgbtn{display:inline-block;cursor:pointer;padding:10px 24px;border:2px solid var(--ac);border-radius:999px;background:var(--c2);color:var(--dark);font-weight:800;font-size:18px}.imgbtn:hover{filter:brightness(1.05)}
+@media (max-width:760px){.slotwrap{grid-template-columns:1fr;gap:12px}.slotimgcol{position:static}.slotimg{max-height:40vh}.qa{padding:14px 16px}.qnav button{font-size:17px;padding:8px 16px}}
 .patbtns{margin:4px 0 6px}.patbtns button{font-size:20px;padding:10px 28px}
-.pathead{font-size:clamp(26px,4.5vw,38px);line-height:1.45;color:var(--dark);margin:16px 0 12px}
+.pathead{font-size:var(--title);line-height:1.45;color:var(--dark);margin:16px 0 12px}
 .patex{background:var(--c1);border-radius:18px;padding:18px 22px;margin:12px 0}
 .patex .g{font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--dark);line-height:1.5}
 .patex .z{font-size:clamp(20px,3vw,26px);color:var(--sub);margin-top:6px;line-height:1.5}
@@ -96,9 +97,10 @@ span.tok{cursor:pointer;border-radius:7px;padding:1px 3px}span.tok:hover,span.to
 @media (max-width:640px){
 main{padding:10px 10px 48px}
 section{padding:16px 14px;margin:14px 0}
-h2{font-size:22px}
+:root{--title:24px}
 nav{gap:6px;padding:8px 10px}nav a{padding:5px 11px;font-size:14px}
 button{padding:6px 12px;font-size:15px}
+.imgbtn{font-size:17px;padding:9px 22px}
 .patbtns button{font-size:18px;padding:8px 22px}.patex{padding:14px 16px}
 .sent{gap:8px;padding:9px 10px}
 .sent .g{font-size:18px;line-height:1.45}.sent .g .tok{font-size:18px}.sent .z{font-size:15px;line-height:1.45}

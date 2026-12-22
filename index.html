@@ -462,5 +462,22 @@ const ROOM_SUFFIX=ROOM?"_room"+ROOM:"";
 const ROOM_QS=ROOM?"?room="+encodeURIComponent(ROOM):"";
 function preserveRoomLinks(){if(!ROOM)return;document.querySelectorAll("a[href]").forEach(a=>{const h=a.getAttribute("href");if(/^(index|unit[1-5]|mission)\.html$/.test(h))a.setAttribute("href",h+ROOM_QS);});}
 function showRoomBadge(){if(!ROOM)return;const b=document.createElement("span");b.className="room-badge";b.textContent="教室 "+ROOM+"（本教室獨立保存）";const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
+/* 教室版第一次開啟：該教室雲端為空、共用版有編輯時，自動複製共用版當起點並寫入教室鍵；
+   之後各教室獨立保存。還原預設寫的是 tombstone/預設 payload（非空），不會被誤判為空而複製回來。
+   同一鍵的並發讀取共用同一個 promise，避免複製的 PUT 蓋掉老師剛存的內容。 */
+const _roomInFlight={};
+function _cloudEmpty(d){return d==null||(typeof d==="object"&&Object.keys(d).length===0);}
+async function roomCloudData(url){
+ if(!ROOM||url.indexOf(ROOM_SUFFIX)<0){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json();}
+ if(_roomInFlight[url])return _roomInFlight[url];
+ const p=(async()=>{
+  const r=await fetch(url);if(!r.ok)throw new Error(r.status);const d=await r.json();
+  if(!_cloudEmpty(d))return d;
+  const sr=await fetch(url.replace(ROOM_SUFFIX,""));if(!sr.ok)return d;
+  const sd=await sr.json();if(_cloudEmpty(sd))return d;
+  try{await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(sd)});}catch(_){}
+  return sd;})();
+ _roomInFlight[url]=p;
+ try{return await p;}finally{if(_roomInFlight[url]===p)delete _roomInFlight[url];}}
 document.addEventListener("DOMContentLoaded",()=>{preserveRoomLinks();showRoomBadge();});
 </script></body></html>

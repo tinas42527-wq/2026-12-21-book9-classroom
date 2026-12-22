@@ -258,6 +258,8 @@ footer a{color:var(--accent)}
 nav.mnav{position:sticky;top:0;z-index:30;margin:22px 0 0;background:rgba(255,249,251,.92);backdrop-filter:blur(8px);border:1px solid #f3dbe6;border-radius:999px;display:flex;gap:4px;padding:5px;overflow-x:auto;flex-wrap:nowrap}
 nav.mnav a{flex:1;text-align:center;justify-content:center;white-space:nowrap;text-decoration:none;color:#5b3a52;font-weight:700;font-size:clamp(12px,3.4vw,14px);padding:9px 4px;border-radius:999px;border:none;background:transparent;min-height:0}
 nav.mnav a:hover{background:#fbeef6;color:#b565a7}
+nav.mnav a.home{background:#b565a7;color:#fff}
+nav.mnav a.home:hover{background:#b565a7;color:#fff;filter:brightness(1.06)}
 .mwrap section.block{margin-top:40px;scroll-margin-top:76px;background:none;padding:0;box-shadow:none;border-radius:0}
 .mwrap .sec-head h2{font-size:clamp(23px,4.5vw,30px);color:#5b3a52}
 .mwrap .sec-head .en{font-size:13px;letter-spacing:.14em}
@@ -382,7 +384,7 @@ nav.mnav a:hover{background:#fbeef6;color:#b565a7}
 .hero-meta span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:5px 6px;font-size:13px;line-height:1.35}
 .hero-meta span:last-child{grid-column:1/-1}
 nav{margin-top:14px;padding:8px 14px;gap:6px}
-nav a{flex:1 1 calc(33.333% - 6px);justify-content:center;text-align:center;padding:6px 2px;font-size:13.5px;white-space:nowrap;min-height:38px}
+nav a{flex:1 1 calc(25% - 6px);justify-content:center;text-align:center;padding:6px 2px;font-size:13.5px;white-space:nowrap;min-height:38px}
 main{padding-bottom:52px}
 section{margin:30px 0 0}
 }
@@ -393,7 +395,6 @@ main.mwrap{max-width:1080px;padding:0 16px 64px}
 @media (max-width:640px){main.mwrap{padding:0 16px 64px}}
 </style></head><body>
 <main class="mwrap">
-<a class="portal-back" href="index.html">← 回入口網站（第9冊）</a>
 <header class="mhero">
 <span class="kicker">臺灣手語第九冊《狗狗生病了》・綜合單元</span>
 <h1>綜合任務卡<br>陪狗狗走完生病到康復</h1>
@@ -407,7 +408,7 @@ main.mwrap{max-width:1080px;padding:0 16px 64px}
 <div id="allStamps"></div>
 </div>
 <nav class="mnav" aria-label="頁面導覽">
-<a href="#cards">五關任務卡</a><a href="#script">大挑戰劇本</a><a href="#culture">聾人文化</a><a href="#howto">玩法說明</a>
+<a class="home" href="index.html">← 回入口網站</a><a href="#cards">五關任務卡</a><a href="#script">大挑戰劇本</a><a href="#culture">聾人文化</a><a href="#howto">玩法說明</a>
 </nav>
 <section class="block" id="cards">
 <div class="sec-head"><h2>五關任務卡</h2><span class="en">TASK CARDS</span></div>

@@ -422,17 +422,17 @@ section{margin:30px 0 0}
 <div id="lessonBox"></div></section>
 <section id="vocab"><div class="task-head"><div class="sec-head"><h2>手語詞彙</h2><span class="en">Vocabulary</span></div><span class="small" id="vocabMark"></span>
 <div class="task-btns"><button id="vocabEditBtn" onclick="toggleVocabEdit()">編輯詞彙</button>
-<button onclick="resetVocab()">還原預設</button></div></div>
-<p class="small">圖片來自學習網站共用雲端，捲到才載入；點圖放大投影。老師可編輯詞彙（改名、新增、刪除、排序），保存在這台裝置的瀏覽器。</p>
+<button onclick="resetVocab()">還原預設</button><span class="small" id="vocabMsg"></span></div></div>
+<p class="small">圖片來自學習網站共用雲端，捲到才載入；點圖放大投影。老師可編輯詞彙（改名、新增、刪除、排序），自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室詞彙獨立保存（圖片共用）。</p>
 <div id="vocabEdit" style="display:none"></div>
 <div class="grid" id="vocabGrid"></div></section>
-<section id="act"><div class="sec-head"><h2>綜合活動</h2><span class="en">Practice</span></div><p class="small">老師可編輯句型（名稱、公式與範例，範例可新增或刪除），自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室句型獨立保存。</p><div class="chips patbtns" id="patternBtns"></div><div id="patterns"></div>
+<section id="act"><div class="sec-head"><h2>綜合活動</h2><span class="en">Practice</span></div><p class="small">老師可編輯句型（名稱、公式與範例，範例可新增或刪除）與綜合活動練習題（題目與答案），自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室句型與練習題獨立保存。</p><div class="chips patbtns" id="patternBtns"></div><div id="patterns"></div>
 <div class="chips" id="slotBtns"></div><div id="slotBox"></div></section>
 <section id="order"><div class="task-head"><div class="sec-head"><h2>手語語序練習</h2><span class="en">Word Order</span></div>
 <div class="ordmeta"><span id="qTitle"></span><span class="score" id="score"></span></div>
 <div class="task-btns"><button id="orderEditBtn" onclick="toggleOrderEdit()">編輯本題答案</button>
 <button onclick="resetOrderQ()">還原預設</button></div></div>
-<p>看中文句子，把詞彙卡拖進答案框（或點一下）排成手語語序。已排進去的卡可以拖曳調整順序，拖回下方或點一下可以拿掉重排。老師可編輯本題中文與正確語序，保存在這台裝置的瀏覽器。</p>
+<p>看中文句子，把詞彙卡拖進答案框（或點一下）排成手語語序。已排進去的卡可以拖曳調整順序，拖回下方或點一下可以拿掉重排。老師可編輯本題中文與正確語序，自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室語序練習獨立保存。</p>
 <div id="qZh" style="font-size:20px;font-weight:700"></div>
 <div class="ansbox" id="ansBox"></div><div id="tokBox"></div>
 <div id="orderEdit" style="display:none"></div>
@@ -463,12 +463,12 @@ section{margin:30px 0 0}
 const U={"n": 5, "title": "狗狗康復了", "video": "1F-4kJB8euZ9jeTZFtChQjZQSmLKEgIaM", "start": 228, "times": [235.3, 238.4, 242.6, 248.2, 252.1, 260.0, 263.6, 266.8, 273.1, 277.0, 282.5], "lesson": [["狗 病 痊癒，", "小狗的病痊癒了，"], ["現在 吃 喝 能，", "現在能吃能喝，"], ["(狗)跑來跑去 可以，以前 一樣。", "可以跑來跑去，跟以前一樣。"], ["狗 生病 期間，", "小狗生病的時候，"], ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], ["我 感覺 無聊。", "我感覺好無聊。"], ["狗 恢復 健康，", "小狗已經恢復健康，"], ["現在 公園 牠 陪(我)去 玩 可以。", "現在牠可以陪我去公園玩了。"], ["我們兩個 追來追去，", "我們兩個追來追去，"], ["我 照顧(牠)，(牠)照顧(我) 偶爾，", "我照顧牠，有時牠照顧我，"], ["這 生活 快樂 棒！", "這樣的生活好快樂！"]], "vocab": ["喝", "期間", "沒有辦法", "無聊", "恢復", "追來追去", "生活", "臺北", "旅遊", "爬山", "兒子", "女兒", "停電", "快樂", "開心", "耳朵", "頭", "眼睛", "喉嚨", "手腕", "手", "肚子", "公園", "散步", "飛盤", "健康", "痊癒", "跑來跑去", "陪(我)去"], "patterns": [["人／動物＋做某事＋沒有辦法", [["弟弟 去 臺北 沒有辦法。", "弟弟沒有辦法去臺北。"], ["狗 (狗)跑來跑去 沒有辦法。", "小狗沒有辦法跑來跑去。"]]], ["受陪者＋陪人者＋陪(某人)去＋做某事", [["兒子 媽媽 陪(兒子)去 旅遊。", "媽媽陪兒子去旅遊。"], ["女兒 爸爸 陪(女兒)去 爬山。", "爸爸陪女兒去爬山。"]]]], "slots": [["對話練習一", "今天晚上突然停電了，家裡黑漆漆的，媽媽沒有辦法看電視，哥哥沒有辦法讀書，妹妹沒有辦法畫畫。", [["問：今天 晚上 停電，媽媽 做 沒有辦法 什麼？", "答：她 電視 欣賞 沒有辦法。"], ["今天 晚上 停電，哥哥 做 沒有辦法 什麼？", "他 讀書 沒有辦法。"], ["今天 晚上 停電，妹妹 做 沒有辦法 什麼？", "她 畫畫 沒有辦法。"]]], ["對話練習二", "我們家裡養了三隻小狗，爸爸常常陪黑狗去散步，媽媽常常陪黃狗去游泳，妹妹常常陪白狗去玩飛盤。", [["問：狗 黑 爸爸 陪(黑狗)去 做 什麼 常常？", "答：狗 黑 爸爸 陪(黑狗)去 散步 常常。"], ["狗 黃 媽媽 陪(黃狗)去 做 什麼 常常？", "狗 黃 媽媽 陪(黃狗)去 游泳 常常。"], ["狗 白 妹妹 陪(白狗)去 做 什麼 常常？", "狗 白 妹妹 陪(白狗)去 玩飛盤 常常。"]]], ["看圖說故事", "弟弟常常去公園玩飛盤、跑步和溜滑梯，最近他生病了，沒有辦法做這些事，只能在家裡，多喝水、按時吃藥和睡覺。", [["弟弟 以前 喜歡 做 什麼？", "公園 玩飛盤、跑步、溜滑梯。"], ["現在 呢？", "生病，玩 沒有辦法，家 休息。"]]]], "task_title": "停電的時候", "cats": [["狀況", ["停電", "下雨", "生病", "太熱", "太冷"]], ["陪伴人物", ["媽媽", "爸爸", "哥哥", "姊姊", "奶奶", "朋友"]], ["活動地點", ["家裡", "公園", "學校"]], ["沒有辦法做的事", ["看電視", "讀書", "畫畫", "玩飛盤", "散步", "游泳"]], ["可以做的事", ["聊天", "玩遊戲", "說故事", "唱歌", "休息", "喝水"]], ["心情", ["無聊", "開心", "快樂", "安心", "一點點害怕"]], ["明天計畫", ["去公園玩", "去爬山", "去旅遊", "去散步", "在家休息"]], ["結尾回應", ["謝謝陪我", "明天見", "希望快點好"]], ["時間", ["今天晚上", "星期六晚上", "剛剛"]]], "script": [["我", "{8}，{0} 了。我 在 {2}，{3} 沒有辦法。", "{8}，{0}了。我在{2}，沒有辦法{3}。"], ["陪伴者", "沒關係，{1} 陪(你)。", "沒關係，{1}陪你。"], ["我", "我們 {4} 可以，好不好？", "我們可以{4}，好不好？"], ["陪伴者", "好，我們 一起 {4}。", "好，我們一起{4}。"], ["我", "我 感覺 {5}。", "我感覺{5}。"], ["陪伴者", "明天 我們 {6}，好不好？", "明天我們{6}，好不好？"], ["我", "好！我 希望 明天 快 來。", "好！我希望明天快來。"], ["陪伴者", "記得 早點 睡覺。", "記得早點睡覺。"], ["我", "{7}。", "{7}。"], ["陪伴者", "好好 休息，明天 精神 好。", "好好休息，明天精神好。"], ["我", "這 生活 快樂 棒！", "這樣的生活好快樂！"]], "extra": [["弟弟 去 臺北 沒有辦法", "弟弟沒辦法去臺北"], ["狗 跑來跑去 沒有辦法", "小狗沒辦法跑來跑去"], ["兒子 媽媽 陪(兒子)去 旅遊", "媽媽陪兒子去旅遊"], ["女兒 爸爸 陪(女兒)去 爬山", "爸爸陪女兒去爬山"], ["狗 病 痊癒", "小狗病好了"], ["現在 吃 喝 能", "現在能吃能喝"], ["我 感覺 無聊", "我覺得無聊"], ["我們兩個 追來追去", "我們追來追去"], ["媽媽 電視 欣賞 沒有辦法", "媽媽沒辦法看電視"], ["生活 快樂 棒", "生活好快樂"]], "rules": [{"t": "allow", "i": 0, "iv": ["停電"], "j": 2, "jv": ["家裡", "學校"]}, {"t": "allow", "i": 0, "iv": ["停電"], "j": 3, "jv": ["看電視", "讀書", "畫畫"]}, {"t": "allow", "i": 0, "iv": ["停電"], "j": 4, "jv": ["聊天", "說故事", "唱歌", "休息"]}, {"t": "allow", "i": 0, "iv": ["停電"], "j": 5, "jv": ["無聊", "一點點害怕", "安心"]}, {"t": "allow", "i": 0, "iv": ["停電"], "j": 7, "jv": ["謝謝陪我", "明天見"]}, {"t": "allow", "i": 0, "iv": ["下雨"], "j": 2, "jv": ["家裡", "學校"]}, {"t": "allow", "i": 0, "iv": ["下雨"], "j": 3, "jv": ["玩飛盤", "散步", "游泳"]}, {"t": "allow", "i": 0, "iv": ["下雨"], "j": 5, "jv": ["無聊", "安心", "開心"]}, {"t": "allow", "i": 0, "iv": ["下雨"], "j": 7, "jv": ["謝謝陪我", "明天見"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 2, "jv": ["家裡"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 3, "jv": ["玩飛盤", "散步", "游泳"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 4, "jv": ["休息", "喝水", "聊天", "說故事"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 5, "jv": ["無聊", "安心"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 6, "jv": ["在家休息"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 7, "jv": ["謝謝陪我", "希望快點好"]}, {"t": "allow", "i": 0, "iv": ["太熱"], "j": 3, "jv": ["散步", "玩飛盤"]}, {"t": "allow", "i": 0, "iv": ["太熱"], "j": 4, "jv": ["休息", "喝水", "聊天", "玩遊戲"]}, {"t": "allow", "i": 0, "iv": ["太熱"], "j": 5, "jv": ["無聊", "安心", "開心"]}, {"t": "allow", "i": 0, "iv": ["太熱"], "j": 7, "jv": ["謝謝陪我", "明天見"]}, {"t": "allow", "i": 0, "iv": ["太冷"], "j": 3, "jv": ["游泳", "散步", "玩飛盤"]}, {"t": "allow", "i": 0, "iv": ["太冷"], "j": 5, "jv": ["無聊", "安心", "開心", "快樂"]}, {"t": "allow", "i": 0, "iv": ["太冷"], "j": 7, "jv": ["謝謝陪我", "明天見"]}], "patShort": ["句型一・沒有辦法做某事", "句型二・陪某人去做某事"], "examples": {"喝": ["現在 吃 喝 能，", "現在能吃能喝，"], "期間": ["狗 生病 期間，", "小狗生病的時候，"], "沒有辦法": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], "無聊": ["我 感覺 無聊。", "我感覺好無聊。"], "恢復": ["狗 恢復 健康，", "小狗已經恢復健康，"], "追來追去": ["我們兩個 追來追去，", "我們兩個追來追去，"], "生活": ["這 生活 快樂 棒！", "這樣的生活好快樂！"], "臺北": ["弟弟 去 臺北 沒有辦法。", "弟弟沒有辦法去臺北。"], "旅遊": ["兒子 媽媽 陪(兒子)去 旅遊。", "媽媽陪兒子去旅遊。"], "爬山": ["女兒 爸爸 陪(女兒)去 爬山。", "爸爸陪女兒去爬山。"], "兒子": ["兒子 媽媽 陪(兒子)去 旅遊。", "媽媽陪兒子去旅遊。"], "女兒": ["女兒 爸爸 陪(女兒)去 爬山。", "爸爸陪女兒去爬山。"], "停電": ["今天 晚上 停電。", "今天晚上停電。"], "快樂": ["這 生活 快樂 棒！", "這樣的生活好快樂！"], "開心": ["這 生活 快樂 棒！", "這樣的生活好快樂！"], "耳朵": ["我 耳朵 痛。", "我耳朵痛。"], "頭": ["我 頭 痛。", "我頭痛。"], "眼睛": ["我 眼睛 痛。", "我眼睛痛。"], "喉嚨": ["我 喉嚨 痛。", "我喉嚨痛。"], "手腕": ["我 手腕 痛。", "我手腕痛。"], "手": ["我 手 痛。", "我手痛。"], "肚子": ["我 肚子 痛。", "我肚子痛。"], "公園": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], "散步": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], "飛盤": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], "健康": ["狗 恢復 健康，", "小狗已經恢復健康，"], "痊癒": ["狗 病 痊癒，", "小狗的病痊癒了，"], "跑來跑去": ["狗 跑來跑去 沒有辦法", "小狗沒辦法跑來跑去"], "陪(我)去": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"]}};
 const START=U.start;
 
-/* 教室分流 ?room=N：劇本與任務卡詞彙各教室獨立保存，圖片共用 */
+/* 教室分流 ?room=N：課文/句型/劇本/詞彙/練習題/語序/任務卡組各教室獨立保存，圖片與例句共用 */
 const ROOM=(()=>{try{const r=new URLSearchParams(location.search).get("room")||"";return /^[A-Za-z0-9_-]{1,24}$/.test(r)?r:"";}catch(_){return "";}})();
 const ROOM_SUFFIX=ROOM?"_room"+ROOM:"";
 const ROOM_QS=ROOM?"?room="+encodeURIComponent(ROOM):"";
 function preserveRoomLinks(){if(!ROOM)return;document.querySelectorAll("a[href]").forEach(a=>{const h=a.getAttribute("href");if(/^(index|unit[1-5]|mission)\.html$/.test(h))a.setAttribute("href",h+ROOM_QS);});}
-function showRoomBadge(){if(!ROOM)return;const b=document.createElement("span");b.className="room-badge";b.textContent="教室 "+ROOM+"（劇本獨立保存）";const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
+function showRoomBadge(){if(!ROOM)return;const b=document.createElement("span");b.className="room-badge";b.textContent="教室 "+ROOM+"（本教室獨立保存）";const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
 document.addEventListener("DOMContentLoaded",()=>{preserveRoomLinks();showRoomBadge();});
 
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -584,13 +584,53 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();});
 let zhHidden=false;
 function toggleZh(){zhHidden=!zhHidden;$("#lessonBox").classList.toggle("hidezh",zhHidden);
  $("#hideBtn").textContent=zhHidden?"顯示中文翻譯":"隱藏中文翻譯";}
-/* vocab lazy + teacher-editable list (localStorage); images still cloud by name/alias */
-const VLS="book9u"+U.n+"-vocab";
-let vocabList=[...U.vocab];
-try{const sv=JSON.parse(localStorage.getItem(VLS)||"null");
- if(Array.isArray(sv)){const cl=sv.filter(w=>typeof w==="string"&&w.trim()).map(w=>w.trim());
-  if(cl.length)vocabList=cl;}}catch(_ ){}
+/* 詞彙清單可編輯：雲端保存 book9unitNVocab（整包 vocab+ts，還原寫 tombstone，
+   ts 較新者勝；?room= 分流同課文/劇本）。舊版只存本機的裸陣列自動遷移上傳；
+   有 room 時本機分流鍵不存在，先讀舊的無後綴鍵當初始值，不覆蓋舊鍵。
+   圖片仍依詞名從共用雲端對應，不分流。 */
+const VOCAB_CLOUD="/book9unit"+U.n+"Vocab"+ROOM_SUFFIX+".json";
+const VLS="book9u"+U.n+"-vocab"+ROOM_SUFFIX;
+const VLS_OLD="book9u"+U.n+"-vocab";
+let vocabList=[...U.vocab],vocabTs=0,vocabDeleted=false,vocabDirty=false,vocabCloudTs=0,vocabSaveTimer=null,vocabMsg="";
+function normVocab(a){if(!Array.isArray(a))return null;
+ const cl=a.filter(w=>typeof w==="string"&&w.trim()).map(w=>w.trim());
+ return cl.length?cl:null;}
+function readVocabLocal(key){try{const sv=JSON.parse(localStorage.getItem(key)||"null");
+  if(Array.isArray(sv)){const cl=normVocab(sv);return cl?{vocab:cl,ts:1}:null;} /* 舊版裸陣列無 ts：視為最舊本機編輯，雲端為空時遷移上傳 */
+  if(sv&&typeof sv==="object"){if(sv.deleted)return {deleted:true,ts:sv.ts||0};
+   const cl=normVocab(sv.vocab);if(cl)return {vocab:cl,ts:sv.ts||0};}
+ }catch(_ ){}return null;}
+(function(){let sv=readVocabLocal(VLS);
+ if(!sv&&VLS!==VLS_OLD)sv=readVocabLocal(VLS_OLD); /* 教室分流首次開啟：以舊鍵為初始值 */
+ if(sv){vocabTs=sv.ts||0;vocabDeleted=!!sv.deleted;
+  if(!vocabDeleted&&sv.vocab)vocabList=sv.vocab;}})();
 let vocabEditing=false,editVocab=[];
+function vocabPayload(){return vocabDeleted?{deleted:true,ts:vocabTs}:{vocab:[...vocabList],ts:vocabTs};}
+function persistVocab(){try{localStorage.setItem(VLS,JSON.stringify(vocabPayload()));}catch(_ ){}}
+function setVocabMsg(t){vocabMsg=t;const el=$("#vocabEditMsg");if(el)el.textContent=t;
+ const h=$("#vocabMsg");if(h)h.textContent=t;}
+async function syncVocab(note){try{const r=await fetch(FB+VOCAB_CLOUD);if(!r.ok)throw new Error(r.status);
+  const d=await r.json();const cts=(d&&d.ts)||0;vocabCloudTs=Math.max(vocabCloudTs,cts);
+  const cloudList=d&&!d.deleted?normVocab(d.vocab):null;
+  if(d&&(d.deleted||cloudList)&&!vocabDirty&&cts>=vocabTs){
+   /* 雲端較新（含還原 tombstone）：套用，不讓舊本機資料復活；編輯中的草稿不覆蓋 */
+   vocabTs=cts;vocabDeleted=!!d.deleted;vocabList=vocabDeleted?[...U.vocab]:cloudList;
+   persistVocab();renderVocab();
+   if(vocabEditing)setVocabMsg("已載入雲端詞彙 ✓（編輯中的清單沒有被覆蓋，儲存後以你的清單為準）");
+   else if(note)setVocabMsg(note+"・已保存（雲端）✓ 其他裝置重新整理就會看到");
+   return;}
+  if(vocabTs>0){
+   if(vocabDirty&&cts>=vocabTs){vocabTs=cts+1;persistVocab();} /* 本次編輯為準，ts 推到雲端之上避免被舊資料蓋回 */
+   persistVocab(); /* 舊格式/room 種子：把升級後格式寫回本機（分流）鍵 */
+   if(vocabTs>cts||vocabDirty)await fbPut(VOCAB_CLOUD,vocabPayload());}
+  vocabDirty=false;
+  if(note)setVocabMsg(note+"・已保存（雲端）✓ 其他裝置重新整理就會看到");
+ }catch(e){if(note)setVocabMsg(note+"・已保存（本機，雲端失敗，連上網路後再改一次就會同步）");}}
+async function loadVocabCloud(){await syncVocab("");}
+function saveVocabCloud(note){vocabDirty=true;
+ vocabTs=Math.max(Date.now(),vocabTs+1,vocabCloudTs+1);persistVocab();
+ setVocabMsg(note+"・保存到雲端中…");
+ clearTimeout(vocabSaveTimer);vocabSaveTimer=setTimeout(()=>syncVocab(note),600);}
 function vEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function vocabIsEdited(){return vocabList.join("")!==U.vocab.join("");}
 const io=new IntersectionObserver(es=>{es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
@@ -616,7 +656,7 @@ function renderVocabEdit(msg){$("#vocabEdit").innerHTML='<div class="ordedit"><b
  +'<button onclick="addVocab()">＋新增詞彙</button></div>'
  +'<div><button class="primary" onclick="saveVocab()">儲存詞彙</button>'
  +'<button onclick="resetVocab()">還原預設</button></div></div>'
- +'<p class="small" id="vocabEditMsg">'+(msg||"儲存後詞彙卡會用修改後的清單；圖片依詞彙名稱（或別名）從雲端對應，找不到會顯示尚無圖片。只存在這台裝置的瀏覽器。")+'</p></div>';}
+ +'<p class="small" id="vocabEditMsg">'+(msg||vocabMsg||"儲存後詞彙卡會用修改後的清單並自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室詞彙獨立保存。圖片依詞彙名稱（或別名）從共用雲端對應，找不到會顯示尚無圖片。")+'</p></div>';}
 function syncEditVocab(){$$("#vocabEdit .vocrow input").forEach((inp,k)=>{editVocab[k]=inp.value.trim();});}
 function vocabText(k,v){editVocab[k]=v.trim();}
 function moveVocab(k,d){syncEditVocab();const j=k+d;if(j<0||j>=editVocab.length)return;
@@ -628,14 +668,12 @@ function saveVocab(){syncEditVocab();
  const seen=new Set(),cl=[];
  editVocab.map(w=>w.trim()).filter(Boolean).forEach(w=>{if(!seen.has(w)){seen.add(w);cl.push(w);}});
  if(!cl.length){renderVocabEdit("詞彙不能全部刪掉，至少留一個喔");return;}
- vocabList=cl;editVocab=[...cl];
- try{if(vocabIsEdited())localStorage.setItem(VLS,JSON.stringify(cl));
-  else localStorage.removeItem(VLS);}catch(_ ){}
- renderVocab();renderVocabEdit("已儲存詞彙（本機保存）");}
-function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];
- try{localStorage.removeItem(VLS);}catch(_ ){}
- renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙");}
-renderVocab();
+ vocabList=cl;editVocab=[...cl];vocabDeleted=!vocabIsEdited();
+ renderVocab();renderVocabEdit("已儲存詞彙・保存到雲端中…");saveVocabCloud("已儲存詞彙");}
+function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];vocabDeleted=true;
+ renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙・保存到雲端中…");
+ saveVocabCloud("已還原預設詞彙");}
+renderVocab();loadVocabCloud();
 function closePop(){$("#pop").style.display="none";}
 function defaultExampleOf(w){if(U.examples[w])return U.examples[w];
  const s=lessonList.find(s=>s.g.split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||lessonList.find(s=>s.g.includes(w));
@@ -839,22 +877,63 @@ async function loadSlotImgs(){try{const r=await fetch(FB+"/book9unit"+U.n+"Image
  if(slotImgs["dialogue-practice"]&&!slotImgs["dialogue-1"])slotImgs["dialogue-1"]=slotImgs["dialogue-practice"];
  renderSlot(curSlot,true);}catch(_ ){}}
 let curSlot=0,curQ=0;const slotKeys=["dialogue-1","dialogue-2","story"];
-/* practice Q/A: gloss large, Chinese smaller; teacher-editable per question (localStorage) */
-const SLS="book9u"+U.n+"-slots";
-let slotEdited={},slotEditing=false,slotEditMsg="";
-try{slotEdited=JSON.parse(localStorage.getItem(SLS)||"{}")||{};}catch(_ ){slotEdited={};}
+/* 綜合活動練習題可編輯：雲端保存 book9unitNSlots，逐題 qg/qz/ag/az/ts，
+   還原寫 tombstone，保存前逐題合併 ts 較新者勝（比照例句/句型；?room= 分流）。
+   舊版只存本機、無 ts 的題目視為最舊本機編輯，雲端為空時遷移上傳；
+   有 room 時分流鍵不存在先讀舊無後綴鍵當初始值，不覆蓋舊鍵。 */
+const SLOT_CLOUD="/book9unit"+U.n+"Slots"+ROOM_SUFFIX+".json";
+const SLS="book9u"+U.n+"-slots"+ROOM_SUFFIX;
+const SLS_OLD="book9u"+U.n+"-slots";
+let slotEdited={},slotEditing=false,slotEditMsg="",slotDirty={},slotCloudTs=0,slotSaveTimer=null;
+function normSlotEdited(o){const out={};if(!o||typeof o!=="object")return out;
+ Object.keys(o).forEach(k=>{const e=o[k];if(!e||typeof e!=="object")return;
+  if(e.deleted)out[k]={deleted:true,ts:e.ts||1};
+  else if(typeof e.qg==="string"&&e.qg.trim()&&typeof e.ag==="string"&&e.ag.trim())
+   out[k]={qg:e.qg,qz:e.qz||"",ag:e.ag,az:e.az||"",ts:e.ts||1};});
+ return out;}
+function readSlotLocal(key){try{const raw=localStorage.getItem(key);
+  if(raw===null)return null;return normSlotEdited(JSON.parse(raw)||{});}catch(_ ){return null;}}
+(function(){let sv=readSlotLocal(SLS);
+ if(sv===null&&SLS!==SLS_OLD)sv=readSlotLocal(SLS_OLD); /* 教室分流首次開啟：以舊鍵為初始值 */
+ slotEdited=sv||{};})();
 function slotEsc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function splitQA(t){const p=String(t||"").split("／");return {g:(p[0]||"").trim(),z:p.slice(1).join("／").trim()};}
 function slotDefaultQA(i,j){const d=U.slots[i][2][j],q=splitQA(d[0]),a=splitQA(d[1]);
  return {qg:q.g,qz:q.z,ag:a.g,az:a.z};}
 function slotQA(i,j){const e=slotEdited[i+"-"+j];
- if(e&&typeof e.qg==="string"&&e.qg.trim()&&typeof e.ag==="string"&&e.ag.trim())
+ if(e&&!e.deleted&&typeof e.qg==="string"&&e.qg.trim()&&typeof e.ag==="string"&&e.ag.trim())
   return {qg:e.qg,qz:e.qz||"",ag:e.ag,az:e.az||"",edited:true};
  const d=slotDefaultQA(i,j);d.edited=false;return d;}
 function qaSp(x){return slotEsc(x).replace(/ (2,)/g,m=>"&nbsp;".repeat(m.length-1)+" ");}
 function qaHtml(g,z){return '<div class="g" style="white-space:pre-wrap">'+qaSp(g)+'</div>'+(z?'<div class="z" style="white-space:pre-wrap">'+qaSp(z)+'</div>':"");}
-function saveSlotEdited(){try{if(Object.keys(slotEdited).length)localStorage.setItem(SLS,JSON.stringify(slotEdited));
- else localStorage.removeItem(SLS);}catch(_ ){}}
+function saveSlotEdited(){try{localStorage.setItem(SLS,JSON.stringify(slotEdited));}catch(_ ){}}
+function mergeSlots(cloud){let localNewer=false;const out={},cloudN=normSlotEdited(cloud||{});
+ const keys=new Set([...Object.keys(cloudN),...Object.keys(slotEdited||{})]);
+ keys.forEach(k=>{const c=cloudN[k],l=slotEdited[k];
+  if(c)slotCloudTs=Math.max(slotCloudTs,c.ts||0);
+  /* 本次開啟後老師改過的題目以本機為準，慢回來的雲端舊資料不能蓋掉 */
+  if(l&&(slotDirty[k]||!c||(l.ts||0)>(c.ts||0))){
+   if(slotDirty[k]&&c&&(l.ts||0)<=(c.ts||0))l.ts=(c.ts||0)+1;
+   out[k]=l;localNewer=true;}
+  else if(c)out[k]=c;});
+ return {merged:out,localNewer:localNewer};}
+function setSlotMsg(t){slotEditMsg=t;const el=$("#slotEditMsg");if(el)el.textContent=t;}
+async function syncSlots(note){try{const r=await fetch(FB+SLOT_CLOUD);if(!r.ok)throw new Error(r.status);
+  const cloud=(await r.json())||{};const m=mergeSlots(cloud);
+  slotEdited=m.merged;saveSlotEdited();
+  if(m.localNewer)await fbPut(SLOT_CLOUD,slotEdited);
+  slotDirty={};
+  if(note)setSlotMsg(note+"・已保存（雲端）✓ 其他裝置重新整理就會看到");
+ }catch(e){if(note)setSlotMsg(note+"・已保存（本機，雲端失敗，連上網路後再改一次就會同步）");}
+ if(!slotEditing)renderSlot(curSlot,true);}
+async function loadSlotsCloud(){try{const r=await fetch(FB+SLOT_CLOUD);if(!r.ok)return;
+  const cloud=(await r.json())||{};const m=mergeSlots(cloud);
+  slotEdited=m.merged;saveSlotEdited();
+  if(m.localNewer){try{await fbPut(SLOT_CLOUD,slotEdited);}catch(_ ){}}
+  if(!slotEditing)renderSlot(curSlot,true);
+ }catch(_ ){}}
+function saveSlotsCloud(note){setSlotMsg(note+"・保存到雲端中…");
+ clearTimeout(slotSaveTimer);slotSaveTimer=setTimeout(()=>syncSlots(note),600);}
 function slotEditHtml(){const q=slotQA(curSlot,curQ);
  return '<div class="ordedit"><b style="color:var(--dark)">編輯本題（'+U.slots[curSlot][0]+' 第 '+(curQ+1)+' 題）</b>'
  +'<label>題目手語語序</label><input type="text" id="sqg" value="'+slotEsc(q.qg)+'">'
@@ -863,17 +942,21 @@ function slotEditHtml(){const q=slotQA(curSlot,curQ);
  +'<label>答案中文翻譯（可留空）</label><input type="text" id="saz" value="'+slotEsc(q.az)+'">'
  +'<div style="margin-top:10px"><button class="primary" onclick="saveSlotQ()">儲存本題</button>'
  +'<button onclick="resetSlotQ()">還原預設</button></div></div>'
- +'<p class="small" id="slotEditMsg">'+slotEsc(slotEditMsg||"手語語序顯示大字、中文顯示小字；只存在這台裝置的瀏覽器。")+'</p></div>';}
+ +'<p class="small" id="slotEditMsg">'+slotEsc(slotEditMsg||"手語語序顯示大字、中文顯示小字；儲存後自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室練習題獨立保存。")+'</p></div>';}
 function toggleSlotEdit(){slotEditing=!slotEditing;slotEditMsg="";renderSlot(curSlot,true);}
 function saveSlotQ(){const v={qg:$("#sqg").value.trim(),qz:$("#sqz").value.trim(),
   ag:$("#sag").value.trim(),az:$("#saz").value.trim()};
  if(!v.qg||!v.ag){slotEditMsg="題目和答案的手語語序都不能空白喔";renderSlot(curSlot,true);return;}
  const d=slotDefaultQA(curSlot,curQ),k=curSlot+"-"+curQ;
- if(v.qg===d.qg&&v.qz===d.qz&&v.ag===d.ag&&v.az===d.az)delete slotEdited[k];
- else slotEdited[k]=v;
- saveSlotEdited();slotEditMsg="已儲存本題（本機保存）";renderSlot(curSlot,true);}
-function resetSlotQ(){delete slotEdited[curSlot+"-"+curQ];saveSlotEdited();
- slotEditMsg="已還原預設題目";renderSlot(curSlot,true);}
+ const ts=Math.max(Date.now(),((slotEdited[k]||{}).ts||0)+1,slotCloudTs+1);
+ slotEdited[k]=(v.qg===d.qg&&v.qz===d.qz&&v.ag===d.ag&&v.az===d.az)
+  ?{deleted:true,ts:ts}:{qg:v.qg,qz:v.qz,ag:v.ag,az:v.az,ts:ts};
+ slotDirty[k]=true;saveSlotEdited();
+ slotEditMsg="已儲存本題・保存到雲端中…";renderSlot(curSlot,true);saveSlotsCloud("已儲存本題");}
+function resetSlotQ(){const k=curSlot+"-"+curQ;
+ slotEdited[k]={deleted:true,ts:Math.max(Date.now(),((slotEdited[k]||{}).ts||0)+1,slotCloudTs+1)};
+ slotDirty[k]=true;saveSlotEdited();
+ slotEditMsg="已還原預設題目・保存到雲端中…";renderSlot(curSlot,true);saveSlotsCloud("已還原預設題目");}
 $("#slotBtns").innerHTML=U.slots.map((s,i)=>'<button onclick="renderSlot('+i+')">'+s[0]+'</button>').join("");
 function renderSlot(i,keepQ){curSlot=i;if(!keepQ){curQ=0;slotEditing=false;slotEditMsg="";}$$("#slotBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
  const s=U.slots[i],img=slotImgs[slotKeys[i]];
@@ -908,22 +991,64 @@ async function uploadSlotImg(inp){const f=inp.files[0];inp.value="";if(!f)return
   slotImgs[key]=data;renderSlot(curSlot,true);
   const m2=$("#slotImgMsg");if(m2)m2.textContent="已存到雲端 ✓ 其他裝置重新整理就會看到";
  }catch(e){const m2=$("#slotImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
-renderSlot(0);loadSlotImgs();
-/* word order: 20 questions from lesson + extra; teacher-editable answers (localStorage) */
+renderSlot(0);loadSlotImgs();loadSlotsCloud();
+/* 語序練習：20 題（課文+extra）；答案可編輯，雲端保存 book9unitNOrder，
+   逐題 zh/toks/ts、還原寫 tombstone、逐題合併 ts 較新者勝（?room= 分流）。
+   舊版只存本機、無 ts 的題目視為最舊本機編輯，雲端為空時遷移上傳；
+   有 room 時分流鍵不存在先讀舊無後綴鍵當初始值，不覆蓋舊鍵。 */
 const DEFAULT_QUESTIONS=[...U.lesson.map(s=>[s[0].replace(/[，。：「」]/g,""),s[1]]),...U.extra].slice(0,20)
  .map(q=>({toks:q[0].split(/\s+/).filter(Boolean),zh:q[1]}));
-const OLS="book9u"+U.n+"-order";
-let orderEdited={};
-try{orderEdited=JSON.parse(localStorage.getItem(OLS)||"{}")||{};}catch(_ ){orderEdited={};}
+const ORDER_CLOUD="/book9unit"+U.n+"Order"+ROOM_SUFFIX+".json";
+const OLS="book9u"+U.n+"-order"+ROOM_SUFFIX;
+const OLS_OLD="book9u"+U.n+"-order";
+let orderEdited={},orderDirty={},orderCloudTs=0,orderSaveTimer=null,orderMsg="";
 function validQ(q){return q&&typeof q.zh==="string"&&q.zh.trim()&&Array.isArray(q.toks)&&q.toks.length&&q.toks.every(t=>typeof t==="string"&&t.trim());}
-let QUESTIONS=DEFAULT_QUESTIONS.map((q,i)=>validQ(orderEdited[i])?{toks:orderEdited[i].toks.map(t=>t.trim()),zh:orderEdited[i].zh.trim()}:{toks:[...q.toks],zh:q.zh});
+function normOrderEdited(o){const out={};if(!o||typeof o!=="object")return out;
+ Object.keys(o).forEach(k=>{const e=o[k];if(!e||typeof e!=="object")return;
+  if(e.deleted)out[k]={deleted:true,ts:e.ts||1};
+  else if(validQ(e))out[k]={zh:e.zh.trim(),toks:e.toks.map(t=>t.trim()),ts:e.ts||1};});
+ return out;}
+function readOrderLocal(key){try{const raw=localStorage.getItem(key);
+  if(raw===null)return null;return normOrderEdited(JSON.parse(raw)||{});}catch(_ ){return null;}}
+(function(){let sv=readOrderLocal(OLS);
+ if(sv===null&&OLS!==OLS_OLD)sv=readOrderLocal(OLS_OLD); /* 教室分流首次開啟：以舊鍵為初始值 */
+ orderEdited=sv||{};})();
+let QUESTIONS=[];
+function rebuildQuestions(){QUESTIONS=DEFAULT_QUESTIONS.map((q,i)=>validQ(orderEdited[i])?{toks:orderEdited[i].toks.map(t=>t.trim()),zh:orderEdited[i].zh.trim()}:{toks:[...q.toks],zh:q.zh});}
+rebuildQuestions();
 let qi=0,placed=[],done={},orderEditing=false,editToks=[];
 function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let pool=[];
 function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function saveOrderEdited(){try{localStorage.setItem(OLS,JSON.stringify(orderEdited));}catch(_ ){}}
+function mergeOrder(cloud){let localNewer=false;const out={},cloudN=normOrderEdited(cloud||{});
+ const keys=new Set([...Object.keys(cloudN),...Object.keys(orderEdited||{})]);
+ keys.forEach(k=>{const c=cloudN[k],l=orderEdited[k];
+  if(c)orderCloudTs=Math.max(orderCloudTs,c.ts||0);
+  /* 本次開啟後老師改過的題目以本機為準，慢回來的雲端舊資料不能蓋掉 */
+  if(l&&(orderDirty[k]||!c||(l.ts||0)>(c.ts||0))){
+   if(orderDirty[k]&&c&&(l.ts||0)<=(c.ts||0))l.ts=(c.ts||0)+1;
+   out[k]=l;localNewer=true;}
+  else if(c)out[k]=c;});
+ return {merged:out,localNewer:localNewer};}
+function setOrderMsg(t){orderMsg=t;const el=$("#orderMsg");if(el)el.textContent=t;}
+async function syncOrder(note){try{const r=await fetch(FB+ORDER_CLOUD);if(!r.ok)throw new Error(r.status);
+  const cloud=(await r.json())||{};const m=mergeOrder(cloud);
+  orderEdited=m.merged;saveOrderEdited();rebuildQuestions();
+  if(m.localNewer)await fbPut(ORDER_CLOUD,orderEdited);
+  orderDirty={};
+  if(note)setOrderMsg(note+"・已保存（雲端）✓ 其他裝置重新整理就會看到");
+ }catch(e){if(note)setOrderMsg(note+"・已保存（本機，雲端失敗，連上網路後再改一次就會同步）");}}
+async function loadOrderCloud(){try{const r=await fetch(FB+ORDER_CLOUD);if(!r.ok)return;
+  const cloud=(await r.json())||{};const before=JSON.stringify(QUESTIONS);
+  const m=mergeOrder(cloud);orderEdited=m.merged;saveOrderEdited();rebuildQuestions();
+  if(m.localNewer){try{await fbPut(ORDER_CLOUD,orderEdited);}catch(_ ){}}
+  if(JSON.stringify(QUESTIONS)!==before&&!orderEditing)renderQ();
+ }catch(_ ){}}
+function saveOrderCloud(note){setOrderMsg(note+"・保存到雲端中…");
+ clearTimeout(orderSaveTimer);orderSaveTimer=setTimeout(()=>syncOrder(note),600);}
 function renderQ(){const q=QUESTIONS[qi];placed=[];pool=shuffled(q.toks.map((t,i)=>({t,i})));
- $("#qTitle").textContent="第 "+(qi+1)+" / "+QUESTIONS.length+" 題"+(orderEdited[qi]?"（已修改）":"");
+ $("#qTitle").textContent="第 "+(qi+1)+" / "+QUESTIONS.length+" 題"+(validQ(orderEdited[qi])?"（已修改）":"");
  $("#qZh").textContent=q.zh;$("#orderMsg").textContent="";
  $("#score").textContent="得分 "+Object.values(done).filter(Boolean).length+" / "+QUESTIONS.length;
  if(orderEditing)renderOrderEdit();
@@ -997,7 +1122,7 @@ function renderOrderEdit(){const q=QUESTIONS[qi];
  +'<button onclick="addEditTok()">＋新增詞彙</button></div>'
  +'<div><button class="primary" onclick="saveOrderQ()">儲存本題答案</button>'
  +'<button onclick="resetOrderQ()">還原預設</button></div>'
- +'<p class="small">儲存後檢查答案會用修改後的語序；只存在這台裝置的瀏覽器。</p></div>';}
+ +'<p class="small">儲存後檢查答案會用修改後的語序，並自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室語序練習獨立保存。</p></div>';}
 function syncEditToks(){$$("#orderEdit .ordtok input").forEach((inp,k)=>{editToks[k]=inp.value.trim();});}
 function editTokText(k,v){editToks[k]=v.trim();}
 function moveEditTok(k,d){syncEditToks();const j=k+d;if(j<0||j>=editToks.length)return;
@@ -1009,15 +1134,18 @@ function saveOrderQ(){syncEditToks();
  const zh=$("#ordZh").value.trim(),toks=editToks.map(t=>t.trim()).filter(Boolean);
  if(!zh||!toks.length){$("#orderMsg").textContent="中文句子和語序詞彙都不能空白喔";return;}
  const d=DEFAULT_QUESTIONS[qi];
- if(zh===d.zh&&toks.join(" ")===d.toks.join(" "))delete orderEdited[qi];
- else orderEdited[qi]={zh:zh,toks:toks};
+ const ts=Math.max(Date.now(),((orderEdited[qi]||{}).ts||0)+1,orderCloudTs+1);
+ orderEdited[qi]=(zh===d.zh&&toks.join(" ")===d.toks.join(" "))
+  ?{deleted:true,ts:ts}:{zh:zh,toks:toks,ts:ts};
+ orderDirty[qi]=true;
  QUESTIONS[qi]={zh:zh,toks:[...toks]};saveOrderEdited();delete done[qi];renderQ();
- $("#orderMsg").textContent="已儲存本題答案（本機保存）";}
-function resetOrderQ(){delete orderEdited[qi];
+ saveOrderCloud("已儲存本題答案");}
+function resetOrderQ(){orderEdited[qi]={deleted:true,ts:Math.max(Date.now(),((orderEdited[qi]||{}).ts||0)+1,orderCloudTs+1)};
+ orderDirty[qi]=true;
  QUESTIONS[qi]={zh:DEFAULT_QUESTIONS[qi].zh,toks:[...DEFAULT_QUESTIONS[qi].toks]};
  saveOrderEdited();delete done[qi];editToks=[...QUESTIONS[qi].toks];renderQ();
- $("#orderMsg").textContent="已還原預設答案";}
-renderQ();setupTokDnd();
+ saveOrderCloud("已還原預設答案");}
+renderQ();setupTokDnd();loadOrderCloud();
 /* task card */
 const LS="book9u"+U.n+"-task"+ROOM_SUFFIX;
 const DEFAULT_CATS=JSON.parse(JSON.stringify(U.cats)),DEFAULT_RULES=JSON.parse(JSON.stringify(U.rules||[]));

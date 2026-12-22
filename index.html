@@ -456,11 +456,11 @@ main{max-width:1080px;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px) 56px}
 <b>開始闖關 <span class="arrow">→</span></b></div></a></div>
 <footer class="small" style="text-align:center;margin-top:36px;color:#a98293;font-size:14.5px;line-height:1.8">每個單元獨立開啟，只載入該單元的影片、圖片與題目；綜合任務單元融合 1–5 單元與聾人文化，點第 6 張卡進入闖關。</footer></main>
 <script>
-/* 教室分流 ?room=N：劇本與任務卡詞彙各教室獨立保存，圖片共用 */
+/* 教室分流 ?room=N：課文/句型/劇本/詞彙/練習題/語序/任務卡組各教室獨立保存，圖片與例句共用 */
 const ROOM=(()=>{try{const r=new URLSearchParams(location.search).get("room")||"";return /^[A-Za-z0-9_-]{1,24}$/.test(r)?r:"";}catch(_){return "";}})();
 const ROOM_SUFFIX=ROOM?"_room"+ROOM:"";
 const ROOM_QS=ROOM?"?room="+encodeURIComponent(ROOM):"";
 function preserveRoomLinks(){if(!ROOM)return;document.querySelectorAll("a[href]").forEach(a=>{const h=a.getAttribute("href");if(/^(index|unit[1-5]|mission)\.html$/.test(h))a.setAttribute("href",h+ROOM_QS);});}
-function showRoomBadge(){if(!ROOM)return;const b=document.createElement("span");b.className="room-badge";b.textContent="教室 "+ROOM+"（劇本獨立保存）";const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
+function showRoomBadge(){if(!ROOM)return;const b=document.createElement("span");b.className="room-badge";b.textContent="教室 "+ROOM+"（本教室獨立保存）";const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
 document.addEventListener("DOMContentLoaded",()=>{preserveRoomLinks();showRoomBadge();});
 </script></body></html>

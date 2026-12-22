@@ -264,7 +264,7 @@ nav.pill a.home{background:transparent;color:var(--accent)}
 <button onclick="resetScript()">還原預設劇本</button>
 <button id="editBtn" onclick="toggleEdit()">編輯劇本</button>
 <span class="small" id="saveMsg"></span></div></div>
-<p class="small">選每一類的選項，對話劇本會即時跟著換；不合邏輯的組合會自動調整（例如下雨就不會游泳、在動物園不會游泳）。劇本可手動修改，保存在這台裝置的瀏覽器（localStorage）。</p>
+<p class="small">選每一類的選項，對話劇本會即時跟著換；不合邏輯的組合會自動調整（例如下雨就不會游泳、在動物園不會游泳）。劇本可手動修改，自動保存到雲端，其他裝置重新整理就會看到；沒網路時先存在這台裝置。</p>
 <div id="cats"></div>
 <h3>對話劇本（<span id="lineCount"></span> 句）</h3><div class="rolelegend" id="roleLegend"></div><div id="scriptBox"></div></section>
 </main>
@@ -561,9 +561,9 @@ function resetOrderQ(){delete orderEdited[qi];
 renderQ();
 /* task card */
 const LS="book9u"+U.n+"-task";
-let sel=U.cats.map(()=>0),edited={},editing=false;
+let sel=U.cats.map(()=>0),edited={},editing=false,localTs=0,scriptDirty=false;
 try{const s=JSON.parse(localStorage.getItem(LS)||"null");
- if(s){sel=s.sel||sel;edited=s.edited||{};
+ if(s){sel=s.sel||sel;edited=s.edited||{};localTs=s.ts||0;
   if(s.custom)s.custom.forEach((l,i)=>{if(!edited[i])edited[i]=l;});}}catch(_ ){}
 function fill(t){return t.replace(/\{(\d+)\}/g,(_,i)=>U.cats[+i][1][sel[+i]]);}
 function escRe(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
@@ -639,8 +639,27 @@ function fixSel(changed,randomize){
 function scriptLines(){return U.script.map((l,i)=>edited[i]
  ?{role:edited[i].role||l[0],g:fill(substEdited(edited[i].g,i)),z:fill(substEdited(edited[i].z,i))}
  :{role:l[0],g:fill(l[1]),z:fill(l[2])});}
-function save(){localStorage.setItem(LS,JSON.stringify({sel,edited}));
- $("#saveMsg").textContent="已保存（本機）";}
+const SCRIPT_CLOUD="/book9unit"+U.n+"Script.json";
+let saveTimer=null;
+function save(note){scriptDirty=true;localTs=Date.now();
+ try{localStorage.setItem(LS,JSON.stringify({sel,edited,ts:localTs}));}catch(_ ){}
+ $("#saveMsg").textContent=(note?note+"・":"")+"保存到雲端中…";
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(async()=>{const payload={sel:[...sel],edited:JSON.parse(JSON.stringify(edited)),ts:localTs};
+  try{await fbPut(SCRIPT_CLOUD,payload);
+   $("#saveMsg").textContent=(note?note+"・":"")+"已保存（雲端）✓ 其他裝置重新整理就會看到";
+  }catch(e){$("#saveMsg").textContent=(note?note+"・":"")+"已保存（本機，雲端失敗，連上網路後再改一次就會同步）";}},600);}
+async function loadScriptCloud(){try{const r=await fetch(FB+SCRIPT_CLOUD);
+  if(!r.ok)throw new Error(r.status);const d=await r.json();
+  if(scriptDirty)return; /* user already changed something: keep theirs, save() will push */
+  if(d&&Array.isArray(d.sel)&&d.edited&&typeof d.edited==="object"){
+   if((d.ts||0)>=localTs){sel=d.sel;edited=d.edited;localTs=d.ts||0;cleanEdited();fixSel(-1,false);
+    try{localStorage.setItem(LS,JSON.stringify({sel,edited,ts:localTs}));}catch(_ ){}
+    renderCats();renderScript();
+    $("#saveMsg").textContent="已載入雲端劇本 ✓";}
+   else save(); /* local is newer (offline edits): push it up */
+  }else if(localTs)save(); /* nothing in cloud yet: upload local */
+ }catch(e){if(!scriptDirty)$("#saveMsg").textContent="雲端讀取失敗，使用本機保存";}}
 function renderCats(){$("#cats").innerHTML=U.cats.map((c,i)=>'<div class="cat"><b>'+c[0]+'：</b>'+
  c[1].map((o,j)=>'<button class="'+(sel[i]===j?"sel":"")+'" onclick="pick('+i+','+j+')">'+o+'</button>').join("")+"</div>").join("");}
 function renderScript(){const lines=scriptLines(),seen={};$("#lineCount").textContent=lines.length;
@@ -648,7 +667,7 @@ function renderScript(){const lines=scriptLines(),seen={};$("#lineCount").textCo
   (editing?'<input value="'+l.g.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'g\',this.value)"><input value="'+l.z.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'z\',this.value)">'
           :'<div class="g">'+l.g+(edited[i]?' <span class="small">（已修改）</span>':"")+'</div><div class="z">'+l.z+'</div>')+"</div></div>").join("");
  $("#roleLegend").innerHTML=Object.keys(seen).map(r=>'<span class="line r'+seen[r]+'"><span class="role">'+r+'</span></span>').join("");}
-function pick(i,j){cleanEdited();sel[i]=j;const adj=fixSel(i,false);renderCats();renderScript();save();if(adj)$("#saveMsg").textContent="已自動調整成合邏輯的組合（本機保存）";}
+function pick(i,j){cleanEdited();sel[i]=j;const adj=fixSel(i,false);renderCats();renderScript();save(adj?"已自動調整成合邏輯的組合":"");}
 function randomCats(){cleanEdited();sel=U.cats.map(c=>Math.floor(Math.random()*c[1].length));fixSel(-1,true);renderCats();renderScript();save();}
 function resetScript(){edited={};renderScript();save();}
 function toggleEdit(){editing=!editing;$("#editBtn").textContent=editing?"完成編輯":"編輯劇本";renderScript();}
@@ -660,5 +679,5 @@ function unfill(t,i){const refs=[...new Set([...(U.script[i][1]+U.script[i][2]).
 function editLine(i,k,v){const cur=edited[i]||{role:U.script[i][0],g:U.script[i][1],z:U.script[i][2]};
  cur[k]=unfill(v,i);edited[i]=cur;
  if(cur.g===U.script[i][1]&&cur.z===U.script[i][2])delete edited[i];save();}
-fixSel(-1,false);renderCats();renderScript();
+fixSel(-1,false);renderCats();renderScript();loadScriptCloud();
 </script></body></html>

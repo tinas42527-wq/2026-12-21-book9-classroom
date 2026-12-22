@@ -27,8 +27,12 @@ button:disabled{opacity:.45;cursor:default}
 .card .w{font-weight:800;color:var(--dark);font-size:18px;margin-top:6px}.card .noimg{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--c1);border-radius:10px}
 .chips button.sel{background:var(--c2);color:var(--dark);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
 .qa{background:var(--c1);border-radius:18px;padding:18px 20px;margin:0}
-.qa .q{font-size:clamp(24px,3.5vw,34px);font-weight:800;color:var(--dark);line-height:1.55}
-.qa .a{display:none;margin-top:12px;color:var(--dark);font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.55}
+.qa .q .g{font-size:clamp(26px,3.8vw,36px);font-weight:800;color:var(--dark);line-height:1.55}
+.qa .q .z{font-size:clamp(17px,2.2vw,20px);font-weight:600;color:var(--sub);line-height:1.5;margin-top:4px}
+.qa .a{display:none;margin-top:12px}
+.qa .a .g{font-size:clamp(24px,3.2vw,32px);font-weight:800;color:var(--dark);line-height:1.55}
+.qa .a .z{font-size:clamp(16px,2vw,19px);font-weight:600;color:var(--sub);line-height:1.5;margin-top:4px}
+.qtools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.qtools button{font-size:16px;padding:7px 18px;margin:0}
 .qa button{font-size:19px;padding:9px 26px;margin:14px 0 0}
 .slothead{font-size:var(--title);margin:18px 0 6px}
 .slotdesc{font-size:clamp(18px,2.5vw,21px);line-height:1.6;margin:0 0 12px}
@@ -313,23 +317,60 @@ async function loadSlotImgs(){try{const r=await fetch(FB+"/book9unit"+U.n+"Image
  if(slotImgs["dialogue-practice"]&&!slotImgs["dialogue-1"])slotImgs["dialogue-1"]=slotImgs["dialogue-practice"];
  renderSlot(curSlot,true);}catch(_ ){}}
 let curSlot=0,curQ=0;const slotKeys=["dialogue-1","dialogue-2","story"];
+/* practice Q/A: gloss large, Chinese smaller; teacher-editable per question (localStorage) */
+const SLS="book9u"+U.n+"-slots";
+let slotEdited={},slotEditing=false,slotEditMsg="";
+try{slotEdited=JSON.parse(localStorage.getItem(SLS)||"{}")||{};}catch(_ ){slotEdited={};}
+function slotEsc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function splitQA(t){const p=String(t||"").split("／");return {g:(p[0]||"").trim(),z:p.slice(1).join("／").trim()};}
+function slotDefaultQA(i,j){const d=U.slots[i][2][j],q=splitQA(d[0]),a=splitQA(d[1]);
+ return {qg:q.g,qz:q.z,ag:a.g,az:a.z};}
+function slotQA(i,j){const e=slotEdited[i+"-"+j];
+ if(e&&typeof e.qg==="string"&&e.qg.trim()&&typeof e.ag==="string"&&e.ag.trim())
+  return {qg:e.qg,qz:e.qz||"",ag:e.ag,az:e.az||"",edited:true};
+ const d=slotDefaultQA(i,j);d.edited=false;return d;}
+function qaHtml(g,z){return '<div class="g">'+slotEsc(g)+'</div>'+(z?'<div class="z">'+slotEsc(z)+'</div>':"");}
+function saveSlotEdited(){try{if(Object.keys(slotEdited).length)localStorage.setItem(SLS,JSON.stringify(slotEdited));
+ else localStorage.removeItem(SLS);}catch(_ ){}}
+function slotEditHtml(){const q=slotQA(curSlot,curQ);
+ return '<div class="ordedit"><b style="color:var(--dark)">編輯本題（'+U.slots[curSlot][0]+' 第 '+(curQ+1)+' 題）</b>'
+ +'<label>題目手語語序</label><input type="text" id="sqg" value="'+slotEsc(q.qg)+'">'
+ +'<label>題目中文翻譯（可留空）</label><input type="text" id="sqz" value="'+slotEsc(q.qz)+'">'
+ +'<label>答案手語語序</label><input type="text" id="sag" value="'+slotEsc(q.ag)+'">'
+ +'<label>答案中文翻譯（可留空）</label><input type="text" id="saz" value="'+slotEsc(q.az)+'">'
+ +'<div style="margin-top:10px"><button class="primary" onclick="saveSlotQ()">儲存本題</button>'
+ +'<button onclick="resetSlotQ()">還原預設</button></div>'
+ +'<p class="small" id="slotEditMsg">'+slotEsc(slotEditMsg||"手語語序顯示大字、中文顯示小字；只存在這台裝置的瀏覽器。")+'</p></div>';}
+function toggleSlotEdit(){slotEditing=!slotEditing;slotEditMsg="";renderSlot(curSlot,true);}
+function saveSlotQ(){const v={qg:$("#sqg").value.trim(),qz:$("#sqz").value.trim(),
+  ag:$("#sag").value.trim(),az:$("#saz").value.trim()};
+ if(!v.qg||!v.ag){slotEditMsg="題目和答案的手語語序都不能空白喔";renderSlot(curSlot,true);return;}
+ const d=slotDefaultQA(curSlot,curQ),k=curSlot+"-"+curQ;
+ if(v.qg===d.qg&&v.qz===d.qz&&v.ag===d.ag&&v.az===d.az)delete slotEdited[k];
+ else slotEdited[k]=v;
+ saveSlotEdited();slotEditMsg="已儲存本題（本機保存）";renderSlot(curSlot,true);}
+function resetSlotQ(){delete slotEdited[curSlot+"-"+curQ];saveSlotEdited();
+ slotEditMsg="已還原預設題目";renderSlot(curSlot,true);}
 $("#slotBtns").innerHTML=U.slots.map((s,i)=>'<button onclick="renderSlot('+i+')">'+s[0]+'</button>').join("");
-function renderSlot(i,keepQ){curSlot=i;if(!keepQ)curQ=0;$$("#slotBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
+function renderSlot(i,keepQ){curSlot=i;if(!keepQ){curQ=0;slotEditing=false;slotEditMsg="";}$$("#slotBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
  const s=U.slots[i],img=slotImgs[slotKeys[i]];
- if(curQ>=s[2].length)curQ=0;const q=s[2][curQ];
+ if(curQ>=s[2].length)curQ=0;const q=slotQA(i,curQ);
  $("#slotBox").innerHTML='<h3 class="slothead">'+s[0]+'</h3><p class="slotdesc">'+s[1]+'</p>'
   +'<div class="slotwrap"><div class="slotimgcol">'
   +(img?'<img class="slotimg" src="'+img+'" alt="'+s[0]+'" onclick="lightbox(this.src,\''+s[0]+'\')">'
       :'<div class="empty">尚未上傳'+s[0]+'圖片<br>點下方「更換圖片」選圖，會自動存到雲端</div>')
   +'<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadSlotImg(this)"></label><span class="small" id="slotImgMsg"></span></div>'
-  +'</div><div class="slotqcol"><div class="qcount">第 '+(curQ+1)+' / '+s[2].length+' 題</div>'
-  +'<div class="qa"><div class="q">'+q[0]+'</div><button onclick="toggleSlotAns(this)">看答案</button><div class="a">'+q[1]+'</div></div>'
+  +'</div><div class="slotqcol"><div class="qcount">第 '+(curQ+1)+' / '+s[2].length+' 題'+(q.edited?'（已修改）':'')+'</div>'
+  +'<div class="qtools"><button onclick="toggleSlotEdit()">'+(slotEditing?'完成編輯':'編輯本題')+'</button>'
+  +'<button onclick="resetSlotQ()">還原預設</button></div>'
+  +(slotEditing?slotEditHtml():'')
+  +'<div class="qa"><div class="q">'+qaHtml(q.qg,q.qz)+'</div><button onclick="toggleSlotAns(this)">看答案</button><div class="a">'+qaHtml(q.ag,q.az)+'</div></div>'
   +'<div class="qnav"><button onclick="slotQ(-1)"'+(curQ===0?' disabled':'')+'>← 上一題</button>'
   +s[2].map((_,j)=>'<button class="qnum'+(j===curQ?' sel':'')+'" onclick="slotQTo('+j+')">'+(j+1)+'</button>').join("")
   +'<button onclick="slotQ(1)"'+(curQ===s[2].length-1?' disabled':'')+'>下一題 →</button></div>'
   +'</div></div>';}
 function slotQ(d){slotQTo(curQ+d);}
-function slotQTo(j){const n=U.slots[curSlot][2].length;curQ=Math.max(0,Math.min(n-1,j));renderSlot(curSlot,true);}
+function slotQTo(j){const n=U.slots[curSlot][2].length;curQ=Math.max(0,Math.min(n-1,j));slotEditing=false;slotEditMsg="";renderSlot(curSlot,true);}
 function toggleSlotAns(b){const a=b.nextElementSibling,on=a.style.display==='block';a.style.display=on?'none':'block';b.textContent=on?'看答案':'隱藏答案';}
 function compressImg(f,maxPx){return new Promise((res,rej)=>{const url=URL.createObjectURL(f);const im=new Image();
  im.onload=()=>{URL.revokeObjectURL(url);const sc=Math.min(1,maxPx/Math.max(im.width,im.height));

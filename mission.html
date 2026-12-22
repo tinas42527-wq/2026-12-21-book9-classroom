@@ -435,8 +435,10 @@ main.mwrap{max-width:1080px;padding:0 16px 64px}
 <button type="button" class="mbtn" onclick="randomScript()">🎲 隨機一組</button>
 <button type="button" class="mbtn ghost" id="scriptEditBtn" aria-pressed="false" onclick="toggleScriptEdit()">✏️ 編輯劇本</button>
 <button type="button" class="mbtn ghost" onclick="restoreScript()">還原範例劇本</button>
+<button type="button" class="mbtn ghost" id="catEditBtn" onclick="toggleCatEditM()">編輯詞彙</button>
+<button type="button" class="mbtn ghost" onclick="resetMissionCats()">還原預設詞彙</button><span id="catMark"></span><span id="catSaveStatus" class="small"></span>
 </div>
-<div class="cat-grid" id="catGrid"></div>
+<div class="cat-grid" id="catGrid"></div><div id="catEdit" style="display:none"></div>
 <div class="script-box" id="scriptBox"></div>
 </section>
 <section class="block" id="culture">
@@ -465,7 +467,7 @@ main.mwrap{max-width:1080px;padding:0 16px 64px}
 </main>
 <script>
 const MD={"stations": [{"key": "s1", "unit": "第 1 單元", "name": "發現不舒服", "emoji": "🌸", "color": "#e58bb5", "soft": "#fdeef5", "cultureTopic": "手語視訊服務", "cultureText": "許多地方政府及民間機構皆有提供手語視訊服務，使聾人可即時獲得相關的服務。", "cultureQs": ["手語視訊服務提供什麼樣的服務內容？", "什麼情況下，聾人可以申請手語翻譯視訊服務？"], "vocab": "生病、頭痛、發燒、感冒、好像、可能、一點點、希望", "cards": [{"id": "s1a", "type": "情境任務", "title": "小狗怪怪的", "body": "你發現小狗不想吃東西、也不想走動，看起來身體不對勁。用手語告訴媽媽你的擔心，並說說你想怎麼做。", "hint": "提示詞彙：好像／可能／生病／帶 去 看醫生／希望"}, {"id": "s1b", "type": "情境任務", "title": "我也感冒了", "body": "你最近頭痛、有點發燒，不想吃飯，也睡不著覺。用手語告訴爸爸你的狀況，請他帶你去看醫生。", "hint": "提示詞彙：頭 痛／發燒 一點點／吃飯 不／睡覺 不成／感冒 可能"}, {"id": "s1c", "type": "手語表達", "title": "打出這兩句", "body": "請用臺灣手語打出下面的句子，注意「可能」放在句尾表示推測。", "gloss": "我 狗 身體 不對 好像。牠 生病 可能。", "trans": "我的小狗好像身體不對勁，牠可能是生病了。"}, {"id": "s1d", "type": "手語表達", "title": "醫生說的話", "body": "請用臺灣手語打出下面的句子，注意「告訴（我）」的方向朝向自己。", "gloss": "醫生 告訴（我）：「服藥 按時，病 痊癒 快 可以。」", "trans": "醫生說：「按時吃藥，病就會好得快。」"}, {"id": "s1e", "type": "聾人文化", "title": "討論題 1：視訊服務幫什麼忙？", "discuss": "手語視訊服務提供什麼樣的服務內容？", "body": "任務：用手語回答這一題，向同學介紹手語視訊服務在做什麼——聾人對著視訊畫面打手語，畫面另一端的手語翻譯員把手語翻成口語說給對方聽；對方說話時，翻譯員再打手語給聾人看，讓聾人即時獲得服務。最後舉一個例子：半夜小狗不舒服，怎麼透過視訊問動物醫院？", "hint": "回答要講到三件事：①畫面裡有手語翻譯員 ②手語和口語互相翻譯 ③不用等翻譯員到場，馬上就能溝通。"}, {"id": "s1f", "type": "聾人文化", "title": "討論題 2：什麼時候可以申請？", "discuss": "什麼情況下，聾人可以申請手語翻譯視訊服務？", "body": "任務：先和同學討論「什麼情況需要申請」，想出兩個情況（例如半夜身體不舒服要打電話給醫院、到公家機關辦事但現場沒有翻譯員），再選一個情況演出來：拿起手機打開視訊，用手語向翻譯員說明你需要什麼幫忙。演完用一句手語總結：需要和聽人溝通、身邊又沒有翻譯員時，就可以申請。", "hint": "重點不是背答案，是想清楚：只要需要即時溝通、現場沒有人能翻譯，視訊服務就派得上用場。"}]}, {"key": "s2", "unit": "第 2 單元", "name": "動物醫院", "emoji": "🌼", "color": "#d9a84e", "soft": "#fdf6e0", "cultureTopic": "手語詞彙的臉部表情", "cultureText": "伴隨手語詞彙的臉部表情會影響詞彙的意義。", "cultureQs": ["請說明每組的臉部表情有什麼不一樣？", "伴隨這些詞彙的臉部表情，傳達什麼樣的意義？"], "vocab": "動物醫院、檢查、量體溫、打針、發抖、緊張、害怕、一點點／很", "cards": [{"id": "s2a", "type": "情境任務", "title": "我是動物醫生", "body": "你是動物醫院的醫生，幫小狗做檢查、量體溫。小狗在發抖、很緊張，你要用手語安慰牠和牠的主人。", "hint": "提示詞彙：檢查／量體溫／發抖／緊張 很／不害怕"}, {"id": "s2b", "type": "情境任務", "title": "小時候和現在", "body": "演出兩個時期的你：小時候去醫院要打針，害怕極了；現在長大了，去看醫生一點也不害怕。注意臉部表情的變化！", "hint": "提示詞彙：小時候／打針／害怕 很／現在／長大／不害怕"}, {"id": "s2c", "type": "手語表達", "title": "小狗好害怕", "body": "請用臺灣手語打出下面的句子，「很」放在情緒詞後面，表情也要跟著加強。", "gloss": "狗 發抖，牠 緊張 很，害怕 很。", "trans": "小狗在發抖，牠很緊張，也很害怕。"}, {"id": "s2d", "type": "手語表達", "title": "我長大了", "body": "請用臺灣手語打出下面的句子，分清楚「以前」和「現在」。", "gloss": "我 小時候 去 醫院，打針 要，我 害怕 很。我 現在 長大，去 看醫生 不害怕。", "trans": "我小時候去醫院，還要打針，我害怕極了。我現在已經長大，再也不害怕去看醫生了。"}, {"id": "s2e", "type": "聾人文化", "title": "討論題 1：表情差在哪裡？", "discuss": "請說明每組的臉部表情有什麼不一樣？", "body": "任務：用課本的三組詞回答這一題——開心／很開心、擔心／很擔心、害怕／很害怕。每組先打程度輕的、再打程度重的，打完停下來，用手語說明兩次的臉部表情差在哪裡：眉毛抬多高、眼睛睜多大、嘴巴張多開、頭和肩膀有沒有跟著動。說明完請同學指出哪一次是「很」。", "hint": "比較時盯著三個地方看：眉毛、眼睛、嘴巴。程度越強，表情通常越誇張、動作也越大。"}, {"id": "s2f", "type": "聾人文化", "title": "討論題 2：表情在說什麼？", "discuss": "伴隨這些詞彙的臉部表情，傳達什麼樣的意義？", "body": "任務：先玩猜程度——選一個情緒詞（開心、擔心、害怕、緊張），打「一點點」和「很」兩個版本，請同學猜哪個程度比較強。猜完後用手語回答這一題：臉部表情不是裝飾，它會改變詞彙的意義，告訴對方感覺有多強；表情不對，意思就會不一樣。最後連結課文：小狗「緊張 很、害怕 很」時，臉要怎麼配合？打一次給大家看。", "hint": "回答的結論句可以這樣打：表情／意思／不一樣／程度／告訴（對方）。"}]}, {"key": "s3", "unit": "第 3 單元", "name": "醫生的叮嚀", "emoji": "🍑", "color": "#e08a6d", "soft": "#fdf0ea", "cultureTopic": "友善的就醫環境", "cultureText": "聾人可以申請手語翻譯員陪同就醫，以協助與醫護人員之間的溝通。", "cultureQs": ["手語翻譯員如何協助聾人和醫護人員溝通？", "如果就醫前沒有申請手語翻譯員陪同，聾人可以如何跟醫護人員溝通？"], "vocab": "拉肚子、叮嚀、要（確定的表情）、記得、清淡、照顧、幸福", "cards": [{"id": "s3a", "type": "情境任務", "title": "醫生的叮嚀", "body": "你是醫生，小狗常拉肚子。你要叮嚀主人：一定要注意小狗的食物、吃清淡一點、按時服藥。記得用「要（確定的表情）」！", "hint": "提示詞彙：叮嚀（你們）／食物 注意／清淡／服藥 按時"}, {"id": "s3b", "type": "情境任務", "title": "媽媽照顧我", "body": "你拉肚子了，媽媽叮嚀你吃清淡、多喝水，還照顧你。用手語說說你的感覺，並謝謝媽媽。", "hint": "提示詞彙：記得／叮嚀（我）／照顧（我）／感覺 幸福"}, {"id": "s3c", "type": "手語表達", "title": "一定要注意", "body": "請用臺灣手語打出下面的句子，「要」的時候鼓起雙頰再點頭，表示一定要。", "gloss": "醫生 叮嚀（我們）：「狗 食物 注意 要（確定的表情）。」", "trans": "醫生叮嚀我們：「一定要注意小狗的食物。」"}, {"id": "s3d", "type": "手語表達", "title": "感覺好幸福", "body": "請用臺灣手語打出下面的句子，注意「照顧（我）」的掌心方向朝向自己。", "gloss": "我 生病，媽媽 照顧（我），感覺 幸福。", "trans": "我生病，媽媽照顧我，感覺好幸福。"}, {"id": "s3e", "type": "聾人文化", "title": "討論題 1：翻譯員怎麼幫忙？", "discuss": "手語翻譯員如何協助聾人和醫護人員溝通？", "body": "任務：三人一組演出來回答這一題——一位演聾人病人、一位演醫生、一位演手語翻譯員。醫生說「哪裡不舒服？」翻譯員打手語給病人看；病人打手語說「肚子痛、拉肚子常常」，翻譯員說出口語給醫生聽；醫生叮嚀「食物注意要、服藥按時」，翻譯員再打手語傳回去。演完用手語總結：翻譯員在中間把口語和手語互相翻譯，兩邊才懂彼此的意思。", "hint": "翻譯員要站在病人看得清楚的位置；誰說話，就把誰的話翻給另一邊，不自己加意見。"}, {"id": "s3f", "type": "聾人文化", "title": "討論題 2：沒申請翻譯員怎麼辦？", "discuss": "如果就醫前沒有申請手語翻譯員陪同，聾人可以如何跟醫護人員溝通？", "body": "任務：先討論、想出兩個沒有翻譯員時的溝通方法（例如用紙筆寫字、用手機打字給醫護人員看、打開手語視訊服務請線上翻譯員幫忙），選一個方法兩人演出來：病人用這個方法告訴醫生「我拉肚子常常、肚子痛」，醫生也要回應。演完用手語比較：哪個方法最清楚？為什麼？", "hint": "回想第 1 站學的「手語視訊服務」——沒申請到陪同翻譯員時，它就是備案之一。"}]}, {"key": "s4", "unit": "第 4 單元", "name": "哄狗狗吃藥", "emoji": "🌹", "color": "#d96a8b", "soft": "#fdeef2", "cultureTopic": "手語翻譯畫面的比例及位置", "cultureText": "電視業者提供手語翻譯服務時，應注意手語翻譯畫面的比例和位置，讓聾人可以看清楚畫面的內容，以保障聾人的資訊權。", "cultureQs": ["手語翻譯畫面的比例和位置有什麼規定？", "若畫面太小或位置不對，對聾人的資訊取得會有什麼影響？"], "vocab": "怎麼辦、力、餅乾、好不好、苦、甜、糖果、巧克力", "cards": [{"id": "s4a", "type": "情境任務", "title": "小狗不吃藥", "body": "小狗生病了，你照顧牠，可是牠不肯吃藥。用手語想辦法哄牠：吃完藥就給餅乾，好不好？", "hint": "提示詞彙：怎麼辦／乖／服藥 快／餅乾 給（你）／好不好"}, {"id": "s4b", "type": "情境任務", "title": "我也怕藥苦", "body": "兩人一組演出：你小時候生病、沒有力氣，怕藥苦不想吃；媽媽說吃完藥可以吃一顆糖果，吃到甜的就不苦了。", "hint": "提示詞彙：力 沒有／藥 苦／害怕／糖果／甜"}, {"id": "s4c", "type": "手語表達", "title": "哄小狗吃藥", "body": "請用臺灣手語打出下面的句子，「好不好」放在句尾詢問對方的意願。", "gloss": "狗 服藥 不，怎麼辦？狗 乖，服藥 快，吃 完，我 餅乾 給（你）吃，好不好？", "trans": "小狗不吃藥，該怎麼辦才好？小狗乖，快吃藥，吃完藥，我拿餅乾給你吃，好不好？"}, {"id": "s4d", "type": "手語表達", "title": "我和小狗一樣", "body": "請用臺灣手語打出下面的句子。", "gloss": "我 以前 生病，力 沒有。藥 苦 我 害怕，服藥 不，我 狗 我們兩個 一樣。", "trans": "我以前生病的時候，沒有力氣。我害怕藥的苦味，不想吃藥，我和小狗一樣。"}, {"id": "s4e", "type": "聾人文化", "title": "討論題 1：畫面要多大、放哪裡？", "discuss": "手語翻譯畫面的比例和位置有什麼規定？", "body": "任務：依課本的說法回答這一題——電視業者提供手語翻譯時，要注意畫面的比例和位置，讓聾人看得清楚。先用雙手比出一個「太小」的框，再比出一個「夠大」的框，用手語說明差別：畫面要大到看得清楚翻譯員的手、臉和上半身；位置要固定、不要被字幕或新聞畫面擋住。你是電視台的人，最後用手語向聾人觀眾保證你們會怎麼做。", "hint": "課本的重點不是背數字，是兩個原則：比例夠大看得清、位置不被擋住，這樣才保障聾人的資訊權。"}, {"id": "s4f", "type": "聾人文化", "title": "討論題 2：畫面太小會怎樣？", "discuss": "若畫面太小或位置不對，對聾人的資訊取得會有什麼影響？", "body": "任務：先想一個情境——電視正在播颱風警報或就醫資訊，手語翻譯畫面卻小小的、還被字幕擋住一半。討論：聾人觀眾會漏掉什麼？可能發生什麼事？討論完用手語發表你的答案，要講到「資訊權」：聽人聽得到的新聞，聾人也應該看得懂；畫面太小或位置不對，就是讓聾人拿不到同樣的資訊。", "hint": "發表可以這樣開頭：畫面／太小／看不清楚／資訊／漏掉／不公平。"}]}, {"key": "s5", "unit": "第 5 單元", "name": "康復去公園", "emoji": "🍀", "color": "#4d9377", "soft": "#eaf6ef", "cultureTopic": "身體部位的手語表達方式", "cultureText": "這些身體部位皆有相同的表達策略。（耳朵、眼睛、喉嚨、肚子、手、手腕、頭）", "cultureQs": ["臺灣手語如何表達身體部位的名稱？", "如果某個身體部位疼痛，臺灣手語會如何表達？"], "vocab": "痊癒、恢復、健康、無聊、沒有辦法、公園、散步、玩飛盤、快樂", "cards": [{"id": "s5a", "type": "情境任務", "title": "去公園玩吧！", "body": "小狗痊癒了！用手語邀請朋友一起去公園散步、玩飛盤，說說你們追來追去有多快樂。", "hint": "提示詞彙：痊癒／公園／散步／玩飛盤／追來追去／快樂"}, {"id": "s5b", "type": "情境任務", "title": "生病和康復", "body": "說說小狗生病期間你有多無聊、什麼事沒有辦法做；現在牠恢復健康了，生活有什麼不一樣？", "hint": "提示詞彙：期間／沒有辦法／無聊／恢復 健康／現在／可以"}, {"id": "s5c", "type": "手語表達", "title": "狗狗痊癒了", "body": "請用臺灣手語打出下面的句子，注意這是狗的「跑來跑去」打法。", "gloss": "狗 病 痊癒，現在 吃 喝 能，（狗）跑來跑去 可以，以前 一樣。", "trans": "小狗的病痊癒了，現在能吃能喝，可以跑來跑去，跟以前一樣。"}, {"id": "s5d", "type": "手語表達", "title": "快樂的生活", "body": "請用臺灣手語打出下面的句子，注意「照顧」的方向：我照顧牠、牠照顧我。", "gloss": "我 照顧（牠），（牠）照顧（我）偶爾，這 生活 快樂 棒！", "trans": "我照顧牠，有時牠照顧我，這樣的生活好快樂！"}, {"id": "s5e", "type": "聾人文化", "title": "討論題 1：身體部位怎麼打？", "discuss": "臺灣手語如何表達身體部位的名稱？", "body": "任務：用課本列的部位回答這一題——耳朵、眼睛、喉嚨、肚子、手、手腕、頭，逐一打出來給同學看。打完用手語說明它們共同的表達策略：這些部位的手語都和身體本身有關，常常直接指出或碰觸那個部位，看的人一看就知道在說哪裡。最後請同學跟著打一次，檢查大家指的位置對不對。", "hint": "課本說這些部位「皆有相同的表達策略」——你的任務就是把這個策略示範並說出來。"}, {"id": "s5f", "type": "聾人文化", "title": "討論題 2：哪裡痛怎麼打？", "discuss": "如果某個身體部位疼痛，臺灣手語會如何表達？", "body": "任務：先玩猜猜哪裡痛——選一個身體部位，演出「那裡痛」：先指出部位、再打「痛」，臉部表情也要配合（回想第 2 站，表情會傳達程度），請同學猜是哪裡痛、痛得厲害還是輕微。猜完用手語總結回答這一題的公式：部位＋痛，表情告訴對方有多痛。最後連結課文：小狗拉肚子、肚子不舒服，可以怎麼打？", "hint": "公式記起來：先指部位，再打「痛」；表情越誇張，代表越痛。"}]}], "cats": [{"key": "family", "title": "陪伴的人物", "from": "第1單元", "color": "#e58bb5", "def": 1, "options": [{"label": "爸爸", "g": "爸爸", "t": "爸爸"}, {"label": "媽媽", "g": "媽媽", "t": "媽媽"}, {"label": "哥哥", "g": "哥哥", "t": "哥哥"}, {"label": "姊姊", "g": "姊姊", "t": "姊姊"}, {"label": "爺爺", "g": "爺爺", "t": "爺爺"}, {"label": "奶奶", "g": "奶奶", "t": "奶奶"}]}, {"key": "symptom", "title": "狗狗的症狀", "from": "第1・3單元", "color": "#e08a6d", "def": 0, "options": [{"label": "常拉肚子", "g": "拉肚子 常常", "t": "常拉肚子"}, {"label": "有點發燒", "g": "發燒 一點點", "t": "有點發燒"}, {"label": "不想吃東西", "g": "吃 不", "t": "不想吃東西"}, {"label": "發抖很緊張", "g": "發抖，緊張 很", "t": "在發抖，很緊張"}, {"label": "沒有力氣", "g": "力 沒有", "t": "沒有力氣"}]}, {"key": "check", "title": "檢查項目", "from": "第2單元", "color": "#d9a84e", "def": 0, "options": [{"label": "做檢查", "g": "檢查", "t": "做檢查"}, {"label": "量體溫", "g": "量體溫 檢查", "t": "量體溫，做檢查"}, {"label": "打針", "g": "打針", "t": "打針"}]}, {"key": "advice", "title": "醫生的叮嚀", "from": "第3單元", "color": "#e08a6d", "def": 0, "options": [{"label": "注意食物", "g": "食物 注意 要（確定的表情）", "t": "一定要注意食物"}, {"label": "吃清淡", "g": "吃 清淡 要", "t": "要吃清淡的食物"}, {"label": "按時服藥", "g": "服藥 按時 要", "t": "要按時服藥"}, {"label": "多喝水", "g": "喝水 多 要", "t": "要多喝水"}]}, {"key": "reward", "title": "哄吃藥的獎勵", "from": "第4單元", "color": "#d96a8b", "def": 0, "options": [{"label": "餅乾", "g": "餅乾", "t": "餅乾"}, {"label": "糖果", "g": "糖果 一", "t": "一顆糖果"}, {"label": "巧克力", "g": "巧克力", "t": "巧克力"}, {"label": "冰淇淋", "g": "冰淇淋", "t": "冰淇淋"}]}, {"key": "culture", "title": "聾人文化情境", "from": "聾人文化", "color": "#b565a7", "def": 1, "options": [{"label": "手語視訊服務", "g": "手語 視訊 服務 用", "t": "用手語視訊服務"}, {"label": "翻譯員陪同就醫", "g": "手語 翻譯員 陪同 就醫", "t": "請手語翻譯員陪同就醫"}, {"label": "電視手語翻譯畫面", "g": "電視 手語 翻譯 畫面 看", "t": "看電視的手語翻譯畫面"}]}, {"key": "activity", "title": "康復後的活動", "from": "第5單元", "color": "#4d9377", "def": 1, "options": [{"label": "公園散步", "g": "公園 散步", "t": "去公園散步"}, {"label": "玩飛盤", "g": "公園 玩飛盤", "t": "去公園玩飛盤"}, {"label": "追來追去", "g": "公園 追來追去", "t": "在公園追來追去"}, {"label": "爬山", "g": "爬山", "t": "去爬山"}, {"label": "旅遊", "g": "旅遊", "t": "去旅遊"}]}, {"key": "mood", "title": "快樂的結尾", "from": "第5單元", "color": "#4d9377", "def": 0, "options": [{"label": "好快樂", "g": "快樂 很", "t": "好快樂"}, {"label": "好幸福", "g": "幸福", "t": "好幸福"}, {"label": "好開心", "g": "開心 很", "t": "好開心"}]}]};
-const STATIONS=MD.stations, SCRIPT_CATS=MD.cats;
+const STATIONS=MD.stations;let SCRIPT_CATS=MD.cats;
 const $=s=>document.querySelector(s);
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function confetti(){const cols=["#f7c8d8","#f6dfae","#f9c6b8","#f3b8c6","#bfe3dd","#d9c6ec"];
@@ -636,6 +638,50 @@ function renderDeckEditor(){
 }
 /* ---------- 綜合大挑戰劇本 ---------- */
 const ROLE_COLORS={"主角":"#d96a8b","家人":"#d9a84e","醫生":"#b8862e"};
+
+let editingCats=false,missionTs=0,cloudTimer=null;
+const DEFAULT_CATS=JSON.parse(JSON.stringify(SCRIPT_CATS));
+function validMissionCats(c){return Array.isArray(c)&&c.length===DEFAULT_CATS.length&&c.every((x,i)=>x&&x.key===DEFAULT_CATS[i].key&&typeof x.title==="string"&&x.title.trim()&&Array.isArray(x.options)&&x.options.length>0&&x.options.every(o=>o&&typeof o.label==="string"&&o.label.trim()&&typeof o.g==="string"&&typeof o.t==="string"));}
+function missionCatsEdited(){return JSON.stringify(SCRIPT_CATS)!==JSON.stringify(DEFAULT_CATS);}
+function missionPayload(){return {sel:sel,lines:lines,cats:SCRIPT_CATS,ts:missionTs};}
+function setCatStatus(t){const e=document.querySelector("#catSaveStatus");if(e)e.textContent=t;const m=document.querySelector("#catMark");if(m)m.textContent=missionCatsEdited()?"（詞彙已修改）":"";}
+function saveMissionCloud(){clearTimeout(cloudTimer);setCatStatus("保存到雲端中…");
+ cloudTimer=setTimeout(async()=>{try{const r=await fetch("https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app/book9MissionScript.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(missionPayload())});
+  if(!r.ok)throw new Error(r.status);setCatStatus("已保存（雲端）✓ 其他裝置重新整理就會看到");}
+  catch(_){setCatStatus("已保存（本機，雲端失敗，連上網路後再改一次就會同步）");}},600);}
+async function loadMissionCloud(){try{const r=await fetch("https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app/book9MissionScript.json");if(!r.ok)return;const d=await r.json();
+ if(d&&(d.ts||0)>missionTs&&validMissionCats(d.cats)){SCRIPT_CATS=d.cats;missionTs=d.ts||0;
+  if(d.sel)sel=d.sel;if(Array.isArray(d.lines)&&d.lines.length)lines=d.lines;
+  SCRIPT_CATS.forEach(c=>{if(sel[c.key]!=null)sel[c.key]=Math.max(0,Math.min(c.options.length-1,sel[c.key]|0));});
+  try{localStorage.setItem("book9-mission-script",JSON.stringify(missionPayload()));}catch(_){}
+  if(typeof renderCats==="function")renderCats();renderScript();if(editingCats)renderCatEditM();setCatStatus("已載入雲端詞彙 ✓");}
+ else if(missionTs>0)saveMissionCloud();}catch(_){}}
+function toggleCatEditM(){editingCats=!editingCats;const b=document.querySelector("#catEditBtn");if(b)b.textContent=editingCats?"完成編輯詞彙":"編輯詞彙";
+ const e=document.querySelector("#catEdit");if(e)e.style.display=editingCats?"":"none";if(editingCats)renderCatEditM();}
+function renderCatEditM(){const e=document.querySelector("#catEdit");if(!e)return;
+ e.innerHTML='<p class="sec-desc">改類別名稱或選項（按鈕文字／手語語序／中文），也可新增／刪除選項；修改自動保存到雲端，其他裝置重新整理就會看到。類別數目固定（劇本句子依類別對應）。</p>'
+ +SCRIPT_CATS.map((c,i)=>'<div class="cat-box" style="margin-bottom:12px"><input value="'+esc(c.title)+'" onchange="renameMissionCat('+i+',this.value)" style="font-weight:700;max-width:200px" aria-label="類別名稱"> <span class="from" style="background:'+c.color+'">'+esc(c.from)+'</span>'
+ +c.options.map((o,j)=>'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><input value="'+esc(o.label)+'" onchange="renameMissionOpt('+i+','+j+',\'label\',this.value)" style="max-width:150px" aria-label="按鈕文字"><input value="'+esc(o.g)+'" onchange="renameMissionOpt('+i+','+j+',\'g\',this.value)" style="max-width:200px" aria-label="手語語序"><input value="'+esc(o.t)+'" onchange="renameMissionOpt('+i+','+j+',\'t\',this.value)" style="max-width:200px" aria-label="中文"><button type="button" onclick="delMissionOpt('+i+','+j+')" title="刪除這個選項">✕</button></div>').join("")
+ +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><input id="newMissionLabel'+i+'" placeholder="新增選項文字" style="max-width:150px"><input id="newMissionG'+i+'" placeholder="手語語序（可空）" style="max-width:200px"><input id="newMissionT'+i+'" placeholder="中文（可空）" style="max-width:200px"><button type="button" onclick="addMissionOpt('+i+')">＋新增</button></div></div>').join("");}
+function catFailM(m){notice(m);if(editingCats)renderCatEditM();}
+function afterMissionCatChange(msg){SCRIPT_CATS.forEach(c=>{if(sel[c.key]!=null)sel[c.key]=Math.max(0,Math.min(c.options.length-1,sel[c.key]|0));});
+ applySelection(Object.assign({},sel));if(editingCats)renderCatEditM();setCatStatus("保存到雲端中…");if(msg)notice(msg);}
+function renameMissionCat(i,v){v=v.trim();if(!v)return catFailM("類別名稱不能空白");SCRIPT_CATS[i].title=v;afterMissionCatChange();}
+function renameMissionOpt(i,j,f,v){v=v.trim();if(f==="label"){if(!v)return catFailM("選項文字不能空白");
+  if(v!==SCRIPT_CATS[i].options[j].label&&SCRIPT_CATS[i].options.some(o=>o.label===v))return catFailM("這個類別已有相同選項");}
+ SCRIPT_CATS[i].options[j][f]=v;afterMissionCatChange();}
+function addMissionOpt(i){const lab=document.querySelector("#newMissionLabel"+i).value.trim();
+ const g=document.querySelector("#newMissionG"+i).value.trim(),t=document.querySelector("#newMissionT"+i).value.trim();
+ if(!lab)return catFailM("新增選項文字不能空白");
+ if(SCRIPT_CATS[i].options.some(o=>o.label===lab))return catFailM("這個類別已有相同選項");
+ SCRIPT_CATS[i].options.push({label:lab,g:g||lab,t:t||lab});afterMissionCatChange("已新增選項");}
+function delMissionOpt(i,j){const c=SCRIPT_CATS[i];if(c.options.length<=1)return catFailM("每個類別至少保留一個選項");
+ const cur=c.options[sel[c.key]!=null?sel[c.key]:c.def];c.options.splice(j,1);
+ const idx=c.options.indexOf(cur);sel[c.key]=idx>=0?idx:Math.max(0,Math.min(c.options.length-1,c.def));afterMissionCatChange("已刪除選項");}
+function resetMissionCats(){SCRIPT_CATS=JSON.parse(JSON.stringify(DEFAULT_CATS));
+ SCRIPT_CATS.forEach(c=>{if(sel[c.key]!=null)sel[c.key]=Math.max(0,Math.min(c.options.length-1,sel[c.key]|0));});
+ afterMissionCatChange("已還原預設詞彙");}
+
 function buildScript(sel){
  const pick=key=>{const cat=SCRIPT_CATS.find(c=>c.key===key);
   const idx=(sel&&sel[key]!=null)?sel[key]:cat.def;return cat.options[idx]||cat.options[0];};
@@ -658,9 +704,10 @@ function buildScript(sel){
 }
 let sel={},lines=null,editingScript=false;
 (function(){const s=loadJson("book9-mission-script");
+ if(s&&validMissionCats(s.cats)){SCRIPT_CATS=s.cats;missionTs=s.ts||0;}
  if(s&&s.sel&&Array.isArray(s.lines)&&s.lines.length){sel=s.sel;lines=s.lines;}
  else lines=buildScript(sel);})();
-function persistScript(){saveJson("book9-mission-script",{sel:sel,lines:lines});}
+function persistScript(){missionTs=Date.now();saveJson("book9-mission-script",missionPayload());saveMissionCloud();}
 function applySelection(nextSel){
  const tpl=buildScript(nextSel),merged=[];
  lines.forEach(line=>{
@@ -670,7 +717,7 @@ function applySelection(nextSel){
 }
 function randomScript(){const n={};SCRIPT_CATS.forEach(c=>n[c.key]=Math.floor(Math.random()*c.options.length));
  applySelection(n);notice("抽到一組新的綜合劇本！");}
-function restoreScript(){sel={};lines=buildScript(sel);saveJson("book9-mission-script",null);
+function restoreScript(){sel={};lines=buildScript(sel);persistScript();
  notice("劇本已還原成範例版。");renderCats();renderScript();}
 function toggleScriptEdit(){editingScript=!editingScript;
  $("#scriptEditBtn").textContent=editingScript?"完成編輯":"✏️ 編輯劇本";
@@ -723,5 +770,5 @@ function renderCulture(){
    +"</ol></div></article>";}).join("");
 }
 function renderAll(){renderJourney();renderCultureMap();renderDeck();renderCulture();}
-renderAll();renderCats();renderScript();
+renderAll();renderCats();renderScript();setCatStatus(missionCatsEdited()?"已保存（雲端）":"");loadMissionCloud();
 </script></body></html>

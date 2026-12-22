@@ -424,7 +424,7 @@ section{margin:30px 0 0}
 <p class="small">圖片來自學習網站共用雲端，捲到才載入；點圖放大投影。老師可編輯詞彙（改名、新增、刪除、排序），保存在這台裝置的瀏覽器。</p>
 <div id="vocabEdit" style="display:none"></div>
 <div class="grid" id="vocabGrid"></div></section>
-<section id="act"><div class="sec-head"><h2>綜合活動</h2><span class="en">Practice</span></div><div class="chips patbtns" id="patternBtns"></div><div id="patterns"></div>
+<section id="act"><div class="sec-head"><h2>綜合活動</h2><span class="en">Practice</span></div><p class="small">老師可編輯句型（名稱、公式與範例，範例可新增或刪除），自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室句型獨立保存。</p><div class="chips patbtns" id="patternBtns"></div><div id="patterns"></div>
 <div class="chips" id="slotBtns"></div><div id="slotBox"></div></section>
 <section id="order"><div class="task-head"><div class="sec-head"><h2>手語語序練習</h2><span class="en">Word Order</span></div>
 <div class="ordmeta"><span id="qTitle"></span><span class="score" id="score"></span></div>
@@ -712,15 +712,113 @@ async function showVocab(w,src){$("#popbadge").textContent="第9冊第"+U.n+"單
  $("#pop").style.display="grid";
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
   $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
-/* patterns toggle （句型一/句型二， default 句型一； big fonts for classroom projection) + slots */
-let curPat=0;const patNames=U.patShort||["句型一","句型二"];
-$("#patternBtns").innerHTML=U.patterns.map((p,i)=>'<button onclick="renderPattern('+i+')">'+(patNames[i]||("句型"+(i+1)))+'</button>').join("");
-function renderPattern(i){curPat=i;$$("#patternBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
- const p=U.patterns[i];
- const patTitle=(patNames[i]||("")).replace(/^句型[一二三四]・/,"");
- $("#patterns").innerHTML='<h3 class="pathead">'+(patTitle&&!/^句型[一二三四]$/.test(patTitle)?patTitle+'：':"")+p[0]+'</h3>'
-  +p[1].map(e=>'<div class="patex"><div class="g">'+e[0]+'</div><div class="z">'+e[1]+'</div></div>').join("");}
-renderPattern(0);
+
+/* 句型可編輯：名稱/公式/範例可改、範例新增/刪除，雲端保存（教室分流同課文） */
+const PAT_CLOUD="/book9unit"+U.n+"Patterns"+ROOM_SUFFIX+".json";
+const PAT_LS="book9u"+U.n+"-patterns"+ROOM_SUFFIX;
+const PAT_CN=["句型一","句型二","句型三","句型四"];
+function normPattern(v){if(!v||typeof v!=="object"||v.deleted)return null;
+ const formula=String(v.formula||"").trim();if(!formula)return null;
+ const examples=(Array.isArray(v.examples)?v.examples:[]).map(e=>Array.isArray(e)
+   ?[String(e[0]||"").trim(),String(e[1]||"").trim()]
+   :(e&&typeof e==="object"?[String(e.g||"").trim(),String(e.z||"").trim()]:null))
+  .filter(e=>e&&e[0]);
+ if(!examples.length)return null;
+ return {title:String(v.title||"").trim(),formula:formula,examples:examples};}
+const DEFAULT_PATTERNS=U.patterns.map((p,i)=>{
+ let t=((U.patShort||[])[i]||"").replace(/^句型[一二三四]・/,"");
+ if(/^句型[一二三四]$/.test(t))t="";
+ return {title:t,formula:p[0],examples:p[1].map(e=>[e[0],e[1]||""])};});
+let patList=DEFAULT_PATTERNS.map(p=>({title:p.title,formula:p.formula,examples:p.examples.map(e=>[...e])}));
+let patEdited={},curPat=0,patEditing=false,patMsg="",patSaveTimer=null;
+try{patEdited=JSON.parse(localStorage.getItem(PAT_LS)||"{}")||{};}catch(_){patEdited={};}
+function patEntryValid(e){return !!(e&&(e.deleted||normPattern(e)));}
+function applyPatEdited(){patList=DEFAULT_PATTERNS.map(p=>({title:p.title,formula:p.formula,examples:p.examples.map(e=>[...e])}));
+ DEFAULT_PATTERNS.forEach((_,i)=>{const e=patEdited[i];const np=e&&normPattern(e);if(np)patList[i]=np;});}
+applyPatEdited();
+function patIsEdited(i){return JSON.stringify(patList[i])!==JSON.stringify(DEFAULT_PATTERNS[i]);}
+function persistPatterns(){try{localStorage.setItem(PAT_LS,JSON.stringify(patEdited));}catch(_){}}
+function renderPatBtns(){$("#patternBtns").innerHTML=patList.map((p,i)=>
+ '<button'+(i===curPat?' class="sel"':"")+' onclick="switchPattern('+i+')">'
+ +(PAT_CN[i]||("句型"+(i+1)))+(p.title?"・"+lEsc(p.title):"")+'</button>').join("");}
+function renderPattern(i){curPat=i;renderPatBtns();const p=patList[i];
+ let h='<div class="task-head"><h3 class="pathead" style="margin:0">'
+  +(p.title?lEsc(p.title)+"：":"")+lEsc(p.formula)
+  +(patIsEdited(i)?' <span class="small">（已修改）</span>':"")+'</h3>'
+  +'<div class="task-btns"><button id="patEditBtn" onclick="togglePatEdit()">'
+  +(patEditing?"完成編輯":"編輯句型")+'</button>'
+  +'<button onclick="resetPattern()">還原預設</button>'
+  +'<span class="small" id="patMsg">'+lEsc(patMsg)+'</span></div></div>';
+ if(patEditing){
+  h+='<div class="ordedit"><b style="color:var(--dark)">編輯'+(PAT_CN[i]||"句型")+'</b>'
+   +'<label>句型名稱（可留空）</label><input type="text" value="'+lEsc(p.title)
+   +'" placeholder="例：幫某人做某事" onchange="patField(\'title\',this.value)">'
+   +'<label>句型公式</label><input type="text" value="'+lEsc(p.formula)
+   +'" placeholder="例：人＋幫某人＋做某事" onchange="patField(\'formula\',this.value)">'
+   +p.examples.map((e,j)=>'<label>範例 '+(j+1)+' 手語語序</label>'
+     +'<input type="text" value="'+lEsc(e[0])+'" onchange="patExample('+j+',\'g\',this.value)">'
+     +'<label>範例 '+(j+1)+' 中文翻譯（可留空）</label>'
+     +'<input type="text" value="'+lEsc(e[1])+'" onchange="patExample('+j+',\'z\',this.value)">'
+     +'<div style="margin-top:6px"><button onclick="delPatExample('+j+')" title="刪除這個範例">✕ 刪除範例 '+(j+1)+'</button></div>').join("")
+   +'<label>新增範例手語語序</label><input type="text" id="newPatG" placeholder="例：我 幫(你) 打掃。">'
+   +'<label>新增範例中文翻譯（可留空）</label><input type="text" id="newPatZ" placeholder="例：我幫你打掃。">'
+   +'<div style="margin-top:10px"><button class="primary" onclick="addPatExample()">＋新增範例</button></div>'
+   +'<p class="small">改好離開輸入框就會自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室句型獨立保存。</p></div>';
+ }else{
+  h+=p.examples.map(e=>'<div class="patex"><div class="g">'+lEsc(e[0])+'</div>'
+   +(e[1]?'<div class="z">'+lEsc(e[1])+'</div>':"")+'</div>').join("");
+ }
+ $("#patterns").innerHTML=h;}
+function switchPattern(i){patEditing=false;patMsg="";renderPattern(i);}
+function togglePatEdit(){patEditing=!patEditing;patMsg="";renderPattern(curPat);}
+function savePattern(note){const i=curPat;
+ const ts=Math.max(Date.now(),((patEdited[i]||{}).ts||0)+1);
+ patEdited[i]=patIsEdited(i)
+  ?{title:patList[i].title,formula:patList[i].formula,examples:patList[i].examples.map(e=>[...e]),ts:ts}
+  :{deleted:true,ts:ts};
+ persistPatterns();patMsg=(note?note+"・":"")+"保存到雲端中…";
+ clearTimeout(patSaveTimer);
+ patSaveTimer=setTimeout(()=>syncPatterns(note),600);}
+function mergePatterns(cloud){let localNewer=false;const out={};
+ DEFAULT_PATTERNS.forEach((_,i)=>{
+  const c=cloud?cloud[i]:null,l=patEdited[i];
+  const cv=patEntryValid(c)?c:null,lv=patEntryValid(l)?l:null;
+  if(lv&&(!cv||(lv.ts||0)>(cv.ts||0))){out[i]=lv;localNewer=true;}
+  else if(cv)out[i]=cv;});
+ return {merged:out,localNewer:localNewer};}
+async function syncPatterns(note){try{const r=await fetch(FB+PAT_CLOUD);if(!r.ok)throw new Error(r.status);
+  const cloud=(await r.json())||{};const m=mergePatterns(cloud);
+  patEdited=m.merged;applyPatEdited();persistPatterns();
+  if(m.localNewer)await fbPut(PAT_CLOUD,patEdited);
+  patMsg=(note?note+"・":"")+"已保存（雲端）✓ 其他裝置重新整理就會看到";
+ }catch(e){patMsg=(note?note+"・":"")+"已保存（本機，雲端失敗，連上網路後再改一次就會同步）";}
+ renderPatBtns();const el=$("#patMsg");if(el)el.textContent=patMsg;
+ if(!patEditing)renderPattern(curPat);}
+async function loadPatternsCloud(){try{const r=await fetch(FB+PAT_CLOUD);if(!r.ok)return;
+  const cloud=(await r.json())||{};const m=mergePatterns(cloud);
+  patEdited=m.merged;applyPatEdited();persistPatterns();
+  if(m.localNewer){try{await fbPut(PAT_CLOUD,patEdited);}catch(_){}}
+  renderPatBtns();if(!patEditing)renderPattern(curPat);
+ }catch(_){}}
+function patField(k,v){v=v.trim();
+ if(k==="formula"&&!v){patMsg="句型公式不能空白，這一項沒有改";renderPattern(curPat);return;}
+ if(patList[curPat][k]===v)return;
+ patList[curPat][k]=v;savePattern();renderPattern(curPat);}
+function patExample(j,k,v){v=v.trim();const idx=k==="g"?0:1;
+ if(k==="g"&&!v){patMsg="範例手語語序不能空白，這一句沒有改";renderPattern(curPat);return;}
+ if(patList[curPat].examples[j][idx]===v)return;
+ patList[curPat].examples[j][idx]=v;savePattern();renderPattern(curPat);}
+function delPatExample(j){if(patList[curPat].examples.length<=1){
+  patMsg="範例至少保留一句喔";renderPattern(curPat);return;}
+ patList[curPat].examples.splice(j,1);savePattern("已刪除範例");renderPattern(curPat);}
+function addPatExample(){const g=$("#newPatG").value.trim(),z=$("#newPatZ").value.trim();
+ if(!g){patMsg="請先輸入新增範例的手語語序";renderPattern(curPat);return;}
+ patList[curPat].examples.push([g,z]);savePattern("已新增範例");renderPattern(curPat);}
+function resetPattern(){const d=DEFAULT_PATTERNS[curPat];
+ patList[curPat]={title:d.title,formula:d.formula,examples:d.examples.map(e=>[...e])};
+ savePattern("已還原預設句型");renderPattern(curPat);}
+renderPattern(0);loadPatternsCloud();
+
 let slotImgs={};
 async function loadSlotImgs(){try{const r=await fetch(FB+"/book9unit"+U.n+"Images.json");slotImgs=(await r.json())||{};
  if(slotImgs["dialogue-practice"]&&!slotImgs["dialogue-1"])slotImgs["dialogue-1"]=slotImgs["dialogue-practice"];

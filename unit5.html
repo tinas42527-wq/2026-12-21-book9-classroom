@@ -717,7 +717,8 @@ let curPat=0;const patNames=U.patShort||["句型一","句型二"];
 $("#patternBtns").innerHTML=U.patterns.map((p,i)=>'<button onclick="renderPattern('+i+')">'+(patNames[i]||("句型"+(i+1)))+'</button>').join("");
 function renderPattern(i){curPat=i;$$("#patternBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
  const p=U.patterns[i];
- $("#patterns").innerHTML='<h3 class="pathead">'+(patNames[i]||("句型"+(i+1)))+'：'+p[0]+'</h3>'
+ const patTitle=(patNames[i]||("")).replace(/^句型[一二三四]・/,"");
+ $("#patterns").innerHTML='<h3 class="pathead">'+(patTitle&&!/^句型[一二三四]$/.test(patTitle)?patTitle+'：':"")+p[0]+'</h3>'
   +p[1].map(e=>'<div class="patex"><div class="g">'+e[0]+'</div><div class="z">'+e[1]+'</div></div>').join("");}
 renderPattern(0);
 let slotImgs={};

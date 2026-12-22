@@ -203,6 +203,29 @@ details>*:last-child{margin-bottom:16px}
 .score{color:var(--accent)}
 .ordmeta .score,#qTitle{background:var(--lavsoft);border-color:var(--lav);color:var(--accent)}
 #pop .box{border-radius:22px}
+
+/* ===== 綜合活動練習版面整理（2026-12-22）===== */
+.slotwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.slotimgcol{display:flex;flex-direction:column;gap:10px}
+.slotimgcol .imgtools{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slotqcol{display:flex;flex-direction:column;gap:12px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.qcount{margin:0;white-space:nowrap;font-size:18px}
+.qtools{margin:0;display:flex;gap:8px;flex-wrap:nowrap}
+.qtools button,.qnav button,.qa button,.imgbtn{height:42px;padding:0 20px;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;margin:0;box-sizing:border-box}
+.qa{padding:20px}
+.qa button{margin-top:16px}
+.qnav{display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch;margin:0;width:100%}
+.qnav>button{flex:1 1 0;min-width:0}
+.qnav .qnum{flex:0 0 42px;width:42px;padding:0;border-radius:50%}
+#slotBtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+#slotBtns button{height:42px;padding:0 20px;font-size:16px;font-weight:700}
+@media (max-width:760px){
+ .slotwrap{grid-template-columns:1fr;gap:14px}
+ .qhead{flex-wrap:wrap}
+ .qtools button,.qnav button,.qa button,.imgbtn{height:40px;padding:0 14px;font-size:15px}
+ .qnav .qnum{flex-basis:40px;width:40px}
+}
 #pop .word{font-family:var(--serif);color:var(--ink)}
 footer{margin-top:48px;color:var(--dim);font-size:13px}
 footer a{color:var(--accent)}
@@ -500,7 +523,7 @@ function renderVocabEdit(msg){$("#vocabEdit").innerHTML='<div class="ordedit"><b
  +'</div><div class="ordadd"><input type="text" id="vocabNew" placeholder="新增詞彙（可一次輸入多個，用空白分開）">'
  +'<button onclick="addVocab()">＋新增詞彙</button></div>'
  +'<div><button class="primary" onclick="saveVocab()">儲存詞彙</button>'
- +'<button onclick="resetVocab()">還原預設</button></div>'
+ +'<button onclick="resetVocab()">還原預設</button></div></div>'
  +'<p class="small" id="vocabEditMsg">'+(msg||"儲存後詞彙卡會用修改後的清單；圖片依詞彙名稱（或別名）從雲端對應，找不到會顯示尚無圖片。只存在這台裝置的瀏覽器。")+'</p></div>';}
 function syncEditVocab(){$$("#vocabEdit .vocrow input").forEach((inp,k)=>{editVocab[k]=inp.value.trim();});}
 function vocabText(k,v){editVocab[k]=v.trim();}
@@ -581,7 +604,7 @@ function slotEditHtml(){const q=slotQA(curSlot,curQ);
  +'<label>答案手語語序</label><input type="text" id="sag" value="'+slotEsc(q.ag)+'">'
  +'<label>答案中文翻譯（可留空）</label><input type="text" id="saz" value="'+slotEsc(q.az)+'">'
  +'<div style="margin-top:10px"><button class="primary" onclick="saveSlotQ()">儲存本題</button>'
- +'<button onclick="resetSlotQ()">還原預設</button></div>'
+ +'<button onclick="resetSlotQ()">還原預設</button></div></div>'
  +'<p class="small" id="slotEditMsg">'+slotEsc(slotEditMsg||"手語語序顯示大字、中文顯示小字；只存在這台裝置的瀏覽器。")+'</p></div>';}
 function toggleSlotEdit(){slotEditing=!slotEditing;slotEditMsg="";renderSlot(curSlot,true);}
 function saveSlotQ(){const v={qg:$("#sqg").value.trim(),qz:$("#sqz").value.trim(),
@@ -602,9 +625,8 @@ function renderSlot(i,keepQ){curSlot=i;if(!keepQ){curQ=0;slotEditing=false;slotE
   +(img?'<img class="slotimg" src="'+img+'" alt="'+s[0]+'" onclick="lightbox(this.src,\''+s[0]+'\')">'
       :'<div class="empty">尚未上傳'+s[0]+'圖片<br>點下方「更換圖片」選圖，會自動存到雲端</div>')
   +'<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadSlotImg(this)"></label><span class="small" id="slotImgMsg"></span></div>'
-  +'</div><div class="slotqcol"><div class="qcount">第 '+(curQ+1)+' / '+s[2].length+' 題'+(q.edited?'（已修改）':'')+'</div>'
-  +'<div class="qtools"><button onclick="toggleSlotEdit()">'+(slotEditing?'完成編輯':'編輯本題')+'</button>'
-  +'<button onclick="resetSlotQ()">還原預設</button></div>'
+  +'</div><div class="slotqcol"><div class="qhead"><div class="qcount">第 '+(curQ+1)+' / '+s[2].length+' 題'+(q.edited?'（已修改）':'')+'</div><div class="qtools"><button onclick="toggleSlotEdit()">'+(slotEditing?'完成編輯':'編輯本題')+'</button>'
+  +'<button onclick="resetSlotQ()">還原預設</button></div></div>'
   +(slotEditing?slotEditHtml():'')
   +'<div class="qa"><div class="q">'+qaHtml(q.qg,q.qz)+'</div><button onclick="toggleSlotAns(this)">看答案</button><div class="a">'+qaHtml(q.ag,q.az)+'</div></div>'
   +'<div class="qnav"><button onclick="slotQ(-1)"'+(curQ===0?' disabled':'')+'>← 上一題</button>'

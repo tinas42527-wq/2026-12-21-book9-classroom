@@ -202,6 +202,29 @@ details>*:last-child{margin-bottom:16px}
 .score{color:var(--accent)}
 .ordmeta .score,#qTitle{background:var(--lavsoft);border-color:var(--lav);color:var(--accent)}
 #pop .box{border-radius:22px}
+
+/* ===== 綜合活動練習版面整理（2026-12-22）===== */
+.slotwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.slotimgcol{display:flex;flex-direction:column;gap:10px}
+.slotimgcol .imgtools{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slotqcol{display:flex;flex-direction:column;gap:12px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.qcount{margin:0;white-space:nowrap;font-size:18px}
+.qtools{margin:0;display:flex;gap:8px;flex-wrap:nowrap}
+.qtools button,.qnav button,.qa button,.imgbtn{height:42px;padding:0 20px;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;margin:0;box-sizing:border-box}
+.qa{padding:20px}
+.qa button{margin-top:16px}
+.qnav{display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch;margin:0;width:100%}
+.qnav>button{flex:1 1 0;min-width:0}
+.qnav .qnum{flex:0 0 42px;width:42px;padding:0;border-radius:50%}
+#slotBtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+#slotBtns button{height:42px;padding:0 20px;font-size:16px;font-weight:700}
+@media (max-width:760px){
+ .slotwrap{grid-template-columns:1fr;gap:14px}
+ .qhead{flex-wrap:wrap}
+ .qtools button,.qnav button,.qa button,.imgbtn{height:40px;padding:0 14px;font-size:15px}
+ .qnav .qnum{flex-basis:40px;width:40px}
+}
 #pop .word{font-family:var(--serif);color:var(--ink)}
 footer{margin-top:48px;color:var(--dim);font-size:13px}
 footer a{color:var(--accent)}

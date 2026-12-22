@@ -216,8 +216,8 @@ details>*:last-child{margin-bottom:16px}
 .qtools button,.qnav button,.qa button,.imgbtn{height:42px;padding:0 20px;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;margin:0;box-sizing:border-box}
 .qa{padding:20px}
 .qa button{margin-top:16px}
-.qnav{display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch;margin:0;width:100%}
-.qnav>button{flex:1 1 0;min-width:0}
+.qnav{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin:0 0 0 auto;width:auto}
+.qnav>button{flex:0 1 auto;min-width:0}
 .qnav .qnum{flex:0 0 42px;width:42px;padding:0;border-radius:50%}
 #slotBtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 #slotBtns button{height:42px;padding:0 20px;font-size:16px;font-weight:700}
@@ -226,6 +226,7 @@ details>*:last-child{margin-bottom:16px}
  .slotimg{max-height:38vh}
  .qhead{flex-wrap:wrap}
  .qtools button,.qnav button,.qa button,.imgbtn{height:40px;padding:0 14px;font-size:15px}
+ .qnav{margin-left:0}
  .qnav .qnum{flex-basis:40px;width:40px}
 }
 #pop .word{font-family:var(--serif);color:var(--ink)}
@@ -626,14 +627,14 @@ function renderSlot(i,keepQ){curSlot=i;if(!keepQ){curQ=0;slotEditing=false;slotE
   +'<div class="slotwrap"><div class="slotimgcol">'
   +(img?'<img class="slotimg" src="'+img+'" alt="'+s[0]+'" onclick="lightbox(this.src,\''+s[0]+'\')">'
       :'<div class="empty">尚未上傳'+s[0]+'圖片<br>點下方「更換圖片」選圖，會自動存到雲端</div>')
-  +'<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadSlotImg(this)"></label><span class="small" id="slotImgMsg"></span></div>'
+  +'<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadSlotImg(this)"></label><span class="small" id="slotImgMsg"></span>'
+  +'<div class="qnav"><button onclick="slotQ(-1)"'+(curQ===0?' disabled':'')+'>← 上一題</button>'
+  +s[2].map((_,j)=>'<button class="qnum'+(j===curQ?' sel':'')+'" onclick="slotQTo('+j+')">'+(j+1)+'</button>').join("")
+  +'<button onclick="slotQ(1)"'+(curQ===s[2].length-1?' disabled':'')+'>下一題 →</button></div></div>'
   +'</div><div class="slotqcol"><div class="qhead"><div class="qcount">第 '+(curQ+1)+' / '+s[2].length+' 題'+(q.edited?'（已修改）':'')+'</div><div class="qtools"><button onclick="toggleSlotEdit()">'+(slotEditing?'完成編輯':'編輯本題')+'</button>'
   +'<button onclick="resetSlotQ()">還原預設</button></div></div>'
   +(slotEditing?slotEditHtml():'')
   +'<div class="qa"><div class="q">'+qaHtml(q.qg,q.qz)+'</div><button onclick="toggleSlotAns(this)">看答案</button><div class="a">'+qaHtml(q.ag,q.az)+'</div></div>'
-  +'<div class="qnav"><button onclick="slotQ(-1)"'+(curQ===0?' disabled':'')+'>← 上一題</button>'
-  +s[2].map((_,j)=>'<button class="qnum'+(j===curQ?' sel':'')+'" onclick="slotQTo('+j+')">'+(j+1)+'</button>').join("")
-  +'<button onclick="slotQ(1)"'+(curQ===s[2].length-1?' disabled':'')+'>下一題 →</button></div>'
   +'</div></div>';}
 function slotQ(d){slotQTo(curQ+d);}
 function slotQTo(j){const n=U.slots[curSlot][2].length;curQ=Math.max(0,Math.min(n-1,j));slotEditing=false;slotEditMsg="";renderSlot(curSlot,true);}

@@ -107,6 +107,9 @@ span.tok{cursor:pointer;border-radius:7px;padding:1px 3px}span.tok:hover,span.to
 #pop .exedit label{display:block;font-weight:800;color:var(--dark);margin:8px 0 4px;font-size:14px}
 #pop .exedit input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--c2);background:#fff;color:var(--dark)}
 #pop .exmsg{margin-top:8px}
+#pop .popnav{position:sticky;bottom:-1px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 2px 2px;background:#fff}
+#pop .popnav button{min-height:46px;padding:8px 20px;border-radius:999px;font-size:17px;font-weight:800;margin:0;flex:1;max-width:210px}
+#pop .popcount{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
 #pop .x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;margin:0;border-radius:50%;font-size:22px;line-height:1}.score{font-weight:800;color:var(--dark);font-size:18px}.ordmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.ordmeta .score,#qTitle{background:var(--c1);border:1.5px solid var(--c2);border-radius:999px;padding:5px 16px;font-weight:800;color:var(--dark);font-size:18px;margin:0;line-height:1.4;white-space:nowrap}#order .task-btns{margin-left:0}
 @media (max-width:640px){
 main{padding:10px 10px 48px}
@@ -132,6 +135,7 @@ button.tok{font-size:17px;padding:7px 14px}
 #pop .ex .g{font-size:21px}
 #pop .ex .z{font-size:17px}
 #pop .x{top:10px;right:10px;width:42px;height:42px;font-size:20px}
+#pop .popnav{gap:8px;padding-top:8px}#pop .popnav button{min-height:44px;padding:7px 10px;font-size:16px}
 }
 /* ===== Muse 版設計移植（2026-12-22）：hero 卡片/襯線標題/區塊標籤/白卡片/粉嫩色票 ===== */
 :root{--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
@@ -465,6 +469,7 @@ section{margin:30px 0 0}
 <div class="badge2" id="popbadge"></div><div class="word" id="popword"></div>
 <div id="popbody"><div class="noimg">載入中…</div></div>
 <div class="ex"><div class="exhead"><div class="lab">例句<span class="small" id="popExMark"></span></div><button id="popExEditBtn" onclick="toggleExampleEdit()">編輯例句</button><button onclick="resetExample()">還原預設</button></div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div><div class="exedit" id="popExEdit" style="display:none"></div><p class="small exmsg" id="popExMsg"></p></div>
+<div class="popnav"><button type="button" onclick="navPop(-1)" aria-label="上一個詞彙">‹ 上一個</button><span class="popcount" id="popCount"></span><button type="button" onclick="navPop(1)" aria-label="下一個詞彙">下一個 ›</button></div>
 </div></div>
 <script>
 const U={"n": 5, "title": "狗狗康復了", "video": "1F-4kJB8euZ9jeTZFtChQjZQSmLKEgIaM", "start": 228, "times": [235.3, 238.4, 242.6, 248.2, 252.1, 260.0, 263.6, 266.8, 273.1, 277.0, 282.5], "lesson": [["狗 病 痊癒，", "小狗的病痊癒了，"], ["現在 吃 喝 能，", "現在能吃能喝，"], ["(狗)跑來跑去 可以，以前 一樣。", "可以跑來跑去，跟以前一樣。"], ["狗 生病 期間，", "小狗生病的時候，"], ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], ["我 感覺 無聊。", "我感覺好無聊。"], ["狗 恢復 健康，", "小狗已經恢復健康，"], ["現在 公園 牠 陪(我)去 玩 可以。", "現在牠可以陪我去公園玩了。"], ["我們兩個 追來追去，", "我們兩個追來追去，"], ["我 照顧(牠)，(牠)照顧(我) 偶爾，", "我照顧牠，有時牠照顧我，"], ["這 生活 快樂 棒！", "這樣的生活好快樂！"]], "vocab": ["喝", "期間", "沒有辦法", "無聊", "恢復", "追來追去", "生活", "臺北", "旅遊", "爬山", "兒子", "女兒", "停電", "快樂", "開心", "耳朵", "頭", "眼睛", "喉嚨", "手腕", "手", "肚子", "公園", "散步", "飛盤", "健康", "痊癒", "跑來跑去", "陪(我)去"], "patterns": [["人／動物＋做某事＋沒有辦法", [["弟弟 去 臺北 沒有辦法。", "弟弟沒有辦法去臺北。"], ["狗 (狗)跑來跑去 沒有辦法。", "小狗沒有辦法跑來跑去。"]]], ["受陪者＋陪人者＋陪(某人)去＋做某事", [["兒子 媽媽 陪(兒子)去 旅遊。", "媽媽陪兒子去旅遊。"], ["女兒 爸爸 陪(女兒)去 爬山。", "爸爸陪女兒去爬山。"]]]], "slots": [["對話練習一", "今天晚上突然停電了，家裡黑漆漆的，媽媽沒有辦法看電視，哥哥沒有辦法讀書，妹妹沒有辦法畫畫。", [["問：今天 晚上 停電，媽媽 做 沒有辦法 什麼？", "答：她 電視 欣賞 沒有辦法。"], ["今天 晚上 停電，哥哥 做 沒有辦法 什麼？", "他 讀書 沒有辦法。"], ["今天 晚上 停電，妹妹 做 沒有辦法 什麼？", "她 畫畫 沒有辦法。"]]], ["對話練習二", "我們家裡養了三隻小狗，爸爸常常陪黑狗去散步，媽媽常常陪黃狗去游泳，妹妹常常陪白狗去玩飛盤。", [["問：狗 黑 爸爸 陪(黑狗)去 做 什麼 常常？", "答：狗 黑 爸爸 陪(黑狗)去 散步 常常。"], ["狗 黃 媽媽 陪(黃狗)去 做 什麼 常常？", "狗 黃 媽媽 陪(黃狗)去 游泳 常常。"], ["狗 白 妹妹 陪(白狗)去 做 什麼 常常？", "狗 白 妹妹 陪(白狗)去 玩飛盤 常常。"]]], ["看圖說故事", "弟弟常常去公園玩飛盤、跑步和溜滑梯，最近他生病了，沒有辦法做這些事，只能在家裡，多喝水、按時吃藥和睡覺。", [["弟弟 以前 喜歡 做 什麼？", "公園 玩飛盤、跑步、溜滑梯。"], ["現在 呢？", "生病，玩 沒有辦法，家 休息。"]]]], "task_title": "停電的時候", "cats": [["狀況", ["停電", "下雨", "生病", "太熱", "太冷"]], ["陪伴人物", ["媽媽", "爸爸", "哥哥", "姊姊", "奶奶", "朋友"]], ["活動地點", ["家裡", "公園", "學校"]], ["沒有辦法做的事", ["看電視", "讀書", "畫畫", "玩飛盤", "散步", "游泳"]], ["可以做的事", ["聊天", "玩遊戲", "說故事", "唱歌", "休息", "喝水"]], ["心情", ["無聊", "開心", "快樂", "安心", "一點點害怕"]], ["明天計畫", ["去公園玩", "去爬山", "去旅遊", "去散步", "在家休息"]], ["結尾回應", ["謝謝陪我", "明天見", "希望快點好"]], ["時間", ["今天晚上", "星期六晚上", "剛剛"]]], "script": [["我", "{8}，{0} 了。我 在 {2}，{3} 沒有辦法。", "{8}，{0}了。我在{2}，沒有辦法{3}。"], ["陪伴者", "沒關係，{1} 陪(你)。", "沒關係，{1}陪你。"], ["我", "我們 {4} 可以，好不好？", "我們可以{4}，好不好？"], ["陪伴者", "好，我們 一起 {4}。", "好，我們一起{4}。"], ["我", "我 感覺 {5}。", "我感覺{5}。"], ["陪伴者", "明天 我們 {6}，好不好？", "明天我們{6}，好不好？"], ["我", "好！我 希望 明天 快 來。", "好！我希望明天快來。"], ["陪伴者", "記得 早點 睡覺。", "記得早點睡覺。"], ["我", "{7}。", "{7}。"], ["陪伴者", "好好 休息，明天 精神 好。", "好好休息，明天精神好。"], ["我", "這 生活 快樂 棒！", "這樣的生活好快樂！"]], "extra": [["弟弟 去 臺北 沒有辦法", "弟弟沒辦法去臺北"], ["狗 跑來跑去 沒有辦法", "小狗沒辦法跑來跑去"], ["兒子 媽媽 陪(兒子)去 旅遊", "媽媽陪兒子去旅遊"], ["女兒 爸爸 陪(女兒)去 爬山", "爸爸陪女兒去爬山"], ["狗 病 痊癒", "小狗病好了"], ["現在 吃 喝 能", "現在能吃能喝"], ["我 感覺 無聊", "我覺得無聊"], ["我們兩個 追來追去", "我們追來追去"], ["媽媽 電視 欣賞 沒有辦法", "媽媽沒辦法看電視"], ["生活 快樂 棒", "生活好快樂"]], "rules": [{"t": "allow", "i": 0, "iv": ["停電"], "j": 2, "jv": ["家裡", "學校"]}, {"t": "allow", "i": 0, "iv": ["停電"], "j": 3, "jv": ["看電視", "讀書", "畫畫"]}, {"t": "allow", "i": 0, "iv": ["停電"], "j": 4, "jv": ["聊天", "說故事", "唱歌", "休息"]}, {"t": "allow", "i": 0, "iv": ["停電"], "j": 5, "jv": ["無聊", "一點點害怕", "安心"]}, {"t": "allow", "i": 0, "iv": ["停電"], "j": 7, "jv": ["謝謝陪我", "明天見"]}, {"t": "allow", "i": 0, "iv": ["下雨"], "j": 2, "jv": ["家裡", "學校"]}, {"t": "allow", "i": 0, "iv": ["下雨"], "j": 3, "jv": ["玩飛盤", "散步", "游泳"]}, {"t": "allow", "i": 0, "iv": ["下雨"], "j": 5, "jv": ["無聊", "安心", "開心"]}, {"t": "allow", "i": 0, "iv": ["下雨"], "j": 7, "jv": ["謝謝陪我", "明天見"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 2, "jv": ["家裡"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 3, "jv": ["玩飛盤", "散步", "游泳"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 4, "jv": ["休息", "喝水", "聊天", "說故事"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 5, "jv": ["無聊", "安心"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 6, "jv": ["在家休息"]}, {"t": "allow", "i": 0, "iv": ["生病"], "j": 7, "jv": ["謝謝陪我", "希望快點好"]}, {"t": "allow", "i": 0, "iv": ["太熱"], "j": 3, "jv": ["散步", "玩飛盤"]}, {"t": "allow", "i": 0, "iv": ["太熱"], "j": 4, "jv": ["休息", "喝水", "聊天", "玩遊戲"]}, {"t": "allow", "i": 0, "iv": ["太熱"], "j": 5, "jv": ["無聊", "安心", "開心"]}, {"t": "allow", "i": 0, "iv": ["太熱"], "j": 7, "jv": ["謝謝陪我", "明天見"]}, {"t": "allow", "i": 0, "iv": ["太冷"], "j": 3, "jv": ["游泳", "散步", "玩飛盤"]}, {"t": "allow", "i": 0, "iv": ["太冷"], "j": 5, "jv": ["無聊", "安心", "開心", "快樂"]}, {"t": "allow", "i": 0, "iv": ["太冷"], "j": 7, "jv": ["謝謝陪我", "明天見"]}], "patShort": ["句型一・沒有辦法做某事", "句型二・陪某人去做某事"], "examples": {"喝": ["現在 吃 喝 能，", "現在能吃能喝，"], "期間": ["狗 生病 期間，", "小狗生病的時候，"], "沒有辦法": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], "無聊": ["我 感覺 無聊。", "我感覺好無聊。"], "恢復": ["狗 恢復 健康，", "小狗已經恢復健康，"], "追來追去": ["我們兩個 追來追去，", "我們兩個追來追去，"], "生活": ["這 生活 快樂 棒！", "這樣的生活好快樂！"], "臺北": ["弟弟 去 臺北 沒有辦法。", "弟弟沒有辦法去臺北。"], "旅遊": ["兒子 媽媽 陪(兒子)去 旅遊。", "媽媽陪兒子去旅遊。"], "爬山": ["女兒 爸爸 陪(女兒)去 爬山。", "爸爸陪女兒去爬山。"], "兒子": ["兒子 媽媽 陪(兒子)去 旅遊。", "媽媽陪兒子去旅遊。"], "女兒": ["女兒 爸爸 陪(女兒)去 爬山。", "爸爸陪女兒去爬山。"], "停電": ["今天 晚上 停電。", "今天晚上停電。"], "快樂": ["這 生活 快樂 棒！", "這樣的生活好快樂！"], "開心": ["這 生活 快樂 棒！", "這樣的生活好快樂！"], "耳朵": ["我 耳朵 痛。", "我耳朵痛。"], "頭": ["我 頭 痛。", "我頭痛。"], "眼睛": ["我 眼睛 痛。", "我眼睛痛。"], "喉嚨": ["我 喉嚨 痛。", "我喉嚨痛。"], "手腕": ["我 手腕 痛。", "我手腕痛。"], "手": ["我 手 痛。", "我手痛。"], "肚子": ["我 肚子 痛。", "我肚子痛。"], "公園": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], "散步": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], "飛盤": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"], "健康": ["狗 恢復 健康，", "小狗已經恢復健康，"], "痊癒": ["狗 病 痊癒，", "小狗的病痊癒了，"], "跑來跑去": ["狗 跑來跑去 沒有辦法", "小狗沒辦法跑來跑去"], "陪(我)去": ["公園 陪(我)去 散步 玩飛盤 沒有辦法，", "沒有辦法陪我去公園散步和玩飛盤，"]}};
@@ -911,7 +916,7 @@ function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];vocabDeleted
  renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙・保存到雲端中…");
  saveVocabCloud("已還原預設詞彙");}
 renderVocab();loadVocabCloud();
-function closePop(){$("#pop").style.display="none";}
+function closePop(){popSeq++;exEditing=false;$("#pop").style.display="none";}
 function defaultExampleOf(w){if(U.examples[w])return U.examples[w];
  const s=lessonList.find(s=>s.g.split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||lessonList.find(s=>s.g.includes(w));
  return s?[s.g,s.z]:["我 "+w+"。","我"+w+"。"];}
@@ -976,7 +981,7 @@ async function resetExample(){if(!popWord)return;const w=popWord;
  exMsg="保存到雲端中…";renderExample(w);
  await syncExamples("已還原預設例句（雲端）✓");}
 loadExamplesCloud();
-let popWord="";
+let popWord="",popIdx=-1,popSeq=0;
 function popTools(w){popWord=w;return '<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadVocabImg(this)"></label><span class="small" id="popImgMsg"></span></div>';}
 async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!popWord)return;
  const w=popWord,msg=$("#popImgMsg");if(msg)msg.textContent="上傳中…";
@@ -990,12 +995,29 @@ async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!pop
   const m2=$("#popImgMsg");if(m2)m2.textContent="已存到雲端 ✓";
   renderVocab();
  }catch(e){const m2=$("#popImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
-async function showVocab(w,src){$("#popbadge").textContent="第9冊第"+U.n+"單元";
- $("#popword").textContent=w;popWord=w;exEditing=false;exMsg="";renderExample(w);
- $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>')+popTools(w);
- $("#pop").style.display="grid";
+async function showVocab(w,src){const seq=++popSeq;
+ $("#popbadge").textContent="第9冊第"+U.n+"單元";
+ $("#popword").textContent=w;popWord=w;popIdx=vocabList.indexOf(w);exEditing=false;exMsg="";renderExample(w);
+ const pc=$("#popCount");if(pc)pc.textContent=popIdx>=0?("第 "+(popIdx+1)+" / "+vocabList.length+" 個"):"";
+ $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+vEsc(w)+'">':'<div class="noimg">載入中…</div>')+popTools(w);
+ $("#pop").style.display="grid";const bx=$("#pop .box");if(bx)bx.scrollTop=0;
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
-  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
+  if(seq!==popSeq||popWord!==w)return;
+  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+vEsc(w)+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
+function navPop(d){if(!vocabList.length)return;
+ if(exEditing){const gi=$("#popExGIn");if(gi&&gi.value.trim())saveExample(true);else exEditing=false;}
+ const cur=vocabList.indexOf(popWord);
+ const i=cur<0?(d>0?0:vocabList.length-1):(cur+d+vocabList.length)%vocabList.length;
+ const card=$$("#vocabGrid .card")[i];
+ showVocab(vocabList[i],card?card.dataset.src:undefined);}
+document.addEventListener("keydown",e=>{if($("#pop").style.display!=="grid")return;
+ const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+ if(e.key==="ArrowLeft")navPop(-1);else if(e.key==="ArrowRight")navPop(1);});
+(function(){let tx=null,ty=null;const pop=$("#pop");if(!pop)return;
+ pop.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+ pop.addEventListener("touchend",e=>{if(tx===null||exEditing)return;const t=e.changedTouches[0];
+  const dx=t.clientX-tx,dy=t.clientY-ty;tx=ty=null;
+  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)navPop(dx<0?1:-1);},{passive:true});})();
 
 /* 句型可編輯：名稱/公式/範例可改、範例新增/刪除，雲端保存（教室分流同課文） */
 const PAT_CLOUD="/book9unit"+U.n+"Patterns"+ROOM_SUFFIX+".json";

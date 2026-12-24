@@ -107,6 +107,9 @@ span.tok{cursor:pointer;border-radius:7px;padding:1px 3px}span.tok:hover,span.to
 #pop .exedit label{display:block;font-weight:800;color:var(--dark);margin:8px 0 4px;font-size:14px}
 #pop .exedit input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--c2);background:#fff;color:var(--dark)}
 #pop .exmsg{margin-top:8px}
+#pop .popnav{position:sticky;bottom:-1px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 2px 2px;background:#fff}
+#pop .popnav button{min-height:46px;padding:8px 20px;border-radius:999px;font-size:17px;font-weight:800;margin:0;flex:1;max-width:210px}
+#pop .popcount{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
 #pop .x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;margin:0;border-radius:50%;font-size:22px;line-height:1}.score{font-weight:800;color:var(--dark);font-size:18px}.ordmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.ordmeta .score,#qTitle{background:var(--c1);border:1.5px solid var(--c2);border-radius:999px;padding:5px 16px;font-weight:800;color:var(--dark);font-size:18px;margin:0;line-height:1.4;white-space:nowrap}#order .task-btns{margin-left:0}
 @media (max-width:640px){
 main{padding:10px 10px 48px}
@@ -132,6 +135,7 @@ button.tok{font-size:17px;padding:7px 14px}
 #pop .ex .g{font-size:21px}
 #pop .ex .z{font-size:17px}
 #pop .x{top:10px;right:10px;width:42px;height:42px;font-size:20px}
+#pop .popnav{gap:8px;padding-top:8px}#pop .popnav button{min-height:44px;padding:7px 10px;font-size:16px}
 }
 /* ===== Muse 版設計移植（2026-12-22）：hero 卡片/襯線標題/區塊標籤/白卡片/粉嫩色票 ===== */
 :root{--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
@@ -465,6 +469,7 @@ section{margin:30px 0 0}
 <div class="badge2" id="popbadge"></div><div class="word" id="popword"></div>
 <div id="popbody"><div class="noimg">載入中…</div></div>
 <div class="ex"><div class="exhead"><div class="lab">例句<span class="small" id="popExMark"></span></div><button id="popExEditBtn" onclick="toggleExampleEdit()">編輯例句</button><button onclick="resetExample()">還原預設</button></div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div><div class="exedit" id="popExEdit" style="display:none"></div><p class="small exmsg" id="popExMsg"></p></div>
+<div class="popnav"><button type="button" onclick="navPop(-1)" aria-label="上一個詞彙">‹ 上一個</button><span class="popcount" id="popCount"></span><button type="button" onclick="navPop(1)" aria-label="下一個詞彙">下一個 ›</button></div>
 </div></div>
 <script>
 const U={"n": 3, "title": "醫生的叮嚀", "video": "1Kw8dtF4p3wby7UI8VwRa3HJ-s0JOTSPj", "start": 173, "times": [183.5, 188.5, 194.1, 196.4, 198.7, 203.3, 207.1, 211.9, 217.0, 220.2], "lesson": [["狗 最近 拉肚子 常常，", "小狗最近常拉肚子，"], ["醫生 檢查 完，我們 藥 拿，", "醫生檢查完，我們拿了藥，"], ["回家 之前，", "回家之前，"], ["醫生 叮嚀(我們)：", "醫生叮嚀我們："], ["「狗 食物 注意 要(確定的表情)。」", "「一定要注意小狗的食物。」"], ["我 記得 以前 拉肚子，", "我記得以前拉肚子，"], ["媽媽 叮嚀(我) 吃 清淡 要，", "媽媽叮嚀我要吃清淡的食物，"], ["再 服藥 按時。", "還要按時吃藥。"], ["我 生病，媽媽 照顧(我)，", "我生病，媽媽照顧我，"], ["感覺 幸福。", "感覺好幸福。"]], "vocab": ["拉肚子", "叮嚀", "要(確定的表情)", "記得", "清淡", "照顧(我)", "爺爺", "戴口罩", "剪頭髮", "喝水", "帶(物品)"], "patterns": [["另一人＋某人＋叮嚀(另一人)＋做某事＋要(確定的表情)", [["妹妹 媽媽 叮嚀(妹妹) 剪頭髮 要(確定的表情)。", "媽媽叮嚀妹妹一定要剪頭髮。"], ["爸爸 媽媽 叮嚀(爸爸) 戴口罩 要(確定的表情)。", "媽媽叮嚀爸爸一定要戴口罩。"]]], ["被照顧者＋照顧者＋照顧(被照顧者)", [["媽媽 爸爸 照顧(媽媽)。", "爸爸照顧媽媽。"], ["爸爸 媽媽 照顧(爸爸)。", "媽媽照顧爸爸。"]]]], "slots": [["對話練習一", "弟弟和妹妹明天要去動物園，媽媽叮嚀妹妹一定要多喝水，告訴弟弟要記得帶雨傘，奶奶叮嚀他們要記得拍照。", [["問：媽媽 叮嚀 妹妹 做 要 什麼？", "答：妹妹 她 叮嚀(妹妹) 喝水 多 要(確定的表情)。"], ["媽媽 叮嚀 弟弟 帶 要 什麼？", "弟弟 她 叮嚀(弟弟) 雨傘 帶 要。"], ["奶奶 叮嚀 他們 做 要 什麼？", "他們 奶奶 叮嚀(他們) 拍照 記得 要。"]]], ["對話練習二", "爺爺生病了，全家輪流照顧他。早上媽媽照顧爺爺，下午哥哥照顧，晚上爸爸照顧。", [["問：早上 爺爺 照顧(爺爺) 誰？", "答：早上 他 媽媽 照顧(他)。"], ["下午 爺爺 照顧(爺爺) 誰？", "下午 他 哥哥 照顧(他)。"], ["晚上 爺爺 照顧(爺爺) 誰？", "晚上 他 爸爸 照顧(他)。"]]], ["看圖說故事", "我最近發燒和拉肚子，爸爸帶我去看醫生。醫生幫我量體溫和做檢查，叮嚀我一定要注意飲食和按時吃藥。爸爸照顧我，我的病很快就好起來。", [["我 怎麼了？", "我 發燒 拉肚子。"], ["醫生 叮嚀 什麼？", "飲食 注意 要，服藥 按時 要。"]]]], "task_title": "去看病", "cats": [["誰生病", ["我", "弟弟", "妹妹", "爺爺", "奶奶", "小狗"]], ["症狀", ["拉肚子", "發燒", "咳嗽", "頭痛", "肚子痛"]], ["生病時間", ["昨天開始", "今天早上開始", "最近常常", "三天了"]], ["陪伴的人物", ["爸爸", "媽媽", "哥哥", "姊姊", "奶奶"]], ["醫生的叮嚀", ["注意食物", "吃清淡", "多喝水", "戴口罩", "多休息"]], ["藥怎麼吃", ["按時服藥", "飯後吃藥", "飯前吃藥", "睡覺前吃藥"]], ["休息多久", ["一天", "兩天", "三天", "一個星期"]], ["照顧的人", ["媽媽", "爸爸", "哥哥", "姊姊", "奶奶"]], ["感覺", ["幸福", "好一點", "安心", "放心多了"]]], "script": [["我", "{0} {2}，{1}。", "{0}{2}，{1}。"], ["醫生", "好，我 幫(你) 檢查。", "好，我幫你檢查。"], ["我", "{3} 帶 {0} 去 看醫生，我們 擔心 一點點。", "{3}帶{0}去看醫生，我們有點擔心。"], ["醫生", "你 {4} 要(確定的表情)。", "你一定要{4}。"], ["我", "好，我 記得。藥 怎麼 吃？", "好，我記得了。藥怎麼吃？"], ["醫生", "藥 {5}。休息 {6} 要。", "藥要{5}。要休息{6}。"], ["我", "回家，{7} 照顧({0})。", "回家後，{7}照顧{0}。"], ["醫生", "{7} 照顧({0})，{0} 病 痊癒 快 可以。", "{7}照顧{0}，{0}的病可以好得快。"], ["我", "我 感覺 {8}。希望 {0} 病 痊癒 快。", "我感覺{8}。希望{0}的病趕快好。"], ["醫生", "好，下次 見。{0} 健康 希望。", "好，下次見。希望{0}健康。"]], "extra": [["妹妹 媽媽 叮嚀(妹妹) 剪頭髮 要", "媽媽叮嚀妹妹剪頭髮"], ["爸爸 媽媽 叮嚀(爸爸) 戴口罩 要", "媽媽叮嚀爸爸戴口罩"], ["媽媽 爸爸 照顧(媽媽)", "爸爸照顧媽媽"], ["狗 拉肚子 常常", "小狗常拉肚子"], ["醫生 檢查 完 藥 拿", "檢查完拿藥"], ["媽媽 叮嚀(我) 吃 清淡", "媽媽叮嚀我吃清淡"], ["我 生病 媽媽 照顧(我)", "我生病媽媽照顧我"], ["早上 爺爺 媽媽 照顧(他)", "早上媽媽照顧爺爺"], ["喝水 多 要", "一定要多喝水"], ["雨傘 帶 記得 要", "要記得帶雨傘"]], "rules": [{"t": "allow", "i": 1, "iv": ["拉肚子", "肚子痛"], "j": 4, "jv": ["注意食物", "吃清淡", "多喝水", "多休息"]}, {"t": "allow", "i": 1, "iv": ["發燒"], "j": 4, "jv": ["多喝水", "多休息", "戴口罩"]}, {"t": "allow", "i": 1, "iv": ["咳嗽"], "j": 4, "jv": ["戴口罩", "多喝水", "多休息"]}, {"t": "allow", "i": 1, "iv": ["頭痛"], "j": 4, "jv": ["多休息", "多喝水"]}, {"t": "allow", "i": 0, "iv": ["小狗"], "j": 4, "jv": ["注意食物", "吃清淡", "多喝水", "多休息"]}, {"t": "neq", "c": [0, 3]}, {"t": "neq", "c": [0, 7]}], "patShort": ["句型一・叮嚀一定要", "句型二・照顧"], "examples": {"拉肚子": ["狗 最近 拉肚子 常常，", "小狗最近常拉肚子，"], "叮嚀": ["醫生 叮嚀(我們)：", "醫生叮嚀我們："], "要(確定的表情)": ["「狗 食物 注意 要(確定的表情)。」", "「一定要注意小狗的食物。」"], "記得": ["我 記得 以前 拉肚子，", "我記得以前拉肚子，"], "清淡": ["媽媽 叮嚀(我) 吃 清淡 要，", "媽媽叮嚀我要吃清淡的食物，"], "照顧(我)": ["我 生病，媽媽 照顧(我)，", "我生病，媽媽照顧我，"], "爺爺": ["早上 爺爺 媽媽 照顧(他)", "早上媽媽照顧爺爺"], "戴口罩": ["爸爸 媽媽 叮嚀(爸爸) 戴口罩 要(確定的表情)。", "媽媽叮嚀爸爸一定要戴口罩。"], "剪頭髮": ["妹妹 媽媽 叮嚀(妹妹) 剪頭髮 要(確定的表情)。", "媽媽叮嚀妹妹一定要剪頭髮。"], "喝水": ["喝水 多 要", "一定要多喝水"], "帶(物品)": ["雨傘 帶 記得 要", "要記得帶雨傘"]}};
@@ -911,7 +916,7 @@ function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];vocabDeleted
  renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙・保存到雲端中…");
  saveVocabCloud("已還原預設詞彙");}
 renderVocab();loadVocabCloud();
-function closePop(){$("#pop").style.display="none";}
+function closePop(){popSeq++;exEditing=false;$("#pop").style.display="none";}
 function defaultExampleOf(w){if(U.examples[w])return U.examples[w];
  const s=lessonList.find(s=>s.g.split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||lessonList.find(s=>s.g.includes(w));
  return s?[s.g,s.z]:["我 "+w+"。","我"+w+"。"];}
@@ -976,7 +981,7 @@ async function resetExample(){if(!popWord)return;const w=popWord;
  exMsg="保存到雲端中…";renderExample(w);
  await syncExamples("已還原預設例句（雲端）✓");}
 loadExamplesCloud();
-let popWord="";
+let popWord="",popIdx=-1,popSeq=0;
 function popTools(w){popWord=w;return '<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadVocabImg(this)"></label><span class="small" id="popImgMsg"></span></div>';}
 async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!popWord)return;
  const w=popWord,msg=$("#popImgMsg");if(msg)msg.textContent="上傳中…";
@@ -990,12 +995,29 @@ async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!pop
   const m2=$("#popImgMsg");if(m2)m2.textContent="已存到雲端 ✓";
   renderVocab();
  }catch(e){const m2=$("#popImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
-async function showVocab(w,src){$("#popbadge").textContent="第9冊第"+U.n+"單元";
- $("#popword").textContent=w;popWord=w;exEditing=false;exMsg="";renderExample(w);
- $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>')+popTools(w);
- $("#pop").style.display="grid";
+async function showVocab(w,src){const seq=++popSeq;
+ $("#popbadge").textContent="第9冊第"+U.n+"單元";
+ $("#popword").textContent=w;popWord=w;popIdx=vocabList.indexOf(w);exEditing=false;exMsg="";renderExample(w);
+ const pc=$("#popCount");if(pc)pc.textContent=popIdx>=0?("第 "+(popIdx+1)+" / "+vocabList.length+" 個"):"";
+ $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+vEsc(w)+'">':'<div class="noimg">載入中…</div>')+popTools(w);
+ $("#pop").style.display="grid";const bx=$("#pop .box");if(bx)bx.scrollTop=0;
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
-  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
+  if(seq!==popSeq||popWord!==w)return;
+  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+vEsc(w)+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
+function navPop(d){if(!vocabList.length)return;
+ if(exEditing){const gi=$("#popExGIn");if(gi&&gi.value.trim())saveExample(true);else exEditing=false;}
+ const cur=vocabList.indexOf(popWord);
+ const i=cur<0?(d>0?0:vocabList.length-1):(cur+d+vocabList.length)%vocabList.length;
+ const card=$$("#vocabGrid .card")[i];
+ showVocab(vocabList[i],card?card.dataset.src:undefined);}
+document.addEventListener("keydown",e=>{if($("#pop").style.display!=="grid")return;
+ const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+ if(e.key==="ArrowLeft")navPop(-1);else if(e.key==="ArrowRight")navPop(1);});
+(function(){let tx=null,ty=null;const pop=$("#pop");if(!pop)return;
+ pop.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+ pop.addEventListener("touchend",e=>{if(tx===null||exEditing)return;const t=e.changedTouches[0];
+  const dx=t.clientX-tx,dy=t.clientY-ty;tx=ty=null;
+  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)navPop(dx<0?1:-1);},{passive:true});})();
 
 /* 句型可編輯：名稱/公式/範例可改、範例新增/刪除，雲端保存（教室分流同課文） */
 const PAT_CLOUD="/book9unit"+U.n+"Patterns"+ROOM_SUFFIX+".json";

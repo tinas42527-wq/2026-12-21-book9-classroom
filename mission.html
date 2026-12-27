@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-<title>第9冊綜合任務卡｜陪狗狗走完生病到康復</title><style>:root{--title:28px;--c1:#efe9fb;--c2:#d3c2f0;--ac:#7c5cbf;--dark:#333876;--muted:#6b7a90;--sub:#4b586b;--cf1:#d3c2f0;--cf2:#7c5cbf;--cf3:#333876;--cf4:#efe9fb;--cf5:#5f439e;--accent:#7c5cbf;--ink:#333876;--dim:#55657c;--line:#c4b6e2;--surface:#f7f4fd;--lav:#d3c2f0;--lavsoft:#efe9fb;--accentmid:#d3c2f0;--accentsoft:#efe9fb;--mint:#7c5cbf;--mintsoft:#efe9fb;--butter:#d3c2f0;--buttersoft:#efe9fb;--shadow:0 6px 24px rgba(85,101,124,.14);--bodybg:linear-gradient(160deg,#efe9fb,#ffffff 48%,#e7ddf7)}
+<title>第9冊綜合任務卡｜陪狗狗走完生病到康復</title><script>try{var b=JSON.parse(localStorage.getItem("book9MissionBg")||"{}");document.documentElement.dataset.unitbgpalette=["unit","rainbow","mint","dream","sunset","ocean"].indexOf(b.palette)>=0?b.palette:"unit";document.documentElement.dataset.unitbgdir=["auto","diag","diag2","horiz","vert"].indexOf(b.dir)>=0?b.dir:"diag"}catch(e){document.documentElement.dataset.unitbgpalette="unit";document.documentElement.dataset.unitbgdir="diag"}</script><style>:root{--title:28px;--c1:#efe9fb;--c2:#d3c2f0;--ac:#7c5cbf;--dark:#333876;--muted:#6b7a90;--sub:#4b586b;--cf1:#d3c2f0;--cf2:#7c5cbf;--cf3:#333876;--cf4:#efe9fb;--cf5:#5f439e;--accent:#7c5cbf;--ink:#333876;--dim:#55657c;--line:#c4b6e2;--surface:#f7f4fd;--lav:#d3c2f0;--lavsoft:#efe9fb;--accentmid:#d3c2f0;--accentsoft:#efe9fb;--mint:#7c5cbf;--mintsoft:#efe9fb;--butter:#d3c2f0;--buttersoft:#efe9fb;--shadow:0 6px 24px rgba(85,101,124,.14);--bodybg:linear-gradient(160deg,#efe9fb,#ffffff 48%,#e7ddf7)}
 *{box-sizing:border-box}.room-badge{display:inline-block;max-width:min(78vw,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:8px;padding:3px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;vertical-align:middle}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,var(--c1),#fff 55%,var(--c2));color:#333;min-height:100vh}
 header{padding:18px 16px 10px;text-align:center}.hero{max-width:980px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10);border:3px solid #fff}.hero img{display:block;width:100%;height:auto}h1{margin:6px 0;color:var(--dark);font-size:clamp(24px,5vw,38px)}
 .badge{display:inline-block;background:#fff;border:2px solid var(--ac);color:var(--dark);border-radius:999px;padding:2px 14px;font-weight:700}
@@ -672,6 +672,223 @@ body.proj-big #pop .box .ex .z{font-size:16px}
 #pop .box .popnav button{min-height:34px;font-size:14px}
 }
 
+button.edit-switch{display:inline-flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important}
+button.edit-switch .es-track{flex:0 0 auto!important;width:36px!important;height:20px!important;border-radius:999px!important;background:linear-gradient(135deg,#ddd6ef,#cfc6e8)!important;position:relative!important;transition:background .18s!important;box-shadow:inset 0 1px 3px rgba(51,56,118,.22)!important}
+button.edit-switch .es-knob{position:absolute!important;top:2px!important;left:2px!important;width:16px!important;height:16px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 4px rgba(51,56,118,.35)!important;transition:transform .18s!important}
+button.edit-switch[aria-checked="true"] .es-track{background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#7c5cbf) 72%,#333876),var(--accent,#7c5cbf))!important}
+button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(16px)!important}
+button.edit-switch .es-state{font-weight:800!important;color:var(--navy,#333876)!important}
+button.edit-switch[aria-checked="false"] .es-state{color:#8a90a8!important}
+@media(max-width:640px){
+button.edit-switch{gap:5px!important}
+button.edit-switch .es-track{width:32px!important;height:18px!important}
+button.edit-switch .es-knob{width:14px!important;height:14px!important}
+button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(14px)!important}
+#act .patbtns button.edit-switch,#act .qtools button.edit-switch,#pop .exhead button.edit-switch{gap:4px!important;padding:0 6px!important}
+#act .patbtns button.edit-switch .es-track,#act .qtools button.edit-switch .es-track,#pop .exhead button.edit-switch .es-track{width:28px!important;height:16px!important}
+#act .patbtns button.edit-switch .es-knob,#act .qtools button.edit-switch .es-knob,#pop .exhead button.edit-switch .es-knob{width:12px!important;height:12px!important}
+#act .patbtns button.edit-switch[aria-checked="true"] .es-knob,#act .qtools button.edit-switch[aria-checked="true"] .es-knob,#pop .exhead button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(12px)!important}
+}
+@media(max-width:380px){
+button.edit-switch .es-track{width:28px!important;height:16px!important}
+button.edit-switch .es-knob{width:12px!important;height:12px!important}
+button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(12px)!important}
+}
+
+html body button:not(.tok):not(.station-btn):not(.qs-card-btn):not(.culture-explain-toggle),
+html body nav a,html body .imgbtn,html body .hero-meta span,html body .ordmeta .score,html body #qTitle,
+html body .portal-back,html body select,
+html body>a[href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html"],
+html body #video .vid-btns .vid-btn,html body #video a.drive-in-ph .vid-btn,
+html body #lesson .lesson-btns button,html body #vocab .vocab-btns button,
+html body.proj-big #video .vid-btns .vid-btn,html body.proj-big #video a.drive-in-ph .vid-btn,
+html body.proj-big #lesson .lesson-btns button,html body.proj-big #vocab .vocab-btns button,
+html body.mission nav.pill a,html body.mission nav.pill button.proj-btn,
+html body.mission.proj-big nav.pill a,html body.mission.proj-big nav.pill button.proj-btn{
+height:34px!important;min-height:34px!important;padding:0 14px!important;box-sizing:border-box!important;
+border-width:1px!important;border-radius:999px!important;font-size:14px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important}
+html body nav a.tab-on,html body nav button.proj-btn.on,html body button.primary,html body button.sel,
+html body .chips button.sel,html body .opt.sel,html body .card-chip.current,
+html body #slotPop .popsecs button.sel,html body .actpop-start,html body .slotpop-ansbtn,
+html body #video .vid-btns .vid-btn.is-on,html body #lesson .lesson-btns button.is-on,
+html body #lesson .lesson-btns button.is-done,html body button.edit-switch .es-state,
+html body #lesson .u1-sw-state{font-weight:700!important}
+html body button.x,html body button.icon-btn{width:34px!important;min-width:34px!important;padding:0!important;font-size:18px!important}
+html body button.x{border-radius:50%!important}
+html body button.icon-btn{border-radius:10px!important}
+html body #act .patbtns button{padding:0 3px!important}
+html body .qnav .qnum{flex:0 0 34px!important;width:34px!important;padding:0!important;border-radius:50%!important}
+@media(max-width:640px){
+html body button:not(.tok):not(.station-btn):not(.qs-card-btn):not(.culture-explain-toggle),
+html body nav a,html body .imgbtn,html body .hero-meta span,html body .ordmeta .score,html body #qTitle,
+html body .portal-back,html body select,
+html body>a[href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html"],
+html body #video .vid-btns .vid-btn,html body #video a.drive-in-ph .vid-btn,
+html body #lesson .lesson-btns button,html body #vocab .vocab-btns button,
+html body.proj-big #video .vid-btns .vid-btn,html body.proj-big #video a.drive-in-ph .vid-btn,
+html body.proj-big #lesson .lesson-btns button,html body.proj-big #vocab .vocab-btns button,
+html body.mission nav.pill a,html body.mission nav.pill button.proj-btn,
+html body.mission.proj-big nav.pill a,html body.mission.proj-big nav.pill button.proj-btn{
+height:32px!important;min-height:32px!important;padding:0 11px!important;font-size:13.5px!important}
+html body button.x,html body button.icon-btn{width:32px!important;min-width:32px!important;padding:0!important;font-size:17px!important}
+html body #act .patbtns button{padding:0 3px!important}
+html body .qnav .qnum{flex-basis:32px!important;width:32px!important;padding:0!important}
+}
+@media(max-width:380px){
+html body button:not(.tok):not(.station-btn):not(.qs-card-btn):not(.culture-explain-toggle),
+html body nav a,html body .imgbtn,html body .hero-meta span,html body .ordmeta .score,html body #qTitle,
+html body .portal-back,html body select,
+html body>a[href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html"],
+html body #video .vid-btns .vid-btn,html body #video a.drive-in-ph .vid-btn,
+html body #lesson .lesson-btns button,html body #vocab .vocab-btns button,
+html body.proj-big #video .vid-btns .vid-btn,html body.proj-big #video a.drive-in-ph .vid-btn,
+html body.proj-big #lesson .lesson-btns button,html body.proj-big #vocab .vocab-btns button,
+html body.mission nav.pill a,html body.mission nav.pill button.proj-btn,
+html body.mission.proj-big nav.pill a,html body.mission.proj-big nav.pill button.proj-btn{
+padding:0 9px!important;font-size:12.5px!important}
+html body button.x,html body button.icon-btn{padding:0!important;font-size:16px!important}
+html body #act .patbtns button{padding:0 3px!important}
+html body .qnav .qnum{padding:0!important}
+}
+
+html body #sentPop .g,html body #sentPop .g .tok,
+html body #vidPop .g,html body #vidPop .g .tok,
+html body #dlgPop .g,
+html body #pop .box .ex .g,
+html body #slotPop .actpop-ex .g,
+html body #slotPop .qa .q .g,html body #slotPop .qa .a .g{
+font-size:clamp(30px,5.2vw,44px)!important}
+html body.proj-big #sentPop .g,html body.proj-big #sentPop .g .tok,
+html body.proj-big #vidPop .g,html body.proj-big #vidPop .g .tok,
+html body.proj-big #dlgPop .g,
+html body.proj-big #pop .box .ex .g,
+html body.proj-big #slotPop .actpop-ex .g,
+html body.proj-big #slotPop .qa .q .g,html body.proj-big #slotPop .qa .a .g{
+font-size:clamp(38px,6vw,56px)!important}
+html body #sentPop .z,html body #vidPop .z,html body #dlgPop .z,
+html body #pop .box .ex .z,
+html body #slotPop .actpop-ex .z,
+html body #slotPop .qa .q .z,html body #slotPop .qa .a .z{
+font-size:17px!important}
+html body.proj-big #sentPop .z,html body.proj-big #vidPop .z,
+html body.proj-big #dlgPop .z,
+html body.proj-big #pop .box .ex .z,
+html body.proj-big #slotPop .actpop-ex .z,
+html body.proj-big #slotPop .qa .q .z,html body.proj-big #slotPop .qa .a .z{
+font-size:19px!important}
+@media(max-width:640px){
+html body #sentPop .g,html body #sentPop .g .tok,
+html body #vidPop .g,html body #vidPop .g .tok,
+html body #dlgPop .g,
+html body #pop .box .ex .g,
+html body #slotPop .actpop-ex .g,
+html body #slotPop .qa .q .g,html body #slotPop .qa .a .g,
+html body.proj-big #sentPop .g,html body.proj-big #sentPop .g .tok,
+html body.proj-big #vidPop .g,html body.proj-big #vidPop .g .tok,
+html body.proj-big #dlgPop .g,
+html body.proj-big #pop .box .ex .g,
+html body.proj-big #slotPop .actpop-ex .g,
+html body.proj-big #slotPop .qa .q .g,html body.proj-big #slotPop .qa .a .g{
+font-size:30px!important}
+html body #sentPop .z,html body #vidPop .z,html body #dlgPop .z,
+html body #pop .box .ex .z,
+html body #slotPop .actpop-ex .z,
+html body #slotPop .qa .q .z,html body #slotPop .qa .a .z,
+html body.proj-big #sentPop .z,html body.proj-big #vidPop .z,
+html body.proj-big #dlgPop .z,
+html body.proj-big #pop .box .ex .z,
+html body.proj-big #slotPop .actpop-ex .z,
+html body.proj-big #slotPop .qa .q .z,html body.proj-big #slotPop .qa .a .z{
+font-size:16px!important}
+}
+
+html body.mission #script .script-line .g,html body.mission #script .script-line input[aria-label="手語句子"]{
+font-size:clamp(23px,5.2vw,31px)!important;font-weight:800!important;line-height:1.45!important}
+html body.mission #script .script-line .t,html body.mission #script .script-line input[aria-label="中文翻譯"]{
+font-size:16px!important;font-weight:600!important;line-height:1.5!important;margin-top:3px!important}
+html body.mission .task-card .gloss .g{font-size:clamp(23px,5.2vw,31px)!important;font-weight:800!important;line-height:1.45!important}
+html body.mission .task-card .gloss .t{font-size:16px!important;font-weight:600!important;line-height:1.5!important;margin-top:3px!important}
+html body.mission #script .role-tag{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+height:34px!important;min-height:34px!important;min-width:56px!important;padding:0 14px!important;box-sizing:border-box!important;
+border-radius:999px!important;font-size:14px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important}
+html body.mission #catGrid{display:block!important;background:linear-gradient(150deg,#ffffff,color-mix(in srgb,var(--accent,#7c5cbf) 6%,#fff))!important;
+border:1px solid var(--ub)!important;border-radius:18px!important;padding:4px 14px!important;margin:14px 0!important;box-shadow:0 4px 14px rgba(93,100,117,.07)!important}
+html body.mission #catGrid .cat-box{position:relative!important;background:transparent!important;border:0!important;border-radius:0!important;
+box-shadow:none!important;margin:0!important;padding:8px 0 8px 150px!important;min-height:34px!important;box-sizing:border-box!important}
+html body.mission #catGrid .cat-box+.cat-box{border-top:1px solid color-mix(in srgb,var(--accent,#7c5cbf) 16%,#fff)!important}
+html body.mission #catGrid .cat-box h3{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;
+width:138px!important;margin:0!important;padding-right:8px!important;box-sizing:border-box!important;
+font-size:14px!important;font-weight:700!important;line-height:1.35!important;color:var(--navy)!important;display:block!important}
+html body.mission #catGrid .cat-box h3 .from{display:inline-block!important;margin-left:4px!important;font-size:11px!important;padding:1px 7px!important}
+html body.mission #catGrid .opt-row{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}
+html body.mission #catGrid .opt-row button.opt{margin:0!important}
+html body.mission #catGrid .opt-row button.opt.sel::before{content:"✓ "!important}
+html body.mission .toggle-row{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}
+html body.mission button.u1-switch{display:inline-flex!important;align-items:center!important;gap:6px!important}
+html body.mission .u1-sw-track{flex:0 0 auto!important;width:36px!important;height:20px!important;border-radius:999px!important;
+background:linear-gradient(135deg,#ddd6ef,#cfc6e8)!important;position:relative!important;transition:background .18s!important;
+box-shadow:inset 0 1px 3px rgba(51,56,118,.22)!important}
+html body.mission .u1-sw-knob{position:absolute!important;top:2px!important;left:2px!important;width:16px!important;height:16px!important;
+border-radius:50%!important;background:#fff!important;box-shadow:0 1px 4px rgba(51,56,118,.35)!important;transition:transform .18s!important}
+html body.mission button.u1-switch[aria-checked="true"] .u1-sw-track{
+background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#7c5cbf) 72%,#333876),var(--accent,#7c5cbf))!important}
+html body.mission button.u1-switch[aria-checked="true"] .u1-sw-knob{transform:translateX(16px)!important}
+html body.mission .u1-sw-state{font-weight:700!important;color:var(--navy)!important}
+html body.mission button.u1-switch[aria-checked="false"] .u1-sw-state{color:#8a90a8!important}
+@media(max-width:640px){
+html body.mission #script .role-tag{height:32px!important;min-height:32px!important;min-width:52px!important;padding:0 11px!important;font-size:13.5px!important}
+html body.mission #catGrid{padding:2px 10px!important;border-radius:16px!important}
+html body.mission #catGrid .cat-box{padding:7px 0 7px 112px!important;min-height:32px!important}
+html body.mission #catGrid .cat-box h3{width:104px!important;padding-right:6px!important;font-size:13.5px!important}
+html body.mission #catGrid .opt-row{gap:5px!important}
+html body.mission button.u1-switch{gap:5px!important}
+html body.mission .u1-sw-track{width:32px!important;height:18px!important}
+html body.mission .u1-sw-knob{width:14px!important;height:14px!important}
+html body.mission button.u1-switch[aria-checked="true"] .u1-sw-knob{transform:translateX(14px)!important}
+}
+@media(max-width:380px){
+html body.mission #script .role-tag{padding:0 9px!important;font-size:12.5px!important}
+html body.mission #catGrid .cat-box{padding-left:104px!important}
+html body.mission #catGrid .cat-box h3{width:96px!important;font-size:12.5px!important}
+html body.mission button.u1-switch{gap:4px!important}
+html body.mission .u1-sw-track{width:28px!important;height:16px!important}
+html body.mission .u1-sw-knob{width:12px!important;height:12px!important}
+html body.mission button.u1-switch[aria-checked="true"] .u1-sw-knob{transform:translateX(12px)!important}
+}
+
+html body{background:transparent!important}
+html{background:#ffffff}
+html body::before{content:"";position:fixed;inset:-14%;z-index:-1;pointer-events:none;
+background:radial-gradient(ellipse 55% 42% at 12% 16%,var(--ubglow1),transparent 72%),radial-gradient(ellipse 55% 46% at 52% 28%,var(--ubglow2),transparent 74%),radial-gradient(ellipse 55% 44% at 88% 84%,var(--ubglow3),transparent 74%),linear-gradient(var(--ubdir,135deg),var(--ubg1) 0%,var(--ubg4) 22%,var(--ubg2) 45%,var(--ubg3) 68%,var(--ubg5) 86%,var(--ubg4) 100%)}
+html[data-unitbgdir="auto"] body::before{animation:unitBgFlow 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes unitBgFlow{0%{transform:translate3d(-2.5%,-1.5%,0)}50%{transform:translate3d(0,0,0)}100%{transform:translate3d(2.5%,1.5%,0)}}
+body{--ubg1:color-mix(in srgb,var(--accent,#7c5cbf) 11%,#fff);--ubg2:#ffffff;--ubg3:color-mix(in srgb,var(--accent,#7c5cbf) 17%,#fff);--ubg4:color-mix(in srgb,var(--accent,#7c5cbf) 8%,#fff);--ubg5:color-mix(in srgb,var(--accent,#7c5cbf) 13%,#fff);--ubglow1:color-mix(in srgb,var(--accent,#7c5cbf) 20%,transparent);--ubglow2:rgba(255,252,230,.5);--ubglow3:color-mix(in srgb,var(--accent,#7c5cbf) 16%,transparent)}
+html[data-unitbgpalette="rainbow"] body{--ubg1:#dff7e8;--ubg2:#e3f0fc;--ubg3:#fde8f1;--ubg4:#fdf3d7;--ubg5:#e9e2fb;--ubglow1:rgba(176,249,194,.55);--ubglow2:rgba(170,225,248,.55);--ubglow3:rgba(251,214,228,.55)}
+html[data-unitbgpalette="mint"] body{--ubg1:#dcf7e8;--ubg2:#fdf6da;--ubg3:#d9f2e4;--ubg4:#d3ecfb;--ubg5:#e6f7ee;--ubglow1:rgba(168,240,198,.6);--ubglow2:rgba(253,240,201,.55);--ubglow3:rgba(170,225,248,.5)}
+html[data-unitbgpalette="dream"] body{--ubg1:#e2ecfd;--ubg2:#e9e2fb;--ubg3:#fde8f1;--ubg4:#ddd6f7;--ubg5:#e3f0fc;--ubglow1:rgba(170,205,248,.55);--ubglow2:rgba(205,182,239,.55);--ubglow3:rgba(251,214,228,.5)}
+html[data-unitbgpalette="sunset"] body{--ubg1:#fdf3d7;--ubg2:#fdeeda;--ubg3:#fdeedd;--ubg4:#f3eafd;--ubg5:#fff6e3;--ubglow1:rgba(253,224,168,.6);--ubglow2:rgba(251,205,190,.5);--ubglow3:rgba(226,212,247,.5)}
+html[data-unitbgpalette="ocean"] body{--ubg1:#dcf7ec;--ubg2:#d9f0fb;--ubg3:#e2ecfd;--ubg4:#d9f2e4;--ubg5:#eef6ff;--ubglow1:rgba(168,240,214,.6);--ubglow2:rgba(150,220,245,.55);--ubglow3:rgba(190,215,250,.5)}
+html[data-unitbgdir="diag"]{--ubdir:135deg}html[data-unitbgdir="diag2"]{--ubdir:225deg}html[data-unitbgdir="horiz"]{--ubdir:90deg}html[data-unitbgdir="vert"]{--ubdir:180deg}html[data-unitbgdir="auto"]{--ubdir:115deg}
+.unit-topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:880px;margin:10px auto 2px;padding:0 14px;box-sizing:border-box;z-index:60}
+body.mission .unit-topbar{max-width:1080px}
+.unit-topbar>a{margin:0!important}
+.unit-bgbtn{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:5px 11px;border-radius:999px;border:1px solid var(--ub)!important;background:linear-gradient(120deg,#ffffff,color-mix(in srgb,var(--accent,#7c5cbf) 8%,#fff) 55%,color-mix(in srgb,var(--accent,#7c5cbf) 14%,#fff))!important;color:#333876!important;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.35;cursor:pointer;box-shadow:0 3px 10px rgba(85,101,124,.10);white-space:nowrap}
+.unit-bgbtn .caret{font-size:9px;color:var(--icon)}
+.unit-bgmenu{position:fixed;z-index:1200;width:min(284px,calc(100vw - 24px));max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(135deg,rgba(255,255,255,.98),color-mix(in srgb,var(--accent,#7c5cbf) 7%,#fff));border:2px solid var(--ub);border-radius:20px;box-shadow:0 18px 44px rgba(62,67,119,.24);padding:10px;display:none;box-sizing:border-box}
+.unit-bgmenu.open{display:block}
+.unit-bgmenu .mgh{font-size:12px;font-weight:800;color:var(--icon);letter-spacing:.08em;margin:6px 8px 5px}
+.unit-bgmenu .mgh:first-child{margin-top:2px}
+.unit-bgmenu .mopt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:transparent!important;border-radius:13px;padding:8px 10px;font-family:inherit;font-size:15px;font-weight:700;color:#4b586b!important;cursor:pointer;box-shadow:none!important;box-sizing:border-box}
+.unit-bgmenu .mopt:hover,.unit-bgmenu .mopt:focus-visible{background:linear-gradient(135deg,#eef6fe,#d6e9fa)!important;outline:none}
+.unit-bgmenu .mopt .chk{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--ub);background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--accent,#7c5cbf) 12%,#fff));color:transparent;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.unit-bgmenu .mopt.sel{background:linear-gradient(135deg,#eefaf2,#fff3e2)!important;border-color:var(--ub2);color:#343a85!important}
+.unit-bgmenu .mopt.sel .chk{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);border-color:#9fdcc0;color:#333876}
+.unit-bgmenu .sw{flex:0 0 auto;width:38px;height:20px;border-radius:999px;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(93,110,130,.15)}
+.unit-bgmenu .msep{height:1px;background:linear-gradient(90deg,var(--ub),#d6e9fa,var(--ub));margin:8px 4px 2px}
+.unit-bgmenu .mnote{margin:8px 8px 2px;font-size:12px;color:#93a0af;line-height:1.6}
+@media(prefers-reduced-motion:reduce){html[data-unitbgdir="auto"] body::before{animation:none!important}}
+@media(max-width:640px){.unit-bgbtn{font-size:12.5px;padding:5px 9px}}
+
 /* 2026-12-26 比照第10冊綜合任務標準：地圖、導覽列、站別色系 */
 body.mission{--icon:color-mix(in srgb,var(--accent) 76%,#333876);--accentline:var(--accent);--accentsoft2:color-mix(in srgb,var(--accent) 16%,#fff);--border:color-mix(in srgb,var(--accent) 34%,#fff);--line:color-mix(in srgb,var(--accent) 34%,#fff);
 --u1:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--accent) 10%,#fff) 55%,color-mix(in srgb,var(--accent) 18%,#fff));
@@ -707,7 +924,7 @@ body.mission nav.pill a,body.mission nav.pill button.proj-btn{display:inline-fle
 }
 main.mwrap{max-width:1080px;padding:0 16px 64px}
 @media (max-width:640px){main.mwrap{padding:0 16px 64px}}
-</style></head><body class="mission"><a href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid color-mix(in srgb,var(--accent,#7c5cbf) 55%,#fff);border-radius:999px;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--accent) 14%,#fff));color:#333876;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:inset 3px 0 0 var(--accent,#7c5cbf),0 3px 10px rgba(85,101,124,.10);position:relative;z-index:50">←回總入口</a>
+</style></head><body class="mission"><div class="unit-topbar"><a href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid color-mix(in srgb,var(--accent,#7c5cbf) 55%,#fff);border-radius:999px;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--accent) 14%,#fff));color:#333876;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:inset 3px 0 0 var(--accent,#7c5cbf),0 3px 10px rgba(85,101,124,.10);position:relative;z-index:50">←回總入口</a><button type="button" class="unit-bgbtn" id="unitBgBtn" aria-label="背景漸層顏色與方向" title="背景顏色／方向" aria-haspopup="menu" aria-expanded="false"><span id="unitBgLabel">🎨背景</span><span class="caret">▼</span></button></div><div class="unit-bgmenu" id="unitBgMenu" role="menu" aria-label="背景漸層顏色與方向"><div class="mgh">背景顏色</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="unit"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#ffffff,color-mix(in srgb,var(--accent,#7c5cbf) 22%,#fff),color-mix(in srgb,var(--accent,#7c5cbf) 38%,#fff))"></span>🎨 本單元色系</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="rainbow"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dff7e8,#e3f0fc,#fde8f1,#fdf3d7,#e9e2fb)"></span>🌈 浪漫彩虹</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#fde8f1)"></span>💜 藍紫夢境</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="sunset"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#fdeeda,#f3eafd)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開這個單元還是這個背景（保存在這台裝置，每個單元各自保存）。</p></div>
 <main class="mwrap">
 <header class="mhero">
 <span class="kicker">臺灣手語第九冊《狗狗生病了》・綜合單元</span>
@@ -717,48 +934,31 @@ main.mwrap{max-width:1080px;padding:0 16px 64px}
 </header>
 <div class="journey" id="journey">
 <h2>🗺️ 五站旅程地圖</h2>
-<p class="hint">點一站開始抽任務卡；完成該站全部任務卡就能蓋章</p>
 <div class="journey-track" id="journeyTrack"></div>
 <div id="allStamps"></div>
 </div>
-<nav class="pill" aria-label="頁面導覽"><a class="home" href="index.html">← 回入口網站</a><a href="#cards">五關任務卡</a><a href="#script">大挑戰劇本</a><a href="#culture">聾人文化</a><a href="#howto">玩法說明</a></nav>
+<nav class="pill" aria-label="頁面導覽"><a class="home" href="index.html">← 回入口網站</a><a href="#cards">五關任務卡</a><a href="#script">大挑戰劇本</a><a href="#culture">聾人文化</a></nav>
 <section class="block" id="cards">
 <div class="sec-head"><h2>五關任務卡</h2></div>
-<p class="sec-desc">每站 6 張卡：情境任務（角色扮演）、手語表達（打出課文句子）、聾人文化（回答課本「問題與討論」，一題一張卡）。抽一張，讓學生輪流或分組上台用手語完成，完成後按「完成任務」蓋章。</p>
 <div class="deck-zone" id="deck"></div>
 <div class="deck-actions" id="deckTools"></div>
 <div id="deckEditor"></div>
 </section>
 <section class="block" id="script">
-<div class="sec-head"><h2>綜合大挑戰劇本</h2><span class="en">GRAND CHALLENGE</span></div>
-<p class="sec-desc">五站走完後的大挑戰：從每個單元抽一個元素，組合成一齣完整的戲——從狗狗不舒服、看醫生、被叮嚀、哄吃藥，到康復去公園，中間還要演一段聾人文化情境。按「隨機一組」抽新組合，或自己點選每一格；劇本可以手動修改，會自動保存。</p>
+<div class="sec-head"><h2>綜合大挑戰劇本</h2></div>
 <div class="deck-actions" style="justify-content:flex-start">
 <button type="button" class="mbtn" onclick="randomScript()">🎲 隨機一組</button>
-<button type="button" class="mbtn ghost" id="scriptEditBtn" aria-pressed="false" onclick="toggleScriptEdit()">✏️ 編輯劇本</button>
+<button type="button" class="mbtn ghost edit-switch" id="scriptEditBtn" role="switch" aria-checked="false" aria-label="編輯劇本開關，目前未編輯" onclick="toggleScriptEdit()"><span class="es-lab">編輯劇本</span><span class="es-track" aria-hidden="true"><span class="es-knob"></span></span><span class="es-state">關</span></button>
 <button type="button" class="mbtn ghost" onclick="restoreScript()">還原範例劇本</button>
-<button type="button" class="mbtn ghost" id="catEditBtn" onclick="toggleCatEditM()">編輯詞彙</button>
+<button type="button" class="mbtn ghost edit-switch" id="catEditBtn" role="switch" aria-checked="false" aria-label="編輯詞彙開關，目前未編輯" onclick="toggleCatEditM()"><span class="es-lab">編輯詞彙</span><span class="es-track" aria-hidden="true"><span class="es-knob"></span></span><span class="es-state">關</span></button>
 <button type="button" class="mbtn ghost" onclick="resetMissionCats()">還原預設詞彙</button><span id="catMark"></span><span id="catSaveStatus" class="small"></span>
 </div>
 <div class="cat-grid" id="catGrid"></div><div id="catEdit" style="display:none"></div>
 <div class="script-box" id="scriptBox"></div>
 </section>
 <section class="block" id="culture">
-<div class="sec-head"><h2>聾人文化總覽</h2><span class="en">DEAF CULTURE</span></div>
-<p class="sec-desc">第九冊五個單元的聾人文化主題一次看完：從就醫溝通、臉部表情到資訊權。每個主題的「問題與討論」有 2 題，每一題都對應一張文化任務卡——點題目下方的按鈕，就直接打開那張卡，讓學生用手語回答這一題。</p>
+<div class="sec-head"><h2>聾人文化總覽</h2></div>
 <div class="culture-grid" id="cultureGrid"></div>
-</section>
-<section class="block" id="howto">
-<div class="sec-head"><h2>玩法說明</h2><span class="en">HOW TO PLAY</span></div>
-<div class="howto">
-<h3>🐾 建議進行方式（約 1–2 節課）</h3>
-<ol>
-<li><b>分組出發</b>：全班分成 5 組，或全班一起走旅程。從旅程地圖第 1 站「發現不舒服」開始。</li>
-<li><b>抽卡完成任務</b>：每站抽任務卡——情境任務要角色扮演、手語表達要打出課文句子、聾人文化卡就是課本「問題與討論」的答題卡（一題一張），討論或演出後用手語把答案說出來。完成後按「完成任務，蓋章」。</li>
-<li><b>集滿一站再前進</b>：一站 6 張卡全部完成就集滿章，前往下一站；也可以每站只抽 2–3 張，依課堂時間調整。</li>
-<li><b>綜合大挑戰</b>：五站走完後，用「綜合大挑戰劇本」隨機抽一組元素，分組演出完整的故事，記得把聾人文化情境演進去。</li>
-<li><b>文化回顧</b>：最後用「聾人文化總覽」回顧五個主題——每一題討論題旁都標著對應的任務卡和完成狀態，沒答完的題目點按鈕就能打開那張卡補答。</li>
-</ol></div>
-<p class="sec-desc">教師小提醒：任務卡與劇本都可以編輯，修改會自動保存到雲端（用 ?room= 分流時各教室獨立保存）；集章進度也會保留，下節課打開可以接著玩，要重新開始按「重置集章」即可。「隱藏中文翻譯」和「隱藏手語句子」適合讓學生先想再對答案。</p>
 </section>
 <p class="mnotice" role="status" id="notice"></p>
 <footer class="mfooter">
@@ -992,6 +1192,15 @@ async function recopyShared(btn){
 function showRecopyBtn(){const b=document.getElementById("recopySharedBtn");if(b)b.hidden=!ROOM;}
 document.addEventListener("DOMContentLoaded",()=>{preserveRoomLinks();showRoomBadge();renderRoomPick();renderRoomNameBox();markRoomPick();updateRoomNameDisplay();loadRoomNames();showRecopyBtn();});
 
+/* 編輯開關式：開=編輯中、關=未編輯（setEditSwitch 同步滑鈕/文字/aria-checked） */
+function editSwitchHtml(label,on){
+ return '<span class="es-lab">'+label+'</span><span class="es-track" aria-hidden="true"><span class="es-knob"></span></span><span class="es-state">'+(on?"開":"關")+'</span>';}
+function setEditSwitch(btn,label,on,aria){if(!btn)return;
+ btn.classList.add("edit-switch");btn.setAttribute("role","switch");
+ btn.setAttribute("aria-checked",on?"true":"false");
+ btn.setAttribute("aria-label",(aria||label)+"開關，目前"+(on?"編輯中":"未編輯"));
+ btn.innerHTML=editSwitchHtml(label,on);}
+
 const MD={"stations": [{"key": "s1", "unit": "第 1 單元", "name": "發現不舒服", "emoji": "🌸", "color": "#7c5cbf", "soft": "#efe9fb", "cultureTopic": "手語視訊服務", "cultureText": "許多地方政府及民間機構皆有提供手語視訊服務，使聾人可即時獲得相關的服務。", "cultureQs": ["手語視訊服務提供什麼樣的服務內容？", "什麼情況下，聾人可以申請手語翻譯視訊服務？"], "vocab": "生病、頭痛、發燒、感冒、好像、可能、一點點、希望", "cards": [{"id": "s1a", "type": "情境任務", "title": "小狗怪怪的", "body": "你發現小狗不想吃東西、也不想走動，看起來身體不對勁。用手語告訴媽媽你的擔心，並說說你想怎麼做。", "hint": "提示詞彙：好像／可能／生病／帶 去 看醫生／希望"}, {"id": "s1b", "type": "情境任務", "title": "我也感冒了", "body": "你最近頭痛、有點發燒，不想吃飯，也睡不著覺。用手語告訴爸爸你的狀況，請他帶你去看醫生。", "hint": "提示詞彙：頭 痛／發燒 一點點／吃飯 不／睡覺 不成／感冒 可能"}, {"id": "s1c", "type": "手語表達", "title": "打出這兩句", "body": "請用臺灣手語打出下面的句子，注意「可能」放在句尾表示推測。", "gloss": "我 狗 身體 不對 好像。牠 生病 可能。", "trans": "我的小狗好像身體不對勁，牠可能是生病了。"}, {"id": "s1d", "type": "手語表達", "title": "醫生說的話", "body": "請用臺灣手語打出下面的句子，注意「告訴（我）」的方向朝向自己。", "gloss": "醫生 告訴（我）：「服藥 按時，病 痊癒 快 可以。」", "trans": "醫生說：「按時吃藥，病就會好得快。」"}, {"id": "s1e", "type": "聾人文化", "title": "討論題 1：視訊服務幫什麼忙？", "discuss": "手語視訊服務提供什麼樣的服務內容？", "body": "任務：用手語回答這一題，向同學介紹手語視訊服務在做什麼——聾人對著視訊畫面打手語，畫面另一端的手語翻譯員把手語翻成口語說給對方聽；對方說話時，翻譯員再打手語給聾人看，讓聾人即時獲得服務。最後舉一個例子：半夜小狗不舒服，怎麼透過視訊問動物醫院？", "hint": "回答要講到三件事：①畫面裡有手語翻譯員 ②手語和口語互相翻譯 ③不用等翻譯員到場，馬上就能溝通。"}, {"id": "s1f", "type": "聾人文化", "title": "討論題 2：什麼時候可以申請？", "discuss": "什麼情況下，聾人可以申請手語翻譯視訊服務？", "body": "任務：先和同學討論「什麼情況需要申請」，想出兩個情況（例如半夜身體不舒服要打電話給醫院、到公家機關辦事但現場沒有翻譯員），再選一個情況演出來：拿起手機打開視訊，用手語向翻譯員說明你需要什麼幫忙。演完用一句手語總結：需要和聽人溝通、身邊又沒有翻譯員時，就可以申請。", "hint": "重點不是背答案，是想清楚：只要需要即時溝通、現場沒有人能翻譯，視訊服務就派得上用場。"}]}, {"key": "s2", "unit": "第 2 單元", "name": "動物醫院", "emoji": "🌼", "color": "#4a86c5", "soft": "#e3f0fd", "cultureTopic": "手語詞彙的臉部表情", "cultureText": "伴隨手語詞彙的臉部表情會影響詞彙的意義。", "cultureQs": ["請說明每組的臉部表情有什麼不一樣？", "伴隨這些詞彙的臉部表情，傳達什麼樣的意義？"], "vocab": "動物醫院、檢查、量體溫、打針、發抖、緊張、害怕、一點點／很", "cards": [{"id": "s2a", "type": "情境任務", "title": "我是動物醫生", "body": "你是動物醫院的醫生，幫小狗做檢查、量體溫。小狗在發抖、很緊張，你要用手語安慰牠和牠的主人。", "hint": "提示詞彙：檢查／量體溫／發抖／緊張 很／不害怕"}, {"id": "s2b", "type": "情境任務", "title": "小時候和現在", "body": "演出兩個時期的你：小時候去醫院要打針，害怕極了；現在長大了，去看醫生一點也不害怕。注意臉部表情的變化！", "hint": "提示詞彙：小時候／打針／害怕 很／現在／長大／不害怕"}, {"id": "s2c", "type": "手語表達", "title": "小狗好害怕", "body": "請用臺灣手語打出下面的句子，「很」放在情緒詞後面，表情也要跟著加強。", "gloss": "狗 發抖，牠 緊張 很，害怕 很。", "trans": "小狗在發抖，牠很緊張，也很害怕。"}, {"id": "s2d", "type": "手語表達", "title": "我長大了", "body": "請用臺灣手語打出下面的句子，分清楚「以前」和「現在」。", "gloss": "我 小時候 去 醫院，打針 要，我 害怕 很。我 現在 長大，去 看醫生 不害怕。", "trans": "我小時候去醫院，還要打針，我害怕極了。我現在已經長大，再也不害怕去看醫生了。"}, {"id": "s2e", "type": "聾人文化", "title": "討論題 1：表情差在哪裡？", "discuss": "請說明每組的臉部表情有什麼不一樣？", "body": "任務：用課本的三組詞回答這一題——開心／很開心、擔心／很擔心、害怕／很害怕。每組先打程度輕的、再打程度重的，打完停下來，用手語說明兩次的臉部表情差在哪裡：眉毛抬多高、眼睛睜多大、嘴巴張多開、頭和肩膀有沒有跟著動。說明完請同學指出哪一次是「很」。", "hint": "比較時盯著三個地方看：眉毛、眼睛、嘴巴。程度越強，表情通常越誇張、動作也越大。"}, {"id": "s2f", "type": "聾人文化", "title": "討論題 2：表情在說什麼？", "discuss": "伴隨這些詞彙的臉部表情，傳達什麼樣的意義？", "body": "任務：先玩猜程度——選一個情緒詞（開心、擔心、害怕、緊張），打「一點點」和「很」兩個版本，請同學猜哪個程度比較強。猜完後用手語回答這一題：臉部表情不是裝飾，它會改變詞彙的意義，告訴對方感覺有多強；表情不對，意思就會不一樣。最後連結課文：小狗「緊張 很、害怕 很」時，臉要怎麼配合？打一次給大家看。", "hint": "回答的結論句可以這樣打：表情／意思／不一樣／程度／告訴（對方）。"}]}, {"key": "s3", "unit": "第 3 單元", "name": "醫生的叮嚀", "emoji": "🍀", "color": "#c79a3b", "soft": "#fff3d6", "cultureTopic": "友善的就醫環境", "cultureText": "聾人可以申請手語翻譯員陪同就醫，以協助與醫護人員之間的溝通。", "cultureQs": ["手語翻譯員如何協助聾人和醫護人員溝通？", "如果就醫前沒有申請手語翻譯員陪同，聾人可以如何跟醫護人員溝通？"], "vocab": "拉肚子、叮嚀、要（確定的表情）、記得、清淡、照顧、幸福", "cards": [{"id": "s3a", "type": "情境任務", "title": "醫生的叮嚀", "body": "你是醫生，小狗常拉肚子。你要叮嚀主人：一定要注意小狗的食物、吃清淡一點、按時服藥。記得用「要（確定的表情）」！", "hint": "提示詞彙：叮嚀（你們）／食物 注意／清淡／服藥 按時"}, {"id": "s3b", "type": "情境任務", "title": "媽媽照顧我", "body": "你拉肚子了，媽媽叮嚀你吃清淡、多喝水，還照顧你。用手語說說你的感覺，並謝謝媽媽。", "hint": "提示詞彙：記得／叮嚀（我）／照顧（我）／感覺 幸福"}, {"id": "s3c", "type": "手語表達", "title": "一定要注意", "body": "請用臺灣手語打出下面的句子，「要」的時候鼓起雙頰再點頭，表示一定要。", "gloss": "醫生 叮嚀（我們）：「狗 食物 注意 要（確定的表情）。」", "trans": "醫生叮嚀我們：「一定要注意小狗的食物。」"}, {"id": "s3d", "type": "手語表達", "title": "感覺好幸福", "body": "請用臺灣手語打出下面的句子，注意「照顧（我）」的掌心方向朝向自己。", "gloss": "我 生病，媽媽 照顧（我），感覺 幸福。", "trans": "我生病，媽媽照顧我，感覺好幸福。"}, {"id": "s3e", "type": "聾人文化", "title": "討論題 1：翻譯員怎麼幫忙？", "discuss": "手語翻譯員如何協助聾人和醫護人員溝通？", "body": "任務：三人一組演出來回答這一題——一位演聾人病人、一位演醫生、一位演手語翻譯員。醫生說「哪裡不舒服？」翻譯員打手語給病人看；病人打手語說「肚子痛、拉肚子常常」，翻譯員說出口語給醫生聽；醫生叮嚀「食物注意要、服藥按時」，翻譯員再打手語傳回去。演完用手語總結：翻譯員在中間把口語和手語互相翻譯，兩邊才懂彼此的意思。", "hint": "翻譯員要站在病人看得清楚的位置；誰說話，就把誰的話翻給另一邊，不自己加意見。"}, {"id": "s3f", "type": "聾人文化", "title": "討論題 2：沒申請翻譯員怎麼辦？", "discuss": "如果就醫前沒有申請手語翻譯員陪同，聾人可以如何跟醫護人員溝通？", "body": "任務：先討論、想出兩個沒有翻譯員時的溝通方法（例如用紙筆寫字、用手機打字給醫護人員看、打開手語視訊服務請線上翻譯員幫忙），選一個方法兩人演出來：病人用這個方法告訴醫生「我拉肚子常常、肚子痛」，醫生也要回應。演完用手語比較：哪個方法最清楚？為什麼？", "hint": "回想第 1 站學的「手語視訊服務」——沒申請到陪同翻譯員時，它就是備案之一。"}]}, {"key": "s4", "unit": "第 4 單元", "name": "哄狗狗吃藥", "emoji": "🌹", "color": "#e08a57", "soft": "#ffece0", "cultureTopic": "手語翻譯畫面的比例及位置", "cultureText": "電視業者提供手語翻譯服務時，應注意手語翻譯畫面的比例和位置，讓聾人可以看清楚畫面的內容，以保障聾人的資訊權。", "cultureQs": ["手語翻譯畫面的比例和位置有什麼規定？", "若畫面太小或位置不對，對聾人的資訊取得會有什麼影響？"], "vocab": "怎麼辦、力、餅乾、好不好、苦、甜、糖果、巧克力", "cards": [{"id": "s4a", "type": "情境任務", "title": "小狗不吃藥", "body": "小狗生病了，你照顧牠，可是牠不肯吃藥。用手語想辦法哄牠：吃完藥就給餅乾，好不好？", "hint": "提示詞彙：怎麼辦／乖／服藥 快／餅乾 給（你）／好不好"}, {"id": "s4b", "type": "情境任務", "title": "我也怕藥苦", "body": "兩人一組演出：你小時候生病、沒有力氣，怕藥苦不想吃；媽媽說吃完藥可以吃一顆糖果，吃到甜的就不苦了。", "hint": "提示詞彙：力 沒有／藥 苦／害怕／糖果／甜"}, {"id": "s4c", "type": "手語表達", "title": "哄小狗吃藥", "body": "請用臺灣手語打出下面的句子，「好不好」放在句尾詢問對方的意願。", "gloss": "狗 服藥 不，怎麼辦？狗 乖，服藥 快，吃 完，我 餅乾 給（你）吃，好不好？", "trans": "小狗不吃藥，該怎麼辦才好？小狗乖，快吃藥，吃完藥，我拿餅乾給你吃，好不好？"}, {"id": "s4d", "type": "手語表達", "title": "我和小狗一樣", "body": "請用臺灣手語打出下面的句子。", "gloss": "我 以前 生病，力 沒有。藥 苦 我 害怕，服藥 不，我 狗 我們兩個 一樣。", "trans": "我以前生病的時候，沒有力氣。我害怕藥的苦味，不想吃藥，我和小狗一樣。"}, {"id": "s4e", "type": "聾人文化", "title": "討論題 1：畫面要多大、放哪裡？", "discuss": "手語翻譯畫面的比例和位置有什麼規定？", "body": "任務：依課本的說法回答這一題——電視業者提供手語翻譯時，要注意畫面的比例和位置，讓聾人看得清楚。先用雙手比出一個「太小」的框，再比出一個「夠大」的框，用手語說明差別：畫面要大到看得清楚翻譯員的手、臉和上半身；位置要固定、不要被字幕或新聞畫面擋住。你是電視台的人，最後用手語向聾人觀眾保證你們會怎麼做。", "hint": "課本的重點不是背數字，是兩個原則：比例夠大看得清、位置不被擋住，這樣才保障聾人的資訊權。"}, {"id": "s4f", "type": "聾人文化", "title": "討論題 2：畫面太小會怎樣？", "discuss": "若畫面太小或位置不對，對聾人的資訊取得會有什麼影響？", "body": "任務：先想一個情境——電視正在播颱風警報或就醫資訊，手語翻譯畫面卻小小的、還被字幕擋住一半。討論：聾人觀眾會漏掉什麼？可能發生什麼事？討論完用手語發表你的答案，要講到「資訊權」：聽人聽得到的新聞，聾人也應該看得懂；畫面太小或位置不對，就是讓聾人拿不到同樣的資訊。", "hint": "發表可以這樣開頭：畫面／太小／看不清楚／資訊／漏掉／不公平。"}]}, {"key": "s5", "unit": "第 5 單元", "name": "康復去公園", "emoji": "🌸", "color": "#2e9e77", "soft": "#e0f8ec", "cultureTopic": "身體部位的手語表達方式", "cultureText": "這些身體部位皆有相同的表達策略。（耳朵、眼睛、喉嚨、肚子、手、手腕、頭）", "cultureQs": ["臺灣手語如何表達身體部位的名稱？", "如果某個身體部位疼痛，臺灣手語會如何表達？"], "vocab": "痊癒、恢復、健康、無聊、沒有辦法、公園、散步、玩飛盤、快樂", "cards": [{"id": "s5a", "type": "情境任務", "title": "去公園玩吧！", "body": "小狗痊癒了！用手語邀請朋友一起去公園散步、玩飛盤，說說你們追來追去有多快樂。", "hint": "提示詞彙：痊癒／公園／散步／玩飛盤／追來追去／快樂"}, {"id": "s5b", "type": "情境任務", "title": "生病和康復", "body": "說說小狗生病期間你有多無聊、什麼事沒有辦法做；現在牠恢復健康了，生活有什麼不一樣？", "hint": "提示詞彙：期間／沒有辦法／無聊／恢復 健康／現在／可以"}, {"id": "s5c", "type": "手語表達", "title": "狗狗痊癒了", "body": "請用臺灣手語打出下面的句子，注意這是狗的「跑來跑去」打法。", "gloss": "狗 病 痊癒，現在 吃 喝 能，（狗）跑來跑去 可以，以前 一樣。", "trans": "小狗的病痊癒了，現在能吃能喝，可以跑來跑去，跟以前一樣。"}, {"id": "s5d", "type": "手語表達", "title": "快樂的生活", "body": "請用臺灣手語打出下面的句子，注意「照顧」的方向：我照顧牠、牠照顧我。", "gloss": "我 照顧（牠），（牠）照顧（我）偶爾，這 生活 快樂 棒！", "trans": "我照顧牠，有時牠照顧我，這樣的生活好快樂！"}, {"id": "s5e", "type": "聾人文化", "title": "討論題 1：身體部位怎麼打？", "discuss": "臺灣手語如何表達身體部位的名稱？", "body": "任務：用課本列的部位回答這一題——耳朵、眼睛、喉嚨、肚子、手、手腕、頭，逐一打出來給同學看。打完用手語說明它們共同的表達策略：這些部位的手語都和身體本身有關，常常直接指出或碰觸那個部位，看的人一看就知道在說哪裡。最後請同學跟著打一次，檢查大家指的位置對不對。", "hint": "課本說這些部位「皆有相同的表達策略」——你的任務就是把這個策略示範並說出來。"}, {"id": "s5f", "type": "聾人文化", "title": "討論題 2：哪裡痛怎麼打？", "discuss": "如果某個身體部位疼痛，臺灣手語會如何表達？", "body": "任務：先玩猜猜哪裡痛——選一個身體部位，演出「那裡痛」：先指出部位、再打「痛」，臉部表情也要配合（回想第 2 站，表情會傳達程度），請同學猜是哪裡痛、痛得厲害還是輕微。猜完用手語總結回答這一題的公式：部位＋痛，表情告訴對方有多痛。最後連結課文：小狗拉肚子、肚子不舒服，可以怎麼打？", "hint": "公式記起來：先指部位，再打「痛」；表情越誇張，代表越痛。"}]}], "cats": [{"key": "family", "title": "陪伴的人物", "from": "第1單元", "color": "#d3c2f0", "def": 1, "options": [{"label": "爸爸", "g": "爸爸", "t": "爸爸"}, {"label": "媽媽", "g": "媽媽", "t": "媽媽"}, {"label": "哥哥", "g": "哥哥", "t": "哥哥"}, {"label": "姊姊", "g": "姊姊", "t": "姊姊"}, {"label": "爺爺", "g": "爺爺", "t": "爺爺"}, {"label": "奶奶", "g": "奶奶", "t": "奶奶"}]}, {"key": "symptom", "title": "狗狗的症狀", "from": "第1・3單元", "color": "#d3c2f0", "def": 0, "options": [{"label": "常拉肚子", "g": "拉肚子 常常", "t": "常拉肚子"}, {"label": "有點發燒", "g": "發燒 一點點", "t": "有點發燒"}, {"label": "不想吃東西", "g": "吃 不", "t": "不想吃東西"}, {"label": "發抖很緊張", "g": "發抖，緊張 很", "t": "在發抖，很緊張"}, {"label": "沒有力氣", "g": "力 沒有", "t": "沒有力氣"}]}, {"key": "check", "title": "檢查項目", "from": "第2單元", "color": "#b7d7f5", "def": 0, "options": [{"label": "做檢查", "g": "檢查", "t": "做檢查"}, {"label": "量體溫", "g": "量體溫 檢查", "t": "量體溫，做檢查"}, {"label": "打針", "g": "打針", "t": "打針"}]}, {"key": "advice", "title": "醫生的叮嚀", "from": "第3單元", "color": "#f3dc9e", "def": 0, "options": [{"label": "注意食物", "g": "食物 注意 要（確定的表情）", "t": "一定要注意食物"}, {"label": "吃清淡", "g": "吃 清淡 要", "t": "要吃清淡的食物"}, {"label": "按時服藥", "g": "服藥 按時 要", "t": "要按時服藥"}, {"label": "多喝水", "g": "喝水 多 要", "t": "要多喝水"}]}, {"key": "reward", "title": "哄吃藥的獎勵", "from": "第4單元", "color": "#f8c39c", "def": 0, "options": [{"label": "餅乾", "g": "餅乾", "t": "餅乾"}, {"label": "糖果", "g": "糖果 一", "t": "一顆糖果"}, {"label": "巧克力", "g": "巧克力", "t": "巧克力"}, {"label": "冰淇淋", "g": "冰淇淋", "t": "冰淇淋"}]}, {"key": "culture", "title": "聾人文化情境", "from": "聾人文化", "color": "var(--accent)", "def": 1, "options": [{"label": "手語視訊服務", "g": "手語 視訊 服務 用", "t": "用手語視訊服務"}, {"label": "翻譯員陪同就醫", "g": "手語 翻譯員 陪同 就醫", "t": "請手語翻譯員陪同就醫"}, {"label": "電視手語翻譯畫面", "g": "電視 手語 翻譯 畫面 看", "t": "看電視的手語翻譯畫面"}]}, {"key": "activity", "title": "康復後的活動", "from": "第5單元", "color": "#a9e6c8", "def": 1, "options": [{"label": "公園散步", "g": "公園 散步", "t": "去公園散步"}, {"label": "玩飛盤", "g": "公園 玩飛盤", "t": "去公園玩飛盤"}, {"label": "追來追去", "g": "公園 追來追去", "t": "在公園追來追去"}, {"label": "爬山", "g": "爬山", "t": "去爬山"}, {"label": "旅遊", "g": "旅遊", "t": "去旅遊"}]}, {"key": "mood", "title": "快樂的結尾", "from": "第5單元", "color": "#a9e6c8", "def": 0, "options": [{"label": "好快樂", "g": "快樂 很", "t": "好快樂"}, {"label": "好幸福", "g": "幸福", "t": "好幸福"}, {"label": "好開心", "g": "開心 很", "t": "好開心"}]}]};
 const STATIONS=MD.stations;let SCRIPT_CATS=MD.cats;
 const $=s=>document.querySelector(s);
@@ -1121,8 +1330,9 @@ function renderDeck(){
   +(cur?'<button type="button" class="mbtn'+(done.includes(cur.id)?" ghost":"")+'" onclick="toggleDone()">'
         +(done.includes(cur.id)?"取消完成":"✓ 完成任務，蓋章！")+"</button>":"")
   +"</div>"
-  +'<div class="toggle-row"><label><input type="checkbox" '+(hideTrans?"checked":"")+' onchange="hideTrans=this.checked;renderDeck();renderScript()">隱藏中文翻譯</label>'
-  +'<label><input type="checkbox" '+(hideGloss?"checked":"")+' onchange="hideGloss=this.checked;renderDeck()">隱藏手語句子（先想一想怎麼打）</label></div>'
+  +'<div class="toggle-row">'
+  +'<button type="button" class="u1-switch" role="switch" aria-checked="'+(!hideTrans)+'" aria-label="中文翻譯顯示開關，目前'+(hideTrans?"隱藏":"顯示")+'" onclick="hideTrans=!hideTrans;renderDeck();renderScript()"><span class="u1-sw-lab">中文</span><span class="u1-sw-track" aria-hidden="true"><span class="u1-sw-knob"></span></span><span class="u1-sw-state">'+(hideTrans?"隱藏":"顯示")+'</span></button>'
+  +'<button type="button" class="u1-switch" role="switch" aria-checked="'+(!hideGloss)+'" aria-label="手語句子顯示開關，目前'+(hideGloss?"隱藏":"顯示")+'" onclick="hideGloss=!hideGloss;renderDeck()"><span class="u1-sw-lab">手語</span><span class="u1-sw-track" aria-hidden="true"><span class="u1-sw-knob"></span></span><span class="u1-sw-state">'+(hideGloss?"隱藏":"顯示")+'</span></button></div>'
   +'<div class="card-chips" aria-label="本站全部任務卡">'
   +cards.map(c=>'<button type="button" class="card-chip'+(c.id===currentCardId?" current":"")+(done.includes(c.id)?" done":"")
      +'" aria-label="打開任務卡 '+esc(c.title)+'" onclick="pickCard(\''+esc(c.id)+'\')">'
@@ -1130,11 +1340,13 @@ function renderDeck(){
   +"</div>";
  $("#deckTools").innerHTML=
   '<button type="button" class="mbtn ghost small" onclick="resetStamps()">🔄 重置集章（新的一課）</button>'
-  +(!editingDeck
-    ?'<button type="button" class="mbtn ghost small" onclick="startEditDeck()">✏️ 教師編輯任務卡</button>'
-    :'<button type="button" class="mbtn small" onclick="saveDeckDraft()">💾 保存卡組</button>'
-     +'<button type="button" class="mbtn ghost small" onclick="cancelEditDeck()">取消編輯</button>'
-     +'<button type="button" class="mbtn danger small" onclick="restoreDefaultDeck()">還原預設卡組</button>');
+  +'<button type="button" class="mbtn ghost small edit-switch" role="switch" aria-checked="'+(editingDeck?"true":"false")
+   +'" aria-label="編輯任務卡開關，目前'+(editingDeck?"編輯中":"未編輯")
+   +'" onclick="'+(editingDeck?"cancelEditDeck()":"startEditDeck()")+'">'+editSwitchHtml("編輯任務卡",editingDeck)+'</button>'
+  +(editingDeck
+    ?'<button type="button" class="mbtn small" onclick="saveDeckDraft()">💾 保存卡組</button>'
+     +'<button type="button" class="mbtn danger small" onclick="restoreDefaultDeck()">還原預設卡組</button>'
+    :'');
  renderDeckEditor();
 }
 function pickCard(id){currentCardId=id;flipKey++;renderDeck();}
@@ -1175,7 +1387,6 @@ function renderDeckEditor(){
  const box=$("#deckEditor");
  if(!editingDeck||!deckDraft){box.innerHTML="";return;}
  box.innerHTML='<div class="meditor"><h3>✏️ 編輯任務卡組</h3>'
-  +'<p class="note">修改後按「保存卡組」會自動保存到雲端，其他裝置重新整理就會看到；用 ?room= 分流時各教室卡組獨立保存。手語句子與中文翻譯可留空（情境與文化卡不需要）。</p>'
   +STATIONS.map(s=>'<div style="margin-bottom:18px"><h3 style="font-size:16px">'+s.emoji+" "+esc(s.unit)+"・"+esc(s.name)+"</h3>"
    +(deckDraft[s.key]||[]).map((c,idx)=>
      '<div class="edit-card"><div class="row">'
@@ -1214,11 +1425,10 @@ async function loadMissionCloud(){try{const d=await roomCloudData("https://tsl-l
   try{localStorage.setItem("book9-mission-script"+ROOM_SUFFIX,JSON.stringify(missionPayload()));}catch(_){}
   if(typeof renderCats==="function")renderCats();renderScript();if(editingCats)renderCatEditM();setCatStatus("已載入雲端詞彙 ✓");}
  else if(missionTs>0)saveMissionCloud();}catch(_){}}
-function toggleCatEditM(){editingCats=!editingCats;const _mm=document.querySelector("#catMark");if(_mm)_mm.textContent=(editingCats&&missionCatsEdited())?"（詞彙已修改）":"";const b=document.querySelector("#catEditBtn");if(b)b.textContent=editingCats?"完成編輯詞彙":"編輯詞彙";
+function toggleCatEditM(){editingCats=!editingCats;const _mm=document.querySelector("#catMark");if(_mm)_mm.textContent=(editingCats&&missionCatsEdited())?"（詞彙已修改）":"";setEditSwitch(document.querySelector("#catEditBtn"),"編輯詞彙",editingCats);
  const e=document.querySelector("#catEdit");if(e)e.style.display=editingCats?"":"none";if(editingCats)renderCatEditM();}
 function renderCatEditM(){const e=document.querySelector("#catEdit");if(!e)return;
- e.innerHTML='<p class="sec-desc">改類別名稱或選項（按鈕文字／手語語序／中文），也可新增／刪除選項；修改自動保存到雲端，其他裝置重新整理就會看到。類別數目固定（劇本句子依類別對應）。</p>'
- +SCRIPT_CATS.map((c,i)=>'<div class="cat-box" style="margin-bottom:12px"><input value="'+esc(c.title)+'" oninput="renameMissionCat('+i+',this.value,true)" onchange="renameMissionCat('+i+',this.value)" style="font-weight:700;max-width:200px" aria-label="類別名稱"> <span class="from" style="background:'+c.color+'">'+esc(c.from)+'</span>'
+ e.innerHTML=SCRIPT_CATS.map((c,i)=>'<div class="cat-box" style="margin-bottom:12px"><input value="'+esc(c.title)+'" oninput="renameMissionCat('+i+',this.value,true)" onchange="renameMissionCat('+i+',this.value)" style="font-weight:700;max-width:200px" aria-label="類別名稱"> <span class="from" style="background:'+c.color+'">'+esc(c.from)+'</span>'
  +c.options.map((o,j)=>'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><input value="'+esc(o.label)+'" oninput="renameMissionOpt('+i+','+j+',\'label\',this.value,true)" onchange="renameMissionOpt('+i+','+j+',\'label\',this.value)" style="max-width:150px" aria-label="按鈕文字"><input value="'+esc(o.g)+'" oninput="renameMissionOpt('+i+','+j+',\'g\',this.value,true)" onchange="renameMissionOpt('+i+','+j+',\'g\',this.value)" style="max-width:200px" aria-label="手語語序"><input value="'+esc(o.t)+'" oninput="renameMissionOpt('+i+','+j+',\'t\',this.value,true)" onchange="renameMissionOpt('+i+','+j+',\'t\',this.value)" style="max-width:200px" aria-label="中文"><button type="button" onclick="delMissionOpt('+i+','+j+')" title="刪除這個選項">✕</button></div>').join("")
  +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><input id="newMissionLabel'+i+'" placeholder="新增選項文字" style="max-width:150px"><input id="newMissionG'+i+'" placeholder="手語語序（可空）" style="max-width:200px"><input id="newMissionT'+i+'" placeholder="中文（可空）" style="max-width:200px"><button type="button" onclick="addMissionOpt('+i+')">＋新增</button></div></div>').join("");}
 function catFailM(m){notice(m);}
@@ -1280,8 +1490,7 @@ function randomScript(){const n={};SCRIPT_CATS.forEach(c=>n[c.key]=Math.floor(Ma
 function restoreScript(){sel={};lines=buildScript(sel);persistScript();
  notice("劇本已還原成範例版。");renderCats();renderScript();}
 function toggleScriptEdit(){editingScript=!editingScript;
- $("#scriptEditBtn").textContent=editingScript?"完成編輯":"✏️ 編輯劇本";
- $("#scriptEditBtn").setAttribute("aria-pressed",editingScript);renderScript();}
+ setEditSwitch($("#scriptEditBtn"),"編輯劇本",editingScript);renderScript();}
 function updateLine(id,field,val){lines=lines.map(l=>l.id===id?Object.assign({},l,{[field]:val,edited:true}):l);persistScript();}
 function addLine(){lines=[...lines,{id:"custom-"+Date.now(),who:"主角",g:"",t:"",edited:true,templateIndex:null}];
  persistScript();renderScript();}
@@ -1297,8 +1506,6 @@ function renderCats(){
 }
 function renderScript(){
  $("#scriptBox").innerHTML="<h3>🎬 我們的劇本</h3>"
-  +'<p class="sec-desc" style="margin-top:0">三個角色輪流演出：主角、家人、醫生。'
-  +(editingScript?"編輯模式：改過的句子換選項時不會被覆蓋。":"")+"</p>"
   +lines.map(line=>'<div class="script-line" style="background:'+(ROLE_BG[line.who]||"#efe9fb")+';border-left:4px solid '+(ROLE_COLORS[line.who]||"#7c5cbf")+'">'
    +(editingScript
      ?'<select aria-label="選擇角色" onchange="updateLine(\''+line.id+'\',\'who\',this.value)">'
@@ -1732,25 +1939,15 @@ function setTab(id,scroll){
   window.scrollTo({top:Math.max(0,y),behavior:"smooth"});}
 }
 window.setTab=setTab;
-var projBtn=document.createElement("button");
-projBtn.type="button";projBtn.className="proj-btn";
-function setProj(on){
- document.body.classList.toggle("proj-big",on);
- projBtn.classList.toggle("on",on);
- projBtn.textContent=on?"一般字體":"投影大字";
- projBtn.setAttribute("aria-pressed",on?"true":"false");
- try{localStorage.setItem("tsl-proj-big",on?"1":"0");}catch(e){}
-}
-projBtn.addEventListener("click",function(){setProj(!document.body.classList.contains("proj-big"));});
-nav.appendChild(projBtn);
+/* 單元1：投影大字已刪除（使用者決定，彈窗已可放大） */
+document.body.classList.remove("proj-big");
 function navFade(){var can=nav.scrollWidth>nav.clientWidth+2;
  nav.classList.toggle("nav-scrollable",can);
  nav.classList.toggle("nav-end",!can||nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-2);}
 nav.addEventListener("scroll",navFade,{passive:true});
 window.addEventListener("resize",navFade);
 requestAnimationFrame(navFade);setTimeout(navFade,300);
-var projSaved=false;try{projSaved=localStorage.getItem("tsl-proj-big")==="1";}catch(e){}
-setProj(projSaved);
+/* 單元1不讀取其他頁面的投影大字保存狀態 */
 setTab(cur,false);
 ["goStation","openCard"].forEach(function(fn){
  if(typeof window[fn]==="function"){var orig=window[fn];
@@ -1767,9 +1964,7 @@ dlgPop.innerHTML='<div class="box" role="dialog" aria-label="對話句子">'
  +'<span class="popcount"></span><button type="button" class="next">下一句 ›</button></div></div>';
 document.body.appendChild(dlgPop);
 var scriptBox=document.getElementById("scriptBox");
-if(scriptBox){var hint=document.createElement("p");hint.className="dlgpop-hint";
- hint.textContent="點一句放大看，彈窗裡可直接切換上一句／下一句。";
- scriptBox.parentNode.insertBefore(hint,scriptBox);}
+/* 單元1：劇本提示段已刪除（使用者打叉） */
 function dlgCollect(row){
  var sel="#scriptBox .line,#scriptBox .script-line";
  return Array.prototype.slice.call(document.querySelectorAll(sel))
@@ -1823,4 +2018,4 @@ window.__dlgPop={open:dlgOpen,step:dlgStep,close:dlgClose,
  isOpen:function(){return dlgPop.classList.contains("open");},
  idx:function(){return dlgIdx;},count:function(){return dlgRows.length;}};
 })();
-</script></body></html>
+</script><script>(function(){var PAL={unit:"🎨本單元色系",rainbow:"🎨浪漫彩虹",mint:"🎨薄荷清晨",dream:"🎨藍紫夢境",sunset:"🎨奶油暖陽",ocean:"🎨綠藍清新"};var DIR={auto:"自動流動",diag:"左上→右下",diag2:"右上→左下",horiz:"左→右",vert:"上→下"};var btn=document.getElementById("unitBgBtn"),menu=document.getElementById("unitBgMenu"),label=document.getElementById("unitBgLabel");if(!btn||!menu)return;function sync(){var p=document.documentElement.dataset.unitbgpalette||"unit",d=document.documentElement.dataset.unitbgdir||"diag";label.textContent=PAL[p]||PAL.unit;btn.title="背景："+(PAL[p]||PAL.unit)+"・"+(DIR[d]||DIR.diag);menu.querySelectorAll(".mopt").forEach(function(o){var on=o.dataset.kind==="palette"?o.dataset.mode===p:o.dataset.mode===d;o.classList.toggle("sel",on);o.setAttribute("aria-checked",on?"true":"false");});}function save(){try{localStorage.setItem("book9MissionBg",JSON.stringify({palette:document.documentElement.dataset.unitbgpalette,dir:document.documentElement.dataset.unitbgdir}));}catch(e){}}function close(){menu.classList.remove("open");btn.setAttribute("aria-expanded","false");}function open(){sync();menu.classList.add("open");btn.setAttribute("aria-expanded","true");var r=btn.getBoundingClientRect(),w=menu.offsetWidth;menu.style.top=(r.bottom+8)+"px";menu.style.left=Math.max(12,Math.min(r.right-w,window.innerWidth-w-12))+"px";}btn.onclick=function(e){e.stopPropagation();menu.classList.contains("open")?close():open();};menu.querySelectorAll(".mopt").forEach(function(o){o.onclick=function(){if(o.dataset.kind==="palette")document.documentElement.dataset.unitbgpalette=o.dataset.mode;else document.documentElement.dataset.unitbgdir=o.dataset.mode;save();sync();};});document.addEventListener("click",function(e){if(menu.classList.contains("open")&&!menu.contains(e.target)&&!btn.contains(e.target))close();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("open")){close();btn.focus();}});window.addEventListener("scroll",function(){if(menu.classList.contains("open"))close();},{passive:true});window.addEventListener("resize",function(){if(menu.classList.contains("open"))close();});menu.addEventListener("scroll",function(e){e.stopPropagation();},{passive:true});sync();})();</script></body></html>

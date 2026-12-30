@@ -1165,6 +1165,13 @@ html body #slotPop img{max-height:min(48dvh,calc(94dvh - 345px))!important;margi
 #slotPop .actpop-card img.patex-img{max-height:min(32dvh,calc(94dvh - 500px))!important}
 html body .slotimg{max-height:44dvh!important}
 }
+/* 綜合活動彈框：圖片下方顯示情境文字（檔案中的字），看圖也看得出答案依據；圖片讓出高度一屏不捲 */
+#slotPop .slotpop-desc{max-width:min(760px,92vw);margin:10px auto 0;padding:10px 14px;border-radius:14px;background:linear-gradient(150deg,#ffffff,color-mix(in srgb,var(--accent,#7c5cbf) 10%,#fff));border:1px solid var(--ub,#e3dee9);color:var(--ink,#2f3350);font-size:18px;font-weight:700;line-height:1.55;text-align:left;white-space:pre-wrap;box-sizing:border-box}
+html body #slotPop .slotpop-img img{max-height:min(42dvh,calc(94dvh - 445px))!important}
+@media(max-width:640px){
+#slotPop .slotpop-desc{font-size:16.5px;line-height:1.5;padding:9px 12px;margin-top:8px}
+html body #slotPop .slotpop-img img{max-height:min(34dvh,calc(94dvh - 475px))!important}
+}
 
 html body{background:transparent!important}
 html{background:#ffffff}
@@ -2517,7 +2524,7 @@ function actPopSteps(){const steps=[];
  return steps;}
 function ensureSlotPop(){if(slotPopEl)return slotPopEl;
  slotPopEl=document.createElement("div");slotPopEl.id="slotPop";
- slotPopEl.innerHTML='<div class="box" role="dialog" aria-label="綜合活動彈窗上課"><button class="x" type="button" aria-label="關閉">✕</button><span class="badge2"></span><div class="popsecs"></div><div class="actpop-card"></div><div class="slotpop-img"></div><div class="qa"><div class="q"></div><button type="button" class="slotpop-ansbtn">顯示答案</button><div class="a"></div></div><div class="popnav"><button type="button" class="prev">‹ 上一張</button><span class="popcount"></span><button type="button" class="next">下一張 ›</button></div></div>';
+ slotPopEl.innerHTML='<div class="box" role="dialog" aria-label="綜合活動彈窗上課"><button class="x" type="button" aria-label="關閉">✕</button><span class="badge2"></span><div class="popsecs"></div><div class="actpop-card"></div><div class="slotpop-img"></div><div class="slotpop-desc"></div><div class="qa"><div class="q"></div><button type="button" class="slotpop-ansbtn">顯示答案</button><div class="a"></div></div><div class="popnav"><button type="button" class="prev">‹ 上一張</button><span class="popcount"></span><button type="button" class="next">下一張 ›</button></div></div>';
  document.body.appendChild(slotPopEl);
  const secs=patList.map((p,i)=>{return {sec:"pat"+i,label:PAT_CN[i]||("句型"+(i+1))};})
   .concat(U.slots.map((s,i)=>{return {sec:"slot"+i,label:s[0]};}));
@@ -2550,15 +2557,16 @@ function paintSlotPop(){const steps=actPopSteps();if(!steps.length)return;
   const on=b.dataset.sec===step.sec;b.classList.toggle("sel",on);
   if(on)b.scrollIntoView({block:"nearest",inline:"nearest"});});
  const card=slotPopEl.querySelector(".actpop-card"),imgWrap=slotPopEl.querySelector(".slotpop-img"),
-  qa=slotPopEl.querySelector(".qa");
+  desc=slotPopEl.querySelector(".slotpop-desc"),qa=slotPopEl.querySelector(".qa");
  if(step.kind==="slot"){const s=U.slots[step.slot],img=slotImgs[slotKeys[step.slot]],q=slotQA(step.slot,step.q);
   card.style.display="none";card.classList.remove("has-patimg");
   imgWrap.style.display="";qa.style.display="";
+  desc.style.display=s[1]?"":"none";desc.textContent=s[1]||"";
   imgWrap.innerHTML=img?'<img src="'+img+'" alt="'+s[0]+'">':'<div class="noimg">尚未上傳'+s[0]+'圖片</div>';
   slotPopEl.querySelector(".q").innerHTML=qaHtml(q.qg,q.qz);
   slotPopEl.querySelector(".a").innerHTML=qaHtml(q.ag,q.az);
  }else{const p=patList[step.pat];
-  card.style.display="block";imgWrap.style.display="none";qa.style.display="none";
+  card.style.display="block";imgWrap.style.display="none";desc.style.display="none";qa.style.display="none";
   const e=p.examples[step.ex]||["尚未新增例句",""];
    card.classList.toggle("has-patimg",!!e[2]);
    card.innerHTML='<div class="actpop-kicker">'+slotEsc(step.secLabel)+'・例句 '+(step.ex+1)+' / '+p.examples.length+'</div>'

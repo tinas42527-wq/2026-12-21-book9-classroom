@@ -1007,6 +1007,18 @@ body.mission .culture-task .gloss{margin-top:8px}
 body.mission .culture-task .gloss .g{font-size:19px;font-weight:800;color:var(--navy,#333876);line-height:1.6;margin:0;white-space:pre-wrap}
 body.mission .culture-task .gloss .t{font-size:13.5px;line-height:1.6;color:var(--muted,#6b7a90);margin:2px 0 0;white-space:pre-wrap}
 body.mission .culture-task .hint-line{font-size:13.5px;line-height:1.7;margin:8px 0 0;white-space:pre-wrap}
+/* 聾人文化分站顯示（2027-01-01）：一次一站、預設第1站；上方五站目錄一列橫滑不換行，當前站明顯填色＋✓ */
+body.mission .culture-tabs{position:relative;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none}
+body.mission .culture-tab{flex:0 0 auto;scroll-snap-align:none}
+body.mission .culture-tabs .culture-tab.active,body.mission .culture-tabs .culture-tab.active:hover{background:var(--sc)!important;border-color:var(--sc)!important;color:#fff!important;font-weight:900!important;box-shadow:0 4px 14px rgba(76,82,97,.28)!important}
+body.mission .culture-grid.culture-single{grid-template-columns:minmax(0,1fr);max-width:820px;margin-left:auto;margin-right:auto}
+body.mission .culture-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:820px;margin:16px auto 0}
+body.mission .culture-nav button{min-height:42px;padding:0 20px;font-size:16px;font-weight:800;white-space:nowrap;margin:0}
+body.mission .culture-nav button:disabled{opacity:.4;cursor:default}
+body.mission .culture-count{font-weight:900;color:#4c5261;white-space:nowrap}
+html:fullscreen .culture-card h3,html:-webkit-full-screen .culture-card h3{font-size:30px}
+html:fullscreen .culture-card p,html:-webkit-full-screen .culture-card p{font-size:19px}
+html:fullscreen .culture-card .qs li,html:-webkit-full-screen .culture-card .qs li{font-size:17px}
 main.mwrap{max-width:1080px;padding:0 16px 64px}
 @media (max-width:640px){main.mwrap{padding:0 16px 64px}}
 
@@ -1075,8 +1087,10 @@ html:fullscreen #dlgPop .z,html:-webkit-full-screen #dlgPop .z{font-size:19px!im
 <div class="script-box" id="scriptBox"></div>
 </section>
 <section class="block" id="culture">
-<div class="sec-head"><h2>聾人文化總覽</h2></div>
-<div class="culture-grid" id="cultureGrid"></div>
+<div class="sec-head"><h2>聾人文化</h2></div>
+<div class="station-tabs culture-tabs" id="cultureTabs" role="tablist" aria-label="聾人文化五站目錄"></div>
+<div class="culture-grid culture-single" id="cultureGrid"></div>
+<div class="culture-nav"><button type="button" id="culturePrev" onclick="cultureStep(-1)">← 上一站</button><span class="culture-count" id="cultureCount" aria-live="polite"></span><button type="button" id="cultureNext" onclick="cultureStep(1)">下一站 →</button></div>
 </section>
 <p class="mnotice" role="status" id="notice"></p>
 <footer class="mfooter">
@@ -1636,11 +1650,16 @@ function renderScript(){
    +"</div>").join("")
   +(editingScript?'<button type="button" class="mbtn ghost small" style="margin-top:12px" onclick="addLine()">＋ 新增一句</button>':"");
 }
-/* ---------- 聾人文化總覽 ---------- */
+/* ---------- 聾人文化分站（一次一站，預設第1站；與任務卡站別各自獨立） ---------- */
+let cultureIdx=0;
+function setCultureStation(i){cultureIdx=Math.max(0,Math.min(STATIONS.length-1,i));renderCulture();}
+function cultureStep(d){setCultureStation(cultureIdx+d);}
 function renderCulture(){
- $("#cultureGrid").innerHTML=STATIONS.map(s=>{
+ if(cultureIdx<0||cultureIdx>=STATIONS.length)cultureIdx=0;
+ const s=STATIONS[cultureIdx];
+ $("#cultureTabs").innerHTML=STATIONS.map((st,i)=>'<button type="button" role="tab" aria-selected="'+(i===cultureIdx)+'"'+(i===cultureIdx?' aria-current="true"':"")+' class="station-tab culture-tab'+(i===cultureIdx?" active":"")+'" style="'+stStyle(st)+'" onclick="setCultureStation('+i+')">'+(i===cultureIdx?"✓ ":"")+"第"+(i+1)+"站・"+esc(st.name)+"</button>").join("");
   const cc=(deck[s.key]||[]).filter(c=>c.type==="聾人文化"),used=new Set();
-  return '<article class="culture-card" style="'+stStyle(s)+'">'
+  $("#cultureGrid").innerHTML='<article class="culture-card" style="'+stStyle(s)+'">'
    +'<span class="from">'+s.emoji+" "+esc(s.unit)+"・"+esc(s.name)+"</span>"
    +"<h3>"+esc(s.cultureTopic)+"</h3><p>"+esc(s.cultureText)+"</p>"
    +'<div class="qs"><b>問題與討論</b><ol>'
@@ -1657,7 +1676,12 @@ function renderCulture(){
          +(c.hint?'<p class="hint-line">💡 '+esc(c.hint)+"</p>":"")
          +"</div>":"")
       +"</li>";}).join("")
-   +"</ol></div></article>";}).join("");
+   +"</ol></div></article>";
+ $("#cultureCount").textContent="第 "+(cultureIdx+1)+" / "+STATIONS.length+" 站";
+ $("#culturePrev").disabled=cultureIdx===0;
+ $("#cultureNext").disabled=cultureIdx===STATIONS.length-1;
+ const tabs=$("#cultureTabs"),act=$("#cultureTabs .culture-tab.active");
+ if(tabs&&act&&tabs.clientWidth){const tr=tabs.getBoundingClientRect(),ar=act.getBoundingClientRect();if(ar.left<tr.left)tabs.scrollLeft=Math.max(0,tabs.scrollLeft-(tr.left-ar.left)-4);else if(ar.right>tr.right)tabs.scrollLeft+=(ar.right-tr.right)+4;}
 }
 function renderAll(){const _st=station();document.body.style.setProperty('--accent',_st.color);document.body.style.setProperty('--c1',_st.soft);renderJourney();renderDeck();renderCulture();}
 renderAll();renderCats();renderScript();setCatStatus(missionCatsEdited()?"✓ 已保存":"");loadMissionCloud();loadDeckCloud();

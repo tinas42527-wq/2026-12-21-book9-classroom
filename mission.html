@@ -1820,10 +1820,10 @@ function renderDeckEditor(){
    +'<div class="row" style="margin-top:8px"><div class="mfield"><label>'+(isQ?"內容（情境題目）":"內容（參考答案注意事項）")
    +'</label><textarea oninput="draftCard(\''+s.key+"',"+idx+',\'body\',this.value)">'+esc(c.body)+"</textarea></div></div>"
    +'<div class="row" style="margin-top:8px">'
-   +'<div class="mfield"><label>'+(isQ?"題目附帶手語句子（可留空，顯示參考答案時一起出現）":"手語句子（gloss，可留空）")
+   +(isQ?"":'<div class="mfield"><label>手語句子（gloss，可留空）'
    +'</label><input value="'+esc(c.gloss||"")+'" oninput="draftCard(\''+s.key+"',"+idx+',\'gloss\',this.value)"></div>'
-   +'<div class="mfield"><label>'+(isQ?"題目附帶中文翻譯（可留空）":"中文翻譯（可留空）")
-   +'</label><input value="'+esc(c.trans||"")+'" oninput="draftCard(\''+s.key+"',"+idx+',\'trans\',this.value)"></div>'
+   +'<div class="mfield"><label>中文翻譯（可留空）'
+   +'</label><input value="'+esc(c.trans||"")+'" oninput="draftCard(\''+s.key+"',"+idx+',\'trans\',this.value)"></div>')
    +'<div class="mfield"><label>提示（可留空）</label><input value="'+esc(c.hint||"")+'" oninput="draftCard(\''+s.key+"',"+idx+',\'hint\',this.value)"></div>'
    +"</div></div>";};
  const secHtml=(kind,items)=>{

@@ -4369,4 +4369,139 @@ btn.onclick=function(){
 document.addEventListener("fullscreenchange",sync);
 document.addEventListener("webkitfullscreenchange",sync);
 sync();})();
-</script></body></html>
+</script><style>
+/* 句型黑板圖同尺寸＋彈窗中途編輯（第9冊單元1） */
+html body #slotPop .actpop-card img.pat-board-img{width:100%!important;height:auto!important;aspect-ratio:619/342!important;max-height:min(42dvh,calc(94dvh - 420px))!important;object-fit:contain!important;background:#fff!important;margin:10px auto 0!important}
+@media(max-width:640px){html body #slotPop .actpop-card img.pat-board-img{max-height:min(34dvh,calc(94dvh - 450px))!important}}
+#slotPop .pop-pat-tools{display:flex;justify-content:flex-end;margin-top:8px}
+#slotPop .pop-pat-tools button{min-height:32px;padding:4px 10px;font-size:13.5px}
+#slotPop .pop-pat-edit{text-align:left;margin-top:12px}
+#slotPop .pop-pat-edit .patimgtools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#slotPop .pop-pat-edit .patimgtools button,#slotPop .pop-pat-edit .patimgtools .imgbtn{min-height:32px;padding:5px 12px;font-size:13.5px;border-radius:999px;cursor:pointer}
+#slotPop .pop-pat-formula{margin-top:10px;padding-bottom:10px}
+</style>
+<script>
+/* 句型彈窗中途編輯：公式/例句/換黑板圖/例句圖，保存走既有句型雲端（含教室分流）。
+   黑板圖以 boardImgId 存雲端圖庫引用，不複製大檔；還原預設句型會一併回預設黑板。 */
+var popPatEditing=false,popPatMsg="",_popPatStep=null;
+normPattern=function(v){if(!v||typeof v!=="object"||v.deleted||v.gone)return null;
+ var formula=String(v.formula||"").trim();if(!formula)return null;
+ var raw=Array.isArray(v.examples)?v.examples
+  :(v.examples&&typeof v.examples==="object"?Object.keys(v.examples).sort((a,b)=>a-b).map(k=>v.examples[k]):[]);
+ var examples=raw.map(function(e){
+   var g="",z="",imgId="";
+   if(Array.isArray(e)){g=e[0];z=e[1];imgId=e[2]||"";}
+   else if(e&&typeof e==="object"){g=e.g;z=e.z;imgId=e.imgId||"";}
+   else return null;
+   g=String(g||"").trim();z=String(z||"").trim();imgId=String(imgId||"").trim();
+   if(!/^[A-Za-z0-9_-]{1,80}$/.test(imgId))imgId="";
+   return imgId?[g,z,imgId]:[g,z];})
+  .filter(function(e){return e&&e[0];});
+ var boardImgId=String(v.boardImgId||"").trim();
+ if(!/^[A-Za-z0-9_-]{1,80}$/.test(boardImgId))boardImgId="";
+ return {title:String(v.title||"").trim(),formula:formula,examples:examples,boardImgId:boardImgId};};
+applyPatEdited=function(){patList=DEFAULT_PATTERNS.map(function(p){return {title:p.title,formula:p.formula,examples:p.examples.map(function(e){return e.slice();}),boardImgId:""};});
+ DEFAULT_PATTERNS.forEach(function(_,i){var e=patEdited[i];var np=e&&normPattern(e);if(np)patList[i]=np;});
+ if(patEdited[curPat]&&patEdited[curPat].gone){var a=DEFAULT_PATTERNS.map(function(_,i){return i;}).filter(function(i){return !(patEdited[i]&&patEdited[i].gone);});if(a.length)curPat=a[0];}};
+patIsEdited=function(i){var p=patList[i],d=DEFAULT_PATTERNS[i];if(!p||!d)return false;
+ return JSON.stringify({title:p.title,formula:p.formula,examples:p.examples,boardImgId:p.boardImgId||""})
+  !==JSON.stringify({title:d.title,formula:d.formula,examples:d.examples,boardImgId:""});};
+savePattern=function(note){var i=curPat;if(patEdited[i]&&patEdited[i].gone)return;patDirty[i]=true;
+ var ts=Math.max(Date.now(),((patEdited[i]||{}).ts||0)+1,patCloudTs+1);
+ patEdited[i]=patIsEdited(i)
+  ?{title:patList[i].title,formula:patList[i].formula,boardImgId:patList[i].boardImgId||"",
+    examples:patList[i].examples.map(function(e){return e[2]?{g:e[0],z:e[1],imgId:e[2]}:{g:e[0],z:e[1]};}),ts:ts}
+  :{deleted:true,ts:ts};
+ persistPatterns();patMsg=(note?note+"・":"")+"保存到雲端中…";
+ var _el=document.querySelector("#patMsg");if(_el)_el.textContent=patMsg;
+ var _mk=document.querySelector("#patMark");if(_mk)_mk.textContent=(patEditing&&patIsEdited(i))?"（已修改）":"";
+ renderPatBtns();
+ clearTimeout(patSaveTimer);
+ patSaveTimer=setTimeout(function(){syncPatterns(note);},600);};
+applyPatEdited();renderPattern(curPat);
+function popPatSetMsg(m){popPatMsg=m;var el=document.querySelector("#popPatMsg");if(el)el.textContent=m;}
+function popPatToggle(){popPatEditing=!popPatEditing;popPatMsg="";paintSlotPop();
+ if(popPatEditing){var p=document.querySelector("#slotPop .pop-pat-edit");
+  if(p)p.scrollIntoView({block:"nearest"});}}
+function popPatFormula(v){if(!_popPatStep)return;curPat=_popPatStep.pat;
+ if(v.trim())patField("formula",v,true);
+ var f=document.querySelector("#slotPop .pop-pat-formula");
+ if(f){var d=DEFAULT_PATTERNS[_popPatStep.pat];
+  f.textContent=v;f.style.display=(v.trim()&&v.trim()!==d.formula)?"":"none";}}
+function popPatExample(k,v){if(!_popPatStep||_popPatStep.ex<0)return;curPat=_popPatStep.pat;
+ patExample(_popPatStep.ex,k,v,true);
+ var ex=document.querySelector("#slotPop .actpop-ex");if(!ex)return;
+ if(k==="g"){var g=ex.querySelector(".g");if(g)g.textContent=glossSep(v);}
+ else{var z=ex.querySelector(".z");if(!z){z=document.createElement("div");z.className="z";ex.appendChild(z);}z.textContent=v;}}
+async function popPatUploadBoard(inp){var f=inp.files[0];inp.value="";if(!f||!_popPatStep)return;
+ var pat=_popPatStep.pat,meta=libPracticeMeta("pattern"+(pat+1),0,(PAT_CN[pat]||"句型")+"黑板圖");
+ popPatSetMsg("黑板圖上傳中…");
+ try{var data=await compressPracticeImg(f);
+  var id="im"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  await libPut("/images/"+id+".json",{data:data});
+  await libPut("/imagesIndex/"+id+".json",{id:id,names:[meta.search],src:meta.search+".jpg",
+   legacy:false,book:LIB_BOOK,unit:U.n,category:"practice",section:meta.section,index:0,
+   source:"practice-upload",size:data.length,updatedAt:Date.now(),library:true});
+  patList[pat].boardImgId=id;libCache[id]=data;curPat=pat;
+  savePattern("已換黑板圖");popPatMsg="已換黑板圖・保存到雲端中…";paintSlotPop();
+ }catch(e){popPatSetMsg("黑板圖上傳失敗："+e.message+"，請再試一次");}}
+function popPatLibBoard(){if(!_popPatStep)return;var pat=_popPatStep.pat;
+ var meta=libPracticeMeta("pattern"+(pat+1),0,(PAT_CN[pat]||"句型")+"黑板圖");
+ openLibPicker(meta.search,"pattern",{practice:meta,apply:async function(id,data){
+  patList[pat].boardImgId=id;if(data)libCache[id]=data;curPat=pat;
+  savePattern("已換黑板圖");popPatMsg="已換黑板圖・保存到雲端中…";paintSlotPop();}});}
+function popPatResetBoard(){if(!_popPatStep)return;var pat=_popPatStep.pat;
+ if(!patList[pat].boardImgId)return;
+ patList[pat].boardImgId="";curPat=pat;
+ savePattern("已還原預設黑板圖");popPatMsg="已還原預設黑板圖・保存到雲端中…";paintSlotPop();}
+var _popPatPaint=paintSlotPop;
+paintSlotPop=function(){_popPatPaint();
+ var steps=actPopSteps();if(!steps.length||!slotPopEl)return;
+ var step=steps[Math.max(0,Math.min(steps.length-1,actPopIdx))];
+ if(step.kind!=="patExample"){_popPatStep=null;return;}
+ _popPatStep={pat:step.pat,ex:step.ex};curPat=step.pat;
+ var p=patList[step.pat],e=p.examples[step.ex],card=slotPopEl.querySelector(".actpop-card");
+ if(!card)return;
+ var boardImg=card.querySelector("img.pat-board-img");
+ if(boardImg&&p.boardImgId){var want=p.boardImgId,at=actPopIdx;
+  patImgData(want).then(function(src){
+   if(src&&actPopIdx===at&&boardImg.isConnected)boardImg.src=src;}).catch(function(){});}
+ if(boardImg){var d=DEFAULT_PATTERNS[step.pat];
+  var fd=document.createElement("div");fd.className="actpop-formula pop-pat-formula";
+  fd.textContent=p.formula;
+  fd.style.display=(p.formula.trim()!==d.formula)?"":"none";
+  boardImg.after(fd);}
+ var tools=document.createElement("div");tools.className="pop-pat-tools";
+ tools.innerHTML='<button type="button" class="edit-switch" role="switch" aria-checked="'+(popPatEditing?"true":"false")
+  +'" aria-label="編輯句型開關，目前'+(popPatEditing?"編輯中":"未編輯")+'" onclick="popPatToggle()">'
+  +editSwitchHtml("編輯",popPatEditing)+'</button>';
+ var kicker=card.querySelector(".actpop-kicker");
+ if(kicker)kicker.after(tools);else card.prepend(tools);
+ if(!popPatEditing)return;
+ var panel=document.createElement("div");panel.className="ordedit pop-pat-edit";
+ panel.innerHTML='<b style="color:var(--dark)">編輯'+slotEsc(step.secLabel)+(step.ex>=0?"・例句 "+(step.ex+1):"")+'</b>'
+  +'<label>句型公式</label><input type="text" value="'+lEsc(p.formula)+'" oninput="popPatFormula(this.value)">'
+  +(e?'<label>例句手語語序</label><input type="text" value="'+lEsc(e[0])+'" oninput="popPatExample(\'g\',this.value)">'
+     +'<label>例句中文翻譯（可留空）</label><input type="text" value="'+lEsc(e[1])+'" oninput="popPatExample(\'z\',this.value)">':"")
+  +'<div class="patimgtools"><label class="imgbtn">換黑板圖（上傳）<input type="file" accept="image/*" hidden onchange="popPatUploadBoard(this)"></label>'
+  +'<button type="button" onclick="popPatLibBoard()">從雲端圖庫選黑板圖</button>'
+  +'<button type="button" onclick="popPatResetBoard()"'+(p.boardImgId?"":" disabled")+'>還原預設黑板圖</button></div>'
+  +(e?'<div class="patimgtools"><label class="imgbtn">換例句圖（上傳）<input type="file" accept="image/*" hidden onchange="popPatUploadExImg(this)"></label>'
+     +'<button type="button" onclick="openLibPickerPattern('+step.ex+')">從雲端圖庫選例句圖</button>'
+     +'<button type="button" onclick="popPatRemoveExImg()"'+(e[2]?"":" disabled")+'>移除例句圖</button></div>':"")
+  +'<p class="small" id="popPatMsg" style="font-weight:700;color:var(--dark)">'+slotEsc(popPatMsg||patMsg||"")+'</p>';
+ card.appendChild(panel);
+ panel.querySelectorAll("input").forEach(function(inp){
+  inp.addEventListener("touchstart",function(ev){ev.stopPropagation();},{passive:true});
+  inp.addEventListener("touchend",function(ev){ev.stopPropagation();},{passive:true});});};
+async function popPatUploadExImg(inp){if(!_popPatStep||_popPatStep.ex<0)return;
+ curPat=_popPatStep.pat;await uploadPatImg(inp,_popPatStep.ex);
+ popPatMsg=patMsg;paintSlotPop();}
+function popPatRemoveExImg(){if(!_popPatStep||_popPatStep.ex<0)return;
+ curPat=_popPatStep.pat;removePatImg(_popPatStep.ex);popPatMsg=patMsg;paintSlotPop();}
+document.addEventListener("keydown",function(e){
+ if(!slotPopEl||!slotPopEl.classList.contains("open"))return;
+ var t=e.target;
+ if(t&&slotPopEl.contains(t)&&/INPUT|TEXTAREA|SELECT/.test(t.tagName||""))e.stopPropagation();},true);
+</script>
+</body></html>

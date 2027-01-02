@@ -4519,23 +4519,25 @@ document.addEventListener("keydown",function(e){
 </script>
 
 <style>
-#orderList{margin:12px 0;border:1.5px solid var(--line);border-radius:16px;background:rgba(255,255,255,.75);padding:10px 12px}
-#orderList .olhead{font-weight:900;color:var(--dark);margin:2px 0 8px}
-.olrow{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border-radius:12px;margin:0 0 6px;padding:8px 10px;background:#fff;box-sizing:border-box}
-.olmainbtn{flex:1;min-width:0;display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:transparent;margin:0;padding:0;border-radius:8px}
-.olrow .oledit{flex:0 0 auto;margin:0;padding:5px 12px;font-size:14px}
+#orderList{margin:16px 0;border:1.5px solid var(--line);border-radius:16px;background:rgba(255,255,255,.75);padding:16px}
+#orderList .olhead{font-weight:900;color:var(--dark);margin:4px 0 12px;line-height:1.6}
+.olrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-radius:14px;margin:0 0 10px;padding:14px 16px;background:#fff;box-sizing:border-box}
+#orderList .olmainbtn{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;border:0!important;background:transparent!important;box-shadow:none!important;margin:0;padding:4px 2px!important;border-radius:10px;height:auto!important;min-height:0!important;font-size:16px!important;white-space:normal}
+#orderList .olmainbtn:hover{background:transparent!important}
+#orderList .olrow .oledit{flex:0 0 auto;margin:0;padding:7px 14px!important;font-size:14px!important;height:auto!important;min-height:36px!important}
 .olrow.cur{background:var(--c1);box-shadow:inset 0 0 0 1.5px var(--ac)}
 .olrow.gone{opacity:.55}
 .olnum{flex:0 0 auto;font-weight:900;color:var(--dark);min-width:2.2em}
 .olmain{flex:1;min-width:0}
-.olzh{font-weight:800;color:var(--dark);overflow-wrap:anywhere}
-.olgloss{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.olzh{font-weight:800;color:var(--dark);overflow-wrap:anywhere;line-height:1.6;white-space:normal}
+.olgloss{display:block;margin-top:5px;font-size:14px;color:var(--muted);overflow-wrap:anywhere;line-height:1.6;white-space:normal}
 .olbadge{flex:0 0 auto;font-size:12px;font-weight:900;border-radius:999px;padding:2px 8px;background:#fde68a;color:#7c4a03}
 .olbadge.sim{background:var(--c1);color:var(--dark)}
 .olbadge.goneb{background:#e5e7eb;color:#555}
-.olgroup{font-weight:900;color:var(--dark);font-size:14px;margin:8px 0 4px}
+.olgroup{font-weight:900;color:var(--dark);font-size:14px;margin:14px 0 8px}
 .olrow.ingroup{box-shadow:inset 4px 0 0 var(--ac)}
 .olrow.ingroup.cur{box-shadow:inset 4px 0 0 var(--ac),inset 0 0 0 1.5px var(--ac)}
+@media(max-width:640px){#orderList{padding:12px}.olrow{gap:8px;padding:12px}#orderList .olmainbtn{gap:8px}.olnum{min-width:1.4em}.olbadge{padding:2px 6px}#orderList .olrow .oledit{padding:7px 10px!important}}
 </style>
 <script>
 /* 全部題目列表：一次看完找相似／重複，點一列跳到該題 */

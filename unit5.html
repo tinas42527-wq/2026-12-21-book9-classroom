@@ -4614,7 +4614,7 @@ function editOrderFromList(i){jumpOrderQ(i);
  var zh=document.getElementById("ordZh");if(zh)zh.focus({preventScroll:true});}
 (function(){var _rq=renderQ;renderQ=function(){_rq();if(orderListOpen)renderOrderList();};})();
 </script>
-<!--ordpop-v3 語序編輯只用彈窗（列表編輯＋編輯答案開關都開彈窗，頁面內不展開）＋拖曳排序（第9冊）-->
+<!--ordpop-v4 語序編輯只用彈窗（列表編輯＋編輯答案開關都開彈窗，頁面內不展開）＋拖曳排序（第9冊）-->
 <style>
 #ordPop{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;background:rgba(34,28,41,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px;box-sizing:border-box}
 #ordPop.open{display:flex}
@@ -4634,7 +4634,8 @@ function editOrderFromList(i){jumpOrderQ(i);
 .ordghost{position:fixed;z-index:1500;pointer-events:none;opacity:.92;box-shadow:0 8px 22px rgba(30,27,75,.3);margin:0}
 .ordpreview{font-weight:800;color:var(--dark);margin:6px 0 2px;overflow-wrap:anywhere}
 .ordpreview .small{font-weight:700;color:var(--muted)}
-#orderEditBtn{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+#orderEditBtn{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#orderEditBtn *{pointer-events:none}
 #orderEditBtn.ordsw-drag .es-knob{transition:none!important}
 </style>
 <script>
@@ -4772,7 +4773,8 @@ toggleOrderEdit=function(){
  else ordPopReturnY=null;
  return r;};
 /* 編輯答案開關可拖曳：往右拖開、往左拖關；點按照舊。
-   拖曳中圓鈕跟著手指／滑鼠走，放開才切換，避免拖了卻沒反應。 */
+   放開時先把圓鈕定在目標位置再切換狀態，圓鈕不會先跳回去；
+   拖曳後瀏覽器補送的 click（就算延遲）只吞掉一次，不會把開關切回去。 */
 (function(){
  var sw=document.getElementById("orderEditBtn");if(!sw)return;
  sw.removeAttribute("onclick");
@@ -4780,14 +4782,20 @@ toggleOrderEdit=function(){
  function knob(){return sw.querySelector(".es-knob");}
  function travel(){var tr=sw.querySelector(".es-track"),kn=knob();
   return tr&&kn?Math.max(0,tr.clientWidth-kn.offsetWidth-4):16;}
- function clearDrag(){var kn=knob();
+ function setKnob(px){var kn=knob();
+  if(kn)kn.style.setProperty("transform","translateX("+px+"px)","important");}
+ function releaseKnob(){var kn=knob();
   if(kn)kn.style.removeProperty("transform");
-  sw.classList.remove("ordsw-drag");drag=null;}
+  sw.classList.remove("ordsw-drag");}
  sw.addEventListener("click",function(e){
-  if(suppressClick){e.preventDefault();e.stopPropagation();return;}
+  if(suppressClick&&e.detail>0){suppressClick=false;
+   e.preventDefault();e.stopPropagation();return;}
+  suppressClick=false;
   toggleOrderEdit();});
+ sw.addEventListener("keydown",function(){suppressClick=false;});
  sw.addEventListener("pointerdown",function(e){
   if(e.pointerType==="mouse"&&e.button!==0)return;
+  suppressClick=false;releaseKnob();
   drag={id:e.pointerId,x0:e.clientX,dx:0,moved:false};
   try{sw.setPointerCapture(e.pointerId);}catch(_){}});
  sw.addEventListener("pointermove",function(e){
@@ -4796,19 +4804,21 @@ toggleOrderEdit=function(){
   if(Math.abs(drag.dx)<4&&!drag.moved)return;
   drag.moved=true;e.preventDefault();
   sw.classList.add("ordsw-drag");
-  var t=travel(),base=orderEditing?t:0,
-   pos=Math.max(0,Math.min(t,base+drag.dx)),kn=knob();
-  if(kn)kn.style.setProperty("transform","translateX("+pos+"px)","important");});
+  var t=travel(),base=orderEditing?t:0;
+  setKnob(Math.max(0,Math.min(t,base+drag.dx)));});
  function endDrag(e){
   if(!drag||e.pointerId!==drag.id)return;
-  var dx=drag.dx,moved=drag.moved;clearDrag();
-  if(!moved||Math.abs(dx)<10)return;
-  suppressClick=true;setTimeout(function(){suppressClick=false;},400);
+  var dx=drag.dx,moved=drag.moved;drag=null;
+  if(!moved||Math.abs(dx)<4){releaseKnob();return;}
+  suppressClick=true;
   var wantOpen=dx>0;
-  if(wantOpen!==!!orderEditing)toggleOrderEdit();}
+  if(wantOpen===!!orderEditing){releaseKnob();return;}
+  setKnob(wantOpen?travel():0); /* 先定住圓鈕，避免切換瞬間跳回原位 */
+  toggleOrderEdit();
+  requestAnimationFrame(function(){requestAnimationFrame(releaseKnob);});}
  sw.addEventListener("pointerup",endDrag);
  sw.addEventListener("pointercancel",function(e){
-  if(drag&&e.pointerId===drag.id)clearDrag();});
+  if(drag&&e.pointerId===drag.id){drag=null;releaseKnob();}});
 })();
 /* 彈窗開啟時不跳題，避免編輯框被搬回頁面內或草稿串題 */
 var _moveQ=moveQ;
@@ -4829,5 +4839,5 @@ editOrderFromList=function(i){
  ordPopShow();};
 })();
 </script>
-<!--/ordpop-v3-->
+<!--/ordpop-v4-->
 </body></html>

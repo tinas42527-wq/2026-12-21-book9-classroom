@@ -3457,6 +3457,7 @@ function orderAlive(){return DEFAULT_QUESTIONS.map((_,i)=>i).filter(i=>!orderGon
 function orderFixQi(){const a=orderAlive();if(!a.length)return;
  if(!a.includes(qi)){const nxt=a.find(i=>i>=qi);qi=(nxt===undefined?a[a.length-1]:nxt);}}
 function orderPos(){return orderAlive().indexOf(qi);}
+let orderEditQi=-1,orderEditZh=null;
 normOrderEdited=function(o){const out={};if(!o||typeof o!=="object")return out;
  Object.keys(o).forEach(k=>{const e=o[k];if(!e||typeof e!=="object")return;
   if(e.gone)out[k]={gone:true,ts:e.ts||1};
@@ -3493,6 +3494,14 @@ checkOrder=function(){if(!orderAlive().length){$("#orderMsg").textContent="語�
  else $("#orderMsg").textContent="有 "+right+" 張卡位置正確，再試試看。";};
 moveQ=function(d){const a=orderAlive();if(!a.length)return;
  const pos=a.indexOf(qi);
+ if(orderEditing&&orderEditQi===qi){const zhEl=$("#ordZh");
+  if(zhEl){syncEditToks();
+   const zh=zhEl.value.trim(),toks=editToks.map(t=>t.trim()).filter(Boolean),cur=QUESTIONS[qi];
+   if(zh!==cur.zh||toks.join(" ")!==cur.toks.join(" ")){
+    if(!saveOrderQ(true))return;
+    qi=a[(pos+d+a.length)%a.length];
+    orderEditing=true;setEditSwitch($("#orderEditBtn"),"編輯答案",true,"編輯本題答案");
+    $("#orderEdit").style.display="block";orderEditQi=-1;renderQ();return;}}}
  qi=a[(pos+d+a.length)%a.length];renderQ();};
 toggleOrderEdit=function(){
  if(!orderAlive().length){orderEditing=false;renderQ();return;}
@@ -3503,10 +3512,12 @@ toggleOrderEdit=function(){
  orderFixQi();
  orderEditing=true;setEditSwitch($("#orderEditBtn"),"編輯答案",true,"編輯本題答案");
  $("#qTitle").textContent="第 "+(orderPos()+1)+" / "+orderAlive().length+" 題"+(validQ(orderEdited[qi])?"（已修改）":"");
- $("#orderEdit").style.display="block";editToks=[...QUESTIONS[qi].toks];renderOrderEdit();};
-renderOrderEdit=function(){const q=QUESTIONS[qi];
+ $("#orderEdit").style.display="block";orderEditQi=-1;renderOrderEdit();};
+renderOrderEdit=function(){const q=QUESTIONS[qi],zhEl=$("#ordZh");
+ if(orderEditQi!==qi){editToks=[...q.toks];orderEditQi=qi;orderEditZh=q.zh;}
+ else if(zhEl)orderEditZh=zhEl.value;
  $("#orderEdit").innerHTML='<div class="ordedit"><b style="color:var(--dark)">編輯第 '+(orderPos()+1)+' 題答案</b>'
- +'<label>中文句子</label><input type="text" id="ordZh" value="'+escHtml(q.zh)+'">'
+ +'<label>中文句子</label><input type="text" id="ordZh" value="'+escHtml(orderEditZh==null?q.zh:orderEditZh)+'">'
  +'<label>正確手語語序（詞彙卡可改字、← → 移動、✕ 刪除）</label><div class="ordtoks">'
  +editToks.map((t,k)=>'<span class="ordtok"><button onclick="moveEditTok('+k+',-1)" title="往前移">←</button>'
    +'<input type="text" value="'+escHtml(t)+'" oninput="editTokText('+k+',this.value)" onchange="editTokText('+k+',this.value)">'
@@ -3519,7 +3530,7 @@ renderOrderEdit=function(){const q=QUESTIONS[qi];
  +'<button onclick="resetOrderQ()">還原預設</button> '
  +'<button type="button" class="u1del" onclick="deleteOrderQ()">✕ 刪除本題</button></div>'
  +'</div>';};
-closeOrderEdit=function(){orderEditing=false;setEditSwitch($("#orderEditBtn"),"編輯答案",false,"編輯本題答案");
+closeOrderEdit=function(){orderEditing=false;orderEditQi=-1;orderEditZh=null;setEditSwitch($("#orderEditBtn"),"編輯答案",false,"編輯本題答案");
  const _qt=$("#qTitle"),_a=orderAlive();
  if(_qt)_qt.textContent=_a.length?("第 "+(orderPos()+1)+" / "+_a.length+" 題"):"第 0 / 0 題";
  $("#orderEdit").style.display="none";};

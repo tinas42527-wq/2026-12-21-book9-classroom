@@ -4612,4 +4612,156 @@ function editOrderFromList(i){jumpOrderQ(i);
  var zh=document.getElementById("ordZh");if(zh)zh.focus({preventScroll:true});}
 (function(){var _rq=renderQ;renderQ=function(){_rq();if(orderListOpen)renderOrderList();};})();
 </script>
+<!--ordpop-v1 語序列表編輯彈窗＋拖曳排序（第9冊）-->
+<style>
+#ordPop{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;background:rgba(34,28,41,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px;box-sizing:border-box}
+#ordPop.open{display:flex}
+#ordPopCard{background:#fff;border-radius:18px;width:min(580px,96vw);max-height:92dvh;overflow:auto;box-shadow:0 18px 50px rgba(30,27,75,.35);padding:4px 14px 14px;box-sizing:border-box}
+#ordPopHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px 0}
+#ordPopHead .small{font-weight:800;color:var(--muted)}
+#ordPopClose{flex:0 0 auto;width:36px;height:36px;padding:0;border-radius:50%;font-size:17px;line-height:1}
+#ordPopCard .ordedit{margin:8px 0 0}
+#orderEdit .ordtok{gap:4px;padding:4px 6px 4px 2px}
+#orderEdit .ordtok input{min-width:0}
+.orddrag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:19px;line-height:1;color:var(--muted);padding:9px 7px;border-radius:999px}
+.orddrag:active{cursor:grabbing}
+.orddrag:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#orderEdit .ordtok.dragging{opacity:.35}
+#orderEdit .ordtok.dropbefore{box-shadow:-4px 0 0 0 var(--ac)}
+#orderEdit .ordtok.dropafter{box-shadow:4px 0 0 0 var(--ac)}
+.ordghost{position:fixed;z-index:1500;pointer-events:none;opacity:.92;box-shadow:0 8px 22px rgba(30,27,75,.3);margin:0}
+.ordpreview{font-weight:800;color:var(--dark);margin:6px 0 2px;overflow-wrap:anywhere}
+.ordpreview .small{font-weight:700;color:var(--muted)}
+</style>
+<script>
+/* 語序編輯：列表按「編輯」跳彈窗；正確語序拖曳 ⠿ 排序，不用箭頭。
+   編輯框本體（#orderEdit）搬進彈窗，儲存／刪除／還原／取消後搬回原位，
+   既有儲存、雲端、?room=、刪除到零邏輯全部沿用。 */
+(function(){
+var pop=null,popBody=null,ordPopOpen=false,ordPopReturnY=null,ordHome=null;
+function ordTokW(t){return Math.max(3,String(t||"").length*1.15+0.8)+"em";}
+function ordPreview(){var p=document.getElementById("ordPreview");if(!p)return;
+ syncEditToks();var toks=editToks.map(function(t){return t.trim();}).filter(Boolean);
+ p.innerHTML='<span class="small">語序預覽：</span>'+escHtml(glossSep(toks.join(" ")));}
+window.ordTokInput=function(k,inp){editTokText(k,inp.value);inp.style.width=ordTokW(inp.value);ordPreview();};
+window.ordDragKey=function(e,k){
+ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+ e.preventDefault();var d=e.key==="ArrowLeft"?-1:1;moveEditTok(k,d);
+ var h=document.querySelectorAll("#orderEdit .orddrag")[k+d];if(h)h.focus();};
+window.ordDragDown=function(e,k){
+ if(e.pointerType==="mouse"&&e.button!==0)return;
+ e.preventDefault();
+ var chip=e.currentTarget.closest(".ordtok");if(!chip)return;
+ var startX=e.clientX,startY=e.clientY,active=false,ghost=null,id=e.pointerId;
+ function chips(){return Array.prototype.slice.call(document.querySelectorAll("#orderEdit .ordtok"));}
+ function dropAt(x,y){var cs=chips();
+  for(var i=0;i<cs.length;i++){var r=cs[i].getBoundingClientRect();
+   if(y<r.top)return i;
+   if(y<=r.bottom&&x<r.left+r.width/2)return i;}
+  return cs.length;}
+ function mark(at){var cs=chips();cs.forEach(function(c,i){
+  c.classList.toggle("dropbefore",i===at);
+  c.classList.toggle("dropafter",at>=cs.length&&i===cs.length-1);});}
+ function clearMark(){chips().forEach(function(c){c.classList.remove("dropbefore","dropafter");});}
+ function move(ev){if(ev.pointerId!==id)return;
+  if(!active){if(Math.hypot(ev.clientX-startX,ev.clientY-startY)<6)return;
+   active=true;ghost=chip.cloneNode(true);ghost.classList.add("ordghost");
+   var gi=ghost.querySelector("input"),ci=chip.querySelector("input");
+   if(gi&&ci)gi.value=ci.value;
+   ghost.style.width=chip.getBoundingClientRect().width+"px";
+   document.body.appendChild(ghost);chip.classList.add("dragging");}
+  ev.preventDefault();
+  ghost.style.left=(ev.clientX-ghost.offsetWidth/2)+"px";
+  ghost.style.top=(ev.clientY-ghost.offsetHeight/2)+"px";
+  mark(dropAt(ev.clientX,ev.clientY));}
+ function up(ev){document.removeEventListener("pointermove",move);
+  document.removeEventListener("pointerup",up);
+  document.removeEventListener("pointercancel",up);
+  if(!active)return;
+  var at=dropAt(ev.clientX,ev.clientY);
+  clearMark();chip.classList.remove("dragging");if(ghost)ghost.remove();
+  if(at!==k&&at!==k+1){syncEditToks();
+   var it=editToks.splice(k,1)[0];if(at>k)at--;editToks.splice(at,0,it);
+   renderOrderEdit();}}
+ document.addEventListener("pointermove",move,{passive:false});
+ document.addEventListener("pointerup",up);
+ document.addEventListener("pointercancel",up);};
+/* 編輯框改拖曳排序（彈窗與開關開啟的編輯框共用同一份）。
+   原編輯狀態變數在刪除功能 IIFE 內拿不到，這裡自己記一份：
+   開啟編輯時重置，同一題重繪（拖曳／增刪詞）保留打到一半的中文。 */
+var myEditQi=-1,myEditZh=null;
+function ordPos(){var a=(window.__u1del&&__u1del.orderAlive)?__u1del.orderAlive():null;
+ var p=a?a.indexOf(qi):-1;return p<0?qi:p;}
+renderOrderEdit=function(){var q=QUESTIONS[qi],zhEl=document.getElementById("ordZh");
+ if(myEditQi!==qi){editToks=q.toks.slice();myEditQi=qi;myEditZh=q.zh;}
+ else if(zhEl)myEditZh=zhEl.value;
+ document.getElementById("orderEdit").innerHTML='<div class="ordedit"><b style="color:var(--dark)">編輯第 '+(ordPos()+1)+' 題答案</b>'
+ +'<label>中文句子</label><input type="text" id="ordZh" value="'+escHtml(myEditZh==null?q.zh:myEditZh)+'">'
+ +'<label>正確手語語序（拖曳 ⠿ 排序、詞彙可改字、✕ 刪除）</label><div class="ordtoks">'
+ +editToks.map(function(t,k){return '<span class="ordtok">'
+   +'<span class="orddrag" tabindex="0" role="button" aria-label="拖曳排序：'+escHtml(t)+'" title="拖曳排序（聚焦後也可按 ← →）" onpointerdown="ordDragDown(event,'+k+')" onkeydown="ordDragKey(event,'+k+')">⠿</span>'
+   +'<input type="text" style="width:'+ordTokW(t)+'" value="'+escHtml(t)+'" oninput="ordTokInput('+k+',this)" onchange="editTokText('+k+',this.value)">'
+   +'<button type="button" onclick="delEditTok('+k+')" title="刪除這個詞">✕</button></span>';}).join("")
+ +'</div><div class="ordpreview" id="ordPreview"></div>'
+ +'<div class="ordadd"><input type="text" id="ordNewTok" placeholder="新增詞彙（可一次輸入多個，用空白分開）">'
+ +'<button type="button" onclick="addEditTok()">＋新增詞彙</button></div>'
+ +'<p class="small" id="ordEditMsg" style="font-weight:700;color:var(--dark)"></p>'
+ +'<div><button type="button" class="primary" onclick="saveOrderQ()">儲存本題答案</button>'
+ +'<button type="button" onclick="resetOrderQ()">還原預設</button> '
+ +'<button type="button" class="u1del" onclick="deleteOrderQ()">✕ 刪除本題</button></div>'
+ +'</div>';
+ ordPreview();};
+function ordDirty(){var zhEl=document.getElementById("ordZh");if(!zhEl)return false;
+ syncEditToks();
+ var zh=zhEl.value.trim(),
+  toks=editToks.map(function(t){return t.trim();}).filter(Boolean),
+  cur=QUESTIONS[qi];
+ return zh!==cur.zh||toks.join(" ")!==cur.toks.join(" ");}
+function ordPopBuild(){if(pop)return;
+ pop=document.createElement("div");pop.id="ordPop";
+ pop.innerHTML='<div id="ordPopCard" role="dialog" aria-modal="true" aria-label="編輯本題答案">'
+  +'<div id="ordPopHead"><span class="small">拖曳 ⠿ 排序・改完按「儲存本題答案」</span>'
+  +'<button type="button" id="ordPopClose" aria-label="關閉編輯">✕</button></div>'
+  +'<div id="ordPopBody"></div></div>';
+ document.body.appendChild(pop);popBody=pop.querySelector("#ordPopBody");
+ pop.addEventListener("pointerdown",function(e){if(e.target===pop)ordPopCancel();});
+ pop.querySelector("#ordPopClose").onclick=function(){ordPopCancel();};
+ document.addEventListener("keydown",function(e){
+  if(ordPopOpen&&e.key==="Escape")ordPopCancel();});}
+function ordPopShow(){ordPopBuild();
+ var ed=document.getElementById("orderEdit");if(!ed)return;
+ if(!ordHome){ordHome=document.createComment("orderEdit-home");
+  ed.parentNode.insertBefore(ordHome,ed);}
+ popBody.appendChild(ed);ed.style.display="block";
+ pop.classList.add("open");ordPopOpen=true;
+ document.documentElement.style.overflow="hidden";}
+function ordPopHide(){if(!pop||!ordPopOpen)return;
+ var ed=document.getElementById("orderEdit");
+ if(ed&&ordHome&&ordHome.parentNode)
+  ordHome.parentNode.insertBefore(ed,ordHome.nextSibling);
+ pop.classList.remove("open");ordPopOpen=false;
+ document.documentElement.style.overflow="";
+ if(ordPopReturnY!=null){window.scrollTo(0,ordPopReturnY);ordPopReturnY=null;}}
+function ordPopCancel(){
+ if(ordDirty()&&!confirm("還沒儲存，確定離開編輯？\n按「取消」繼續編輯。"))return;
+ closeOrderEdit();}
+var _toggleOrderEdit=toggleOrderEdit;
+toggleOrderEdit=function(){if(!orderEditing)myEditQi=-1;return _toggleOrderEdit();};
+var _closeOrderEdit=closeOrderEdit;
+closeOrderEdit=function(){_closeOrderEdit();ordPopHide();};
+var _saveOrderQ=saveOrderQ;
+saveOrderQ=function(fromFinish){
+ var was=ordPopOpen,y=ordPopReturnY,r=_saveOrderQ(fromFinish);
+ if(was&&r&&y!=null)window.scrollTo(0,y);
+ return r;};
+editOrderFromList=function(i){
+ ordPopReturnY=window.scrollY;
+ jumpOrderQ(i);
+ if(qi!==i){ordPopReturnY=null;return;}
+ if(!orderEditing)toggleOrderEdit();
+ if(!orderEditing){ordPopReturnY=null;return;}
+ ordPopShow();};
+})();
+</script>
+<!--/ordpop-v1-->
 </body></html>

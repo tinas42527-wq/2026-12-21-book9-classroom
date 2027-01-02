@@ -4533,6 +4533,9 @@ document.addEventListener("keydown",function(e){
 .olbadge{flex:0 0 auto;font-size:12px;font-weight:900;border-radius:999px;padding:2px 8px;background:#fde68a;color:#7c4a03}
 .olbadge.sim{background:var(--c1);color:var(--dark)}
 .olbadge.goneb{background:#e5e7eb;color:#555}
+.olgroup{font-weight:900;color:var(--dark);font-size:14px;margin:8px 0 4px}
+.olrow.ingroup{box-shadow:inset 4px 0 0 var(--ac)}
+.olrow.ingroup.cur{box-shadow:inset 4px 0 0 var(--ac),inset 0 0 0 1.5px var(--ac)}
 </style>
 <script>
 /* 全部題目列表：一次看完找相似／重複，點一列跳到該題 */
@@ -4545,23 +4548,40 @@ function olSim(a,b){var A={},B={},inter=0,uni=0;a.toks.forEach(function(t){A[t]=
  Object.keys(B).forEach(function(t){if(!(t in A))uni+=B[t];});
  return uni?inter/uni:0;}
 function renderOrderList(){var box=document.getElementById("orderList");if(!box)return;
- var alive=olAlive(),dup={},sim={},groups={};
+ var alive=olAlive(),dup={},sim={},groups={},adj={};
  alive.forEach(function(i){var k=olNormZh(QUESTIONS[i].zh)+"|"+QUESTIONS[i].toks.join(" ");
-  (groups[k]=groups[k]||[]).push(i);});
+  (groups[k]=groups[k]||[]).push(i);adj[i]=[];});
  var dupGroups=0;
  Object.keys(groups).forEach(function(k){if(groups[k].length>1){dupGroups++;groups[k].forEach(function(i){dup[i]=1;});}});
- alive.forEach(function(i,x){alive.forEach(function(j,y){if(y<=x||dup[i]&&dup[j])return;
-  if(olNormZh(QUESTIONS[i].zh)===olNormZh(QUESTIONS[j].zh)||olSim(QUESTIONS[i],QUESTIONS[j])>=0.6){sim[i]=1;sim[j]=1;}});});
+ alive.forEach(function(i,x){alive.forEach(function(j,y){if(y<=x)return;
+  var same=olNormZh(QUESTIONS[i].zh)===olNormZh(QUESTIONS[j].zh),like=same||olSim(QUESTIONS[i],QUESTIONS[j])>=0.6;
+  if(like){adj[i].push(j);adj[j].push(i);
+   if(!(dup[i]&&dup[j])){sim[i]=1;sim[j]=1;}}});});
  var simCount=Object.keys(sim).length;
- var h='<div class="olhead">全部題目（'+alive.length+' 題）'+(dupGroups?'・完全重複 '+dupGroups+' 組':'')+(simCount?'・很像 '+simCount+' 題':'')+'・點一列跳到該題・按「編輯」直接修正答案</div>';
- h+=alive.map(function(i,pos){var q=QUESTIONS[i];
-  return '<div class="olrow'+(i===qi?' cur':'')+'"><button type="button" class="olmainbtn" onclick="jumpOrderQ('+i+')">'
+ /* 很像／重複的題目用關係圖分組，放一起方便比較編輯 */
+ var seen={},comps=[];
+ alive.forEach(function(i){if(seen[i])return;var comp=[],stack=[i];seen[i]=1;
+  while(stack.length){var n=stack.pop();comp.push(n);
+   adj[n].forEach(function(m){if(!seen[m]){seen[m]=1;stack.push(m);}});}
+  comp.sort(function(a,b){return alive.indexOf(a)-alive.indexOf(b);});comps.push(comp);});
+ var grouped=comps.filter(function(c){return c.length>1;});
+ var singles=comps.filter(function(c){return c.length===1;}).map(function(c){return c[0];});
+ function rowHtml(i,ingroup){var q=QUESTIONS[i],pos=alive.indexOf(i);
+  return '<div class="olrow'+(ingroup?' ingroup':'')+(i===qi?' cur':'')+'"><button type="button" class="olmainbtn" onclick="jumpOrderQ('+i+')">'
    +'<span class="olnum">'+(pos+1)+'</span><span class="olmain"><span class="olzh">'+escHtml(q.zh)+'</span>'
    +(validQ(orderEdited[i])?' <span class="olbadge sim">已修改</span>':'')
    +'<br><span class="olgloss">'+escHtml(glossSep(q.toks.join(" ")))+'</span></span>'
    +(dup[i]?'<span class="olbadge">重複</span>':(sim[i]?'<span class="olbadge sim">很像</span>':''))
    +(i===qi?'<span class="olbadge sim">目前</span>':'')+'</button>'
-   +'<button type="button" class="oledit" onclick="editOrderFromList('+i+')">編輯</button></div>';}).join("");
+   +'<button type="button" class="oledit" onclick="editOrderFromList('+i+')">編輯</button></div>';}
+ var h='<div class="olhead">全部題目（'+alive.length+' 題）'+(dupGroups?'・完全重複 '+dupGroups+' 組':'')+(simCount?'・很像 '+simCount+' 題':'')+(grouped.length?'・很像的已放一起':'')+'・點一列跳到該題・按「編輯」直接修正答案</div>';
+ if(grouped.length){
+  h+='<div class="olhead">🔎 很像／重複的題目（放一起方便比較編輯）</div>';
+  grouped.forEach(function(comp,gi){
+   h+='<div class="olgroup">第 '+(gi+1)+' 組（'+comp.length+' 題）</div>'
+    +comp.map(function(i){return rowHtml(i,true);}).join("");});
+  if(singles.length)h+='<div class="olhead">其他題目</div>';}
+ h+=singles.map(function(i){return rowHtml(i,false);}).join("");
  var gone=DEFAULT_QUESTIONS.map(function(_,i){return i;}).filter(function(i){return olGone(i);});
  if(gone.length)h+='<div class="olhead">已刪除（'+gone.length+' 題）</div>'+gone.map(function(i){
   return '<div class="olrow gone"><span class="olnum">—</span><span class="olmain"><span class="olzh">'+escHtml(QUESTIONS[i].zh)+'</span><br><span class="olgloss">'+escHtml(glossSep(QUESTIONS[i].toks.join(" ")))+'</span></span><span class="olbadge goneb">已刪除</span></div>';}).join("");

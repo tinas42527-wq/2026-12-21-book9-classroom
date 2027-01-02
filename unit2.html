@@ -4572,7 +4572,16 @@ function toggleOrderList(){orderListOpen=!orderListOpen;
  if(orderListOpen)renderOrderList();}
 function jumpOrderQ(i){var a=olAlive(),pos=a.indexOf(qi),tgt=a.indexOf(i);
  if(tgt<0)return;
- if(tgt!==pos)moveQ(tgt-pos);
+ if(tgt!==pos){
+  if(orderEditing&&typeof orderEditQi==="undefined"){
+   /* 編輯框不會跟著跳題的冊別：先存回原題再跳，避免串題存錯；沒改過直接關閉不寫入 */
+   var zhEl=document.getElementById("ordZh");
+   if(zhEl&&typeof syncEditToks==="function"){syncEditToks();
+    var zh=zhEl.value.trim(),toks=editToks.map(function(t){return t.trim();}).filter(Boolean),cur=QUESTIONS[qi];
+    if(zh===cur.zh&&toks.join(" ")===cur.toks.join(" ")){if(typeof closeOrderEdit==="function")closeOrderEdit();else toggleOrderEdit();}
+    else{toggleOrderEdit();if(orderEditing)return;}}
+   else{toggleOrderEdit();if(orderEditing)return;}}
+  moveQ(tgt-pos);}
  if(orderListOpen)renderOrderList();
  var z=document.getElementById("qZh");if(z&&z.scrollIntoView)z.scrollIntoView({block:"center"});}
 function editOrderFromList(i){jumpOrderQ(i);

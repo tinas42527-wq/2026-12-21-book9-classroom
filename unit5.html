@@ -4614,15 +4614,8 @@ function editOrderFromList(i){jumpOrderQ(i);
  var zh=document.getElementById("ordZh");if(zh)zh.focus({preventScroll:true});}
 (function(){var _rq=renderQ;renderQ=function(){_rq();if(orderListOpen)renderOrderList();};})();
 </script>
-<!--ordpop-v4 語序編輯只用彈窗（列表編輯＋編輯答案開關都開彈窗，頁面內不展開）＋拖曳排序（第9冊）-->
+<!--ordpop-v5 語序編輯比照其他冊：開關點按切換、編輯框頁面內展開；正確語序拖曳排序（第9冊）-->
 <style>
-#ordPop{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;background:rgba(34,28,41,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px;box-sizing:border-box}
-#ordPop.open{display:flex}
-#ordPopCard{background:#fff;border-radius:18px;width:min(580px,96vw);max-height:92dvh;overflow:auto;box-shadow:0 18px 50px rgba(30,27,75,.35);padding:4px 14px 14px;box-sizing:border-box}
-#ordPopHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px 0}
-#ordPopHead .small{font-weight:800;color:var(--muted)}
-#ordPopClose{flex:0 0 auto;width:36px;height:36px;padding:0;border-radius:50%;font-size:17px;line-height:1}
-#ordPopCard .ordedit{margin:8px 0 0}
 #orderEdit .ordtok{gap:4px;padding:4px 6px 4px 2px}
 #orderEdit .ordtok input{min-width:0}
 .orddrag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:19px;line-height:1;color:var(--muted);padding:9px 7px;border-radius:999px}
@@ -4634,15 +4627,12 @@ function editOrderFromList(i){jumpOrderQ(i);
 .ordghost{position:fixed;z-index:1500;pointer-events:none;opacity:.92;box-shadow:0 8px 22px rgba(30,27,75,.3);margin:0}
 .ordpreview{font-weight:800;color:var(--dark);margin:6px 0 2px;overflow-wrap:anywhere}
 .ordpreview .small{font-weight:700;color:var(--muted)}
-#orderEditBtn{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-#orderEditBtn *{pointer-events:none}
-#orderEditBtn.ordsw-drag .es-knob{transition:none!important}
+#orderEditBtn .es-track{width:36px!important;height:20px!important}
+#orderEditBtn .es-knob{width:16px!important;height:16px!important;left:2px!important;top:2px!important}
+#orderEditBtn[aria-checked="true"] .es-knob{transform:translateX(16px)!important}
+#orderEditBtn[aria-checked="false"] .es-knob{transform:translateX(0)!important}
 </style>
 <script>
-/* 語序編輯：只留彈窗——列表按「編輯」與「編輯答案」開關都跳彈窗，
-   頁面內不再展開編輯框（避免與彈窗重複）；正確語序拖曳 ⠿ 排序，不用箭頭。
-   編輯框本體（#orderEdit）搬進彈窗，儲存／刪除／還原／取消後搬回原位，
-   既有儲存、雲端、?room=、刪除到零邏輯全部沿用。 */
 (function(){
 var pop=null,popBody=null,ordPopOpen=false,ordPopReturnY=null,ordHome=null;
 function ordTokW(t){return Math.max(3,String(t||"").length*1.15+0.8)+"em";}
@@ -4692,7 +4682,7 @@ window.ordDragDown=function(e,k){
  document.addEventListener("pointermove",move,{passive:false});
  document.addEventListener("pointerup",up);
  document.addEventListener("pointercancel",up);};
-/* 編輯框改拖曳排序（只有彈窗這一份）。
+/* 編輯框改拖曳排序（頁面內一份，比照其他冊）。
    原編輯狀態變數在刪除功能 IIFE 內拿不到，這裡自己記一份：
    開啟編輯時重置，同一題重繪（拖曳／增刪詞）保留打到一半的中文。 */
 var myEditQi=-1,myEditZh=null;
@@ -4717,127 +4707,12 @@ renderOrderEdit=function(){var q=QUESTIONS[qi],zhEl=document.getElementById("ord
  +'<button type="button" class="u1del" onclick="deleteOrderQ()">✕ 刪除本題</button></div>'
  +'</div>';
  ordPreview();};
-function ordDirty(){var zhEl=document.getElementById("ordZh");if(!zhEl)return false;
- syncEditToks();
- var zh=zhEl.value.trim(),
-  toks=editToks.map(function(t){return t.trim();}).filter(Boolean),
-  cur=QUESTIONS[qi];
- return zh!==cur.zh||toks.join(" ")!==cur.toks.join(" ");}
-function ordPopBuild(){if(pop)return;
- pop=document.createElement("div");pop.id="ordPop";
- pop.innerHTML='<div id="ordPopCard" role="dialog" aria-modal="true" aria-label="編輯本題答案">'
-  +'<div id="ordPopHead"><span class="small">拖曳 ⠿ 排序・改完按「儲存本題答案」</span>'
-  +'<button type="button" id="ordPopClose" aria-label="關閉編輯">✕</button></div>'
-  +'<div id="ordPopBody"></div></div>';
- document.body.appendChild(pop);popBody=pop.querySelector("#ordPopBody");
- pop.addEventListener("pointerdown",function(e){if(e.target===pop)ordPopCancel();});
- pop.querySelector("#ordPopClose").onclick=function(){ordPopCancel();};
- document.addEventListener("keydown",function(e){
-  if(ordPopOpen&&e.key==="Escape")ordPopCancel();});}
-function ordPopShow(){ordPopBuild();
- var ed=document.getElementById("orderEdit");if(!ed)return;
- if(!ordHome){ordHome=document.createComment("orderEdit-home");
-  ed.parentNode.insertBefore(ordHome,ed);}
- popBody.appendChild(ed);ed.style.display="block";
- pop.classList.add("open");ordPopOpen=true;
- document.documentElement.style.overflow="hidden";}
-function ordPopHide(){if(!pop||!ordPopOpen)return;
- var ed=document.getElementById("orderEdit");
- if(ed&&ordHome&&ordHome.parentNode)
-  ordHome.parentNode.insertBefore(ed,ordHome.nextSibling);
- pop.classList.remove("open");ordPopOpen=false;
- document.documentElement.style.overflow="";
- if(ordPopReturnY!=null){window.scrollTo(0,ordPopReturnY);ordPopReturnY=null;}}
-function ordPopCancel(){
- if(ordDirty()&&!confirm("還沒儲存，確定離開編輯？\n按「取消」繼續編輯。"))return;
- closeOrderEdit();}
+/* 開關比照其他冊：單純點按 toggleOrderEdit，不攔截 pointer、不跳彈窗，
+   開了就停在「開」（圓鈕右移、變色），再按一次儲存並關閉。
+   只在開啟前重置草稿題號，避免重開同一題拿到舊草稿。 */
 var _toggleOrderEdit=toggleOrderEdit;
-toggleOrderEdit=function(){
- if(orderEditing){
-  if(!ordPopOpen){ordPopShow();return;} /* 狀態不同步時重開彈窗，不讓開關卡住 */
-  return _toggleOrderEdit(); /* 完成編輯即儲存並關彈窗 */}
- if(!QUESTIONS.length||!QUESTIONS[qi]){
-  orderEditing=false;
-  setEditSwitch(document.getElementById("orderEditBtn"),"編輯答案",false,"編輯本題答案");
-  var m=document.getElementById("orderMsg");
-  if(m)m.textContent="語序練習目前沒有題目，按「還原預設」可救回。";
-  return;}
- myEditQi=-1;
- if(ordPopReturnY==null)ordPopReturnY=window.scrollY;
- var r;
- try{r=_toggleOrderEdit();}
- catch(err){orderEditing=false;ordPopReturnY=null;
-  setEditSwitch(document.getElementById("orderEditBtn"),"編輯答案",false,"編輯本題答案");
-  return;}
- if(orderEditing)ordPopShow(); /* 開關開啟也進彈窗，頁面內不展開 */
- else ordPopReturnY=null;
- return r;};
-/* 編輯答案開關可拖曳：往右拖開、往左拖關；點按照舊。
-   放開時先把圓鈕定在目標位置再切換狀態，圓鈕不會先跳回去；
-   拖曳後瀏覽器補送的 click（就算延遲）只吞掉一次，不會把開關切回去。 */
-(function(){
- var sw=document.getElementById("orderEditBtn");if(!sw)return;
- sw.removeAttribute("onclick");
- var drag=null,suppressClick=false;
- function knob(){return sw.querySelector(".es-knob");}
- function travel(){var tr=sw.querySelector(".es-track"),kn=knob();
-  return tr&&kn?Math.max(0,tr.clientWidth-kn.offsetWidth-4):16;}
- function setKnob(px){var kn=knob();
-  if(kn)kn.style.setProperty("transform","translateX("+px+"px)","important");}
- function releaseKnob(){var kn=knob();
-  if(kn)kn.style.removeProperty("transform");
-  sw.classList.remove("ordsw-drag");}
- sw.addEventListener("click",function(e){
-  if(suppressClick&&e.detail>0){suppressClick=false;
-   e.preventDefault();e.stopPropagation();return;}
-  suppressClick=false;
-  toggleOrderEdit();});
- sw.addEventListener("keydown",function(){suppressClick=false;});
- sw.addEventListener("pointerdown",function(e){
-  if(e.pointerType==="mouse"&&e.button!==0)return;
-  suppressClick=false;releaseKnob();
-  drag={id:e.pointerId,x0:e.clientX,dx:0,moved:false};
-  try{sw.setPointerCapture(e.pointerId);}catch(_){}});
- sw.addEventListener("pointermove",function(e){
-  if(!drag||e.pointerId!==drag.id)return;
-  drag.dx=e.clientX-drag.x0;
-  if(Math.abs(drag.dx)<4&&!drag.moved)return;
-  drag.moved=true;e.preventDefault();
-  sw.classList.add("ordsw-drag");
-  var t=travel(),base=orderEditing?t:0;
-  setKnob(Math.max(0,Math.min(t,base+drag.dx)));});
- function endDrag(e){
-  if(!drag||e.pointerId!==drag.id)return;
-  var dx=drag.dx,moved=drag.moved;drag=null;
-  if(!moved||Math.abs(dx)<4){releaseKnob();return;}
-  suppressClick=true;
-  var wantOpen=dx>0;
-  if(wantOpen===!!orderEditing){releaseKnob();return;}
-  setKnob(wantOpen?travel():0); /* 先定住圓鈕，避免切換瞬間跳回原位 */
-  toggleOrderEdit();
-  requestAnimationFrame(function(){requestAnimationFrame(releaseKnob);});}
- sw.addEventListener("pointerup",endDrag);
- sw.addEventListener("pointercancel",function(e){
-  if(drag&&e.pointerId===drag.id){drag=null;releaseKnob();}});
-})();
-/* 彈窗開啟時不跳題，避免編輯框被搬回頁面內或草稿串題 */
-var _moveQ=moveQ;
-moveQ=function(d){if(ordPopOpen)return;return _moveQ(d);};
-var _closeOrderEdit=closeOrderEdit;
-closeOrderEdit=function(){_closeOrderEdit();ordPopHide();};
-var _saveOrderQ=saveOrderQ;
-saveOrderQ=function(fromFinish){
- var was=ordPopOpen,y=ordPopReturnY,r=_saveOrderQ(fromFinish);
- if(was&&r&&y!=null)window.scrollTo(0,y);
- return r;};
-editOrderFromList=function(i){
- ordPopReturnY=window.scrollY;
- jumpOrderQ(i);
- if(qi!==i){ordPopReturnY=null;return;}
- if(!orderEditing)toggleOrderEdit();
- if(!orderEditing){ordPopReturnY=null;return;}
- ordPopShow();};
+toggleOrderEdit=function(){if(!orderEditing)myEditQi=-1;return _toggleOrderEdit();};
 })();
 </script>
-<!--/ordpop-v4-->
+<!--/ordpop-v5-->
 </body></html>

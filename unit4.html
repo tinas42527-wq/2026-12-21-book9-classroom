@@ -4600,7 +4600,7 @@ function editOrderFromList(i){jumpOrderQ(i);
  var zh=document.getElementById("ordZh");if(zh)zh.focus({preventScroll:true});}
 (function(){var _rq=renderQ;renderQ=function(){_rq();if(orderListOpen)renderOrderList();};})();
 </script>
-<!--ordpop-v1 語序列表編輯彈窗＋拖曳排序（第9冊）-->
+<!--ordpop-v2 語序編輯只用彈窗（列表編輯＋編輯答案開關都開彈窗，頁面內不展開）＋拖曳排序（第9冊）-->
 <style>
 #ordPop{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;background:rgba(34,28,41,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px;box-sizing:border-box}
 #ordPop.open{display:flex}
@@ -4622,7 +4622,8 @@ function editOrderFromList(i){jumpOrderQ(i);
 .ordpreview .small{font-weight:700;color:var(--muted)}
 </style>
 <script>
-/* 語序編輯：列表按「編輯」跳彈窗；正確語序拖曳 ⠿ 排序，不用箭頭。
+/* 語序編輯：只留彈窗——列表按「編輯」與「編輯答案」開關都跳彈窗，
+   頁面內不再展開編輯框（避免與彈窗重複）；正確語序拖曳 ⠿ 排序，不用箭頭。
    編輯框本體（#orderEdit）搬進彈窗，儲存／刪除／還原／取消後搬回原位，
    既有儲存、雲端、?room=、刪除到零邏輯全部沿用。 */
 (function(){
@@ -4674,7 +4675,7 @@ window.ordDragDown=function(e,k){
  document.addEventListener("pointermove",move,{passive:false});
  document.addEventListener("pointerup",up);
  document.addEventListener("pointercancel",up);};
-/* 編輯框改拖曳排序（彈窗與開關開啟的編輯框共用同一份）。
+/* 編輯框改拖曳排序（只有彈窗這一份）。
    原編輯狀態變數在刪除功能 IIFE 內拿不到，這裡自己記一份：
    開啟編輯時重置，同一題重繪（拖曳／增刪詞）保留打到一半的中文。 */
 var myEditQi=-1,myEditZh=null;
@@ -4734,7 +4735,17 @@ function ordPopCancel(){
  if(ordDirty()&&!confirm("還沒儲存，確定離開編輯？\n按「取消」繼續編輯。"))return;
  closeOrderEdit();}
 var _toggleOrderEdit=toggleOrderEdit;
-toggleOrderEdit=function(){if(!orderEditing)myEditQi=-1;return _toggleOrderEdit();};
+toggleOrderEdit=function(){
+ if(orderEditing)return _toggleOrderEdit(); /* 完成編輯即儲存並關彈窗 */
+ myEditQi=-1;
+ if(ordPopReturnY==null)ordPopReturnY=window.scrollY;
+ var r=_toggleOrderEdit();
+ if(orderEditing)ordPopShow(); /* 開關開啟也進彈窗，頁面內不展開 */
+ else ordPopReturnY=null;
+ return r;};
+/* 彈窗開啟時不跳題，避免編輯框被搬回頁面內或草稿串題 */
+var _moveQ=moveQ;
+moveQ=function(d){if(ordPopOpen)return;return _moveQ(d);};
 var _closeOrderEdit=closeOrderEdit;
 closeOrderEdit=function(){_closeOrderEdit();ordPopHide();};
 var _saveOrderQ=saveOrderQ;
@@ -4751,5 +4762,5 @@ editOrderFromList=function(i){
  ordPopShow();};
 })();
 </script>
-<!--/ordpop-v1-->
+<!--/ordpop-v2-->
 </body></html>
